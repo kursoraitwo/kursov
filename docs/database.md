@@ -1,0 +1,34 @@
+# База данных ChildProductDB
+
+СУБД: Microsoft SQL Server Express 2019/2022 или новее. Скрипты выполняются в SSMS целиком: `database/01_CreateDatabase.sql` → `database/02_SeedData.sql` → `database/03_Verify.sql`. Все скрипты не удаляют существующие данные; повторный запуск безопасен. Схема `dbo`.
+
+## Таблицы и связи
+
+| Таблица | Назначение и ключи |
+| --- | --- |
+| `Roles` | `Id` PK (1 Admin, 2 Head, 3 ProductManager, 4 Analyst), `Code` уникален и фиксирован, `Name` — изменяемое отображаемое название. |
+| `Users` | `Id` PK, `Login` уникален без учёта регистра, `RoleId` FK → `Roles`, `FullName`, `IsActive`, `PasswordHash` varbinary(32), `PasswordSalt` varbinary(16), `PasswordIterations`, `SecurityStamp`, `CreatedAt`, `UpdatedAt`. Индекс `RoleId,IsActive`. |
+| `Products` | `Id` PK, `Name` уникален, `Description`, `TargetAudience`, `Status`, `OwnerId` FK → `Users` (NULL допускается), даты. Индекс `Status,OwnerId`. |
+| `DictionaryItems` | `Id` PK; уникальная пара `Category,Code`; `Name`, `SortOrder`, `IsActive`. Категории `ComponentType`, `Priority`, `RiskLevel`, `KpiUnit`. Коды проверяются сервером; изменение/удаление используемого кода запрещено. |
+| `Components` | `Id` PK, `ProductId` FK → `Products`, `Name`, `Type` (код справочника), `Description`, `Status`, даты. Уникальная пара `ProductId,Name`, индекс `ProductId,Status`. |
+| `Initiatives` | `Id` PK, `ProductId` FK → `Products`, `ComponentId` FK → `Components` (NO ACTION; сервер очищает ссылку в транзакции перед удалением компонента), `Title`, `Description`, `Priority` (код справочника), `Status`, `ProposedBy` FK → `Users`, `ApprovedBy` FK → `Users`, `DecisionAt`, `DecisionComment`, даты. Уникальная пара `ProductId,Title`; индексы `ProductId,Status` и `ComponentId`. CHECK связывает решение со статусом и руководителем. |
+| `Tasks` | `Id` PK, `ProductId` FK → `Products`, `InitiativeId` FK → `Initiatives` (SET NULL), `ComponentId` FK → `Components` (SET NULL), `Title`, `Description`, `AssigneeId` и `CreatedBy` FK → `Users`, `Status`, `Priority`, `DueDate`, даты. Уникальная пара `ProductId,Title`; индексы по продукту/статусу/сроку, исполнителю, инициативе, компоненту. |
+| `Risks` | `Id` PK, `ProductId` FK → `Products`, `InitiativeId` FK → `Initiatives` (SET NULL), `Title`, `Description`, `Level` (код справочника), `Probability` и `Impact` 1–5, `Mitigation`, `OwnerId` и `CreatedBy` FK → `Users`, `Status`, даты. Уникальная пара `ProductId,Title`; индексы по продукту/статусу и инициативе. |
+| `KPI` | `Id` PK, `ProductId` FK → `Products`, `ComponentId` FK → `Components` (SET NULL), `Name`, `Description`, `Unit` (код справочника), `Direction`, даты. Уникальная пара `ProductId,Name`; индекс `ProductId,ComponentId`. |
+| `KPIValues` | `Id` PK, `KpiId` FK → `KPI` (ON DELETE CASCADE), `PeriodStart` (первый день месяца), `PlanValue` и `ActualValue` decimal(18,4), `Comment`, `UpdatedBy` FK → `Users`, даты. Уникальная пара `KpiId,PeriodStart`, индекс по периоду; CHECK: хотя бы одно значение задано, значения неотрицательны. |
+| `Documents` | `Id` PK, `ProductId` FK → `Products`, `InitiativeId` FK → `Initiatives` (SET NULL), `Title`, `FileName`, `ContentType`, `Content` varbinary(max) до 10 МБ, `UploadedBy` FK → `Users`, `CreatedAt`. Индекс `ProductId,InitiativeId`. |
+| `AuditLogs` | `Id` bigint PK, `UserId` FK → `Users` (NULL для анонимных событий), `Action`, `Entity`, `EntityId`, `Details` nvarchar(max), `CreatedAt` UTC. Индексы по времени и пользователю. |
+
+## Статусы и правила
+
+- Продукт/компонент: `Draft`, `Active`, `Archived`.
+- Инициатива: `Draft`, `Pending`, `Approved`, `Rejected`. Утверждённые/отклонённые записи требуют `ApprovedBy` и `DecisionAt`; черновик/ожидание — не содержат решения. Удаление утверждённой инициативы разрешено только администратору; сервер проверяет роль и статус в транзакции с блокировкой строки.
+- Задача: `New`, `InProgress`, `Done`, `Blocked`.
+- Риск: `Open`, `InProgress`, `Closed`.
+- KPI: `HigherIsBetter`, `LowerIsBetter`.
+- Продукт нельзя удалить при наличии зависимых данных. Пользователи деактивируются, а не удаляются физически, чтобы не терять историю. Удаление KPI каскадно удаляет только его значения; это явно предупреждается в UI.
+- Сервер проверяет принадлежность компонента/инициативы выбранному продукту и активность справочников/исполнителей. Удаление компонента очищает необязательные ссылки; удаление инициативы сохраняет задачи, риски и документы с пустой связью.
+
+## Пароли и тестовые данные
+
+PBKDF2-HMAC-SHA256: 210000 итераций, 16 байт случайной соли, 32 байта хеша. В `02_SeedData.sql` хранятся только `0x...` хеши и соли; открытые пароли приведены в README исключительно как демо-доступы. Скрипт не перезаписывает существующих пользователей/пароли. Продукт «Детский», компоненты, четыре инициативы в разных статусах, задачи, риски, KPI и документы создаются, если отсутствуют.

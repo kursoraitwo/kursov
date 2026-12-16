@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
+*.db
+*.bak
+TestResults/
+artifacts/
+.env
