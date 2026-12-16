@@ -8,7 +8,7 @@ public sealed class DocumentsForm : CrudForm<DocumentDto>
     public DocumentsForm(ApiClient api,int productId) : base(api,"Документы продукта")
     {
         _productId=productId; CanCreate=CanDelete=Ui.HasRole(api,Roles.ProductManager); CanEdit=false; ConfigureActions();
-        Column("Id","ID",45); Column("Title","Название",190); Column("FileName","Файл",180); Column("Size","Размер, байт",105); Column("InitiativeTitle","Инициатива",140); Column("UploadedByName","Загрузил",130); Column("CreatedAt","Дата",130);
+        Column("Id","№",45); Column("Title","Название",190); Column("FileName","Файл",180); Column("Size","Размер, байт",105); Column("InitiativeTitle","Инициатива",140); Column("UploadedByName","Загрузил",130); Column("CreatedAt","Дата",130);
         Action("Скачать",async item=>await Download(item));
     }
     protected override async Task<IReadOnlyList<DocumentDto>> FetchAsync() => await Api.Get<List<DocumentDto>>(Ui.Query("api/documents",("productId",_productId)));

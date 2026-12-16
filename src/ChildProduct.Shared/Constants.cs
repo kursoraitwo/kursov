@@ -9,11 +9,12 @@ public static class Roles
     public const string ManagerOrHead = ProductManager + "," + Head;
     public const string Reports = ProductManager + "," + Head + "," + Analyst;
 
-    public static string Label(string role) => role switch
+    public static string Label(string role) => role.ToUpperInvariant() switch
     {
-        Admin => "Администратор", Head => "Руководитель", ProductManager => "Менеджер продукта", Analyst => "Аналитик", _ => role
+        "ADMIN" => "Администратор", "HEAD" => "Руководитель", "PRODUCTMANAGER" => "Менеджер продукта", "ANALYST" => "Аналитик", _ => role
     };
-    public static bool Known(string role) => role is Admin or Head or ProductManager or Analyst;
+    public static string DisplayCode(string role) => Known(role) ? $"{Label(role)} ({role})" : role;
+    public static bool Known(string role) => role.ToUpperInvariant() is "ADMIN" or "HEAD" or "PRODUCTMANAGER" or "ANALYST";
 }
 
 public static class Statuses
@@ -26,12 +27,12 @@ public static class Statuses
     public static readonly string[] Direction = ["HigherIsBetter", "LowerIsBetter"];
     public static readonly string[] Decisions = ["Approved", "Rejected"];
 
-    public static string Label(string status) => status switch
+    public static string Label(string status) => status.ToUpperInvariant() switch
     {
-        "Draft" => "Черновик", "Active" => "Активен", "Archived" => "Архив",
-        "Pending" => "На согласовании", "Approved" => "Утверждена", "Rejected" => "Отклонена",
-        "New" => "Новая", "InProgress" => "В работе", "Done" => "Выполнена", "Blocked" => "Заблокирована",
-        "Open" => "Открыт", "Closed" => "Закрыт", "HigherIsBetter" => "Больше — лучше", "LowerIsBetter" => "Меньше — лучше", _ => status
+        "DRAFT" => "Черновик", "ACTIVE" => "Активен", "ARCHIVED" => "Архив",
+        "PENDING" => "На согласовании", "APPROVED" => "Утверждена", "REJECTED" => "Отклонена",
+        "NEW" => "Новая", "INPROGRESS" => "В работе", "DONE" => "Выполнена", "BLOCKED" => "Заблокирована",
+        "OPEN" => "Открыт", "CLOSED" => "Закрыт", "HIGHERISBETTER" => "Больше — лучше", "LOWERISBETTER" => "Меньше — лучше", _ => status
     };
 }
 
@@ -42,8 +43,21 @@ public static class DictionaryCodes
     public const string RiskLevel = "RiskLevel";
     public const string KpiUnit = "KpiUnit";
     public static readonly string[] Categories = [ComponentType, Priority, RiskLevel, KpiUnit];
-    public static string Label(string value) => value switch
+    public static string Label(string value) => value.ToUpperInvariant() switch
     {
-        ComponentType => "Тип компонента", Priority => "Приоритет", RiskLevel => "Уровень риска", KpiUnit => "Единица KPI", _ => value
+        "COMPONENTTYPE" => "Тип компонента", "PRIORITY" => "Приоритет", "RISKLEVEL" => "Уровень риска", "KPIUNIT" => "Единица KPI", _ => value
     };
+
+    public static string CodeLabel(string category,string code) => (category.ToUpperInvariant(),code.ToUpperInvariant()) switch
+    {
+        ("COMPONENTTYPE","CARD") => "Банковская карта", ("COMPONENTTYPE","ACCOUNT") => "Счёт", ("COMPONENTTYPE","SERVICE") => "Сервис", ("COMPONENTTYPE","DIGITAL") => "Цифровой канал",
+        ("PRIORITY" or "RISKLEVEL","LOW") => "Низкий", ("PRIORITY" or "RISKLEVEL","MEDIUM") => "Средний", ("PRIORITY" or "RISKLEVEL","HIGH") => "Высокий",
+        ("KPIUNIT","COUNT") => "Количество", ("KPIUNIT","PERCENT") => "Процент", ("KPIUNIT","CURRENCY") => "Денежная сумма", _ => code
+    };
+
+    public static string DisplayCode(string category,string code)
+    {
+        string label=CodeLabel(category,code);
+        return label==code ? code : $"{label} ({code})";
+    }
 }

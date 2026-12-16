@@ -51,6 +51,25 @@ internal static class ClientChecks
         ApiException? failure=null;
         try { await api.Get<List<ComponentDto>>("api/components"); } catch (ApiException ex) { failure=ex; }
         check("Клиент: SQL-ошибка из API сохраняет сообщение и код",failure?.Status==503 && failure.Code=="database_schema_missing" && failure.Message.Contains("dbo.Components"));
+
+        api.SetBaseUrl("http://network.test/");
+        ApiException? network=null;
+        try { await api.Get<List<ComponentDto>>("api/components"); } catch (ApiException ex) { network=ex; }
+        check("Клиент: сетевое сообщение по-русски, исходная ошибка сохранена",network?.Message=="Не удалось подключиться к серверу. Проверьте адрес и сеть." && network.InnerException?.Message=="English network details");
+
+        string ClientSource(string file) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"ClientSources",file));
+        string loginForm=ClientSource("LoginForm.cs");
+        check("Клиент: подсказка README убрана из окна входа",!loginForm.Contains("README.md",StringComparison.Ordinal) && !loginForm.Contains("DockStyle.Bottom",StringComparison.Ordinal));
+        check("Клиент: состояние подключения показывается на кнопке",loginForm.Contains("_enter.Text=\"Подключение…\"",StringComparison.Ordinal) && loginForm.Contains("_enter.Text=\"Войти\"",StringComparison.Ordinal));
+        check("Клиент: категории справочников отображаются по-русски",DictionaryCodes.Label("ComponentType")=="Тип компонента" && DictionaryCodes.Label("Priority")=="Приоритет" && DictionaryCodes.Label("RiskLevel")=="Уровень риска" && DictionaryCodes.Label("KpiUnit")=="Единица KPI" && ClientSource("CrudForm.cs").Contains("FormatCell(property,e.Value,item)",StringComparison.Ordinal) && ClientSource("DictionariesForm.cs").Contains("DictionaryCodes.Label(item.Category)",StringComparison.Ordinal) && ClientSource("DictionariesForm.cs").Contains("DictionaryCodes.DisplayCode(item.Category,item.Code)",StringComparison.Ordinal));
+        check("Клиент: известные коды справочников сохраняют системное значение",DictionaryCodes.DisplayCode("ComponentType","Card")=="Банковская карта (Card)" && DictionaryCodes.DisplayCode("Priority","High")=="Высокий (High)" && DictionaryCodes.DisplayCode("RiskLevel","Low")=="Низкий (Low)" && DictionaryCodes.DisplayCode("KpiUnit","Percent")=="Процент (Percent)");
+        check("Клиент: пользовательские коды не переводятся",DictionaryCodes.DisplayCode("ComponentType","CustomCode")=="CustomCode" && DictionaryCodes.CodeLabel("Priority","Card")=="Card");
+        check("Клиент: роли и статусы переводятся без изменения кодов",Roles.DisplayCode("ProductManager")=="Менеджер продукта (ProductManager)" && Roles.DisplayCode("CustomRole")=="CustomRole" && Statuses.Label("Active")=="Активен" && Statuses.Label("inprogress")=="В работе" && Statuses.Label("HigherIsBetter")=="Больше — лучше" && ClientSource("RolesForm.cs").Contains("Roles.DisplayCode(item.Code)",StringComparison.Ordinal));
+        check("Клиент: действия и объекты журнала переводятся",AuditLabels.Action("LoginSuccess")=="Успешный вход" && AuditLabels.Action("Logout")=="Выход" && AuditLabels.Action("Seed")=="Создание демо-данных" && AuditLabels.Action("InitiativeSubmitted")=="Отправка на согласование" && AuditLabels.Action("ReportGenerated")=="Формирование отчёта" && AuditLabels.Entity("Auth")=="Авторизация" && AuditLabels.Entity("Database")=="База данных" && AuditLabels.Entity("KPIValues")=="Значения KPI" && ClientSource("AuditLogsForm.cs").Contains("AuditLabels.Action(item.Action)",StringComparison.Ordinal) && ClientSource("AuditLogsForm.cs").Contains("AuditLabels.Entity(item.Entity)",StringComparison.Ordinal) && ClientSource("AuditLogsForm.cs").Contains("AuditLabels.Details(item.Details)",StringComparison.Ordinal));
+        check("Клиент: неизвестные события журнала сохраняются",AuditLabels.Action("CustomAction")=="CustomAction" && AuditLabels.Entity("CustomEntity")=="CustomEntity");
+        check("Клиент: детали журнала показывают русские поля и сохраняют логин",AuditLabels.Details("{\"login\":\"admin\"}")=="Логин: admin" && AuditLabels.Details("{\"status\":\"Pending\",\"isActive\":false}")=="Статус: На согласовании; Активен: Нет");
+        check("Клиент: детали журнала переводят справочники и даты",AuditLabels.Details("{\"category\":\"ComponentType\",\"code\":\"Digital\",\"period\":\"2026-12-01\"}")=="Категория: Тип компонента; Код: Цифровой канал; Период: 01.12.2026");
+        check("Клиент: текстовые и некорректные детали журнала не теряются",AuditLabels.Details("Созданы демонстрационные данные.")=="Созданы демонстрационные данные." && AuditLabels.Details("{invalid")=="{invalid" && AuditLabels.Details(null)=="");
     }
 
     private sealed record Request(string Url,string Path,string? Authorization);
@@ -71,6 +90,7 @@ internal static class ClientChecks
                 return Json(new LoginResponse { Token="token-"+login,User=new UserDto { Login=login } });
             }
             if (path.EndsWith("/api/auth/logout",StringComparison.Ordinal)) return new HttpResponseMessage(HttpStatusCode.NoContent);
+            if (request.RequestUri.Host=="network.test") throw new HttpRequestException("English network details");
             if (request.RequestUri.Host=="failure.test") return Json(new { detail="В базе данных отсутствует таблица dbo.Components.",code="database_schema_missing" },HttpStatusCode.ServiceUnavailable);
             if (path.EndsWith("/api/components",StringComparison.Ordinal)) return Json(new[] { new ComponentDto { Id=1,Name="Компонент" } });
             return Json(new { ok=true });

@@ -35,6 +35,7 @@
 ## Общие контракты
 
 - [`/home/user/kursov/src/ChildProduct.Shared/ChildProduct.Shared.csproj`](../src/ChildProduct.Shared/ChildProduct.Shared.csproj)
+- [`/home/user/kursov/src/ChildProduct.Shared/AuditLabels.cs`](../src/ChildProduct.Shared/AuditLabels.cs)
 - [`/home/user/kursov/src/ChildProduct.Shared/Constants.cs`](../src/ChildProduct.Shared/Constants.cs)
 - [`/home/user/kursov/src/ChildProduct.Shared/Contracts.cs`](../src/ChildProduct.Shared/Contracts.cs)
 - [`/home/user/kursov/src/ChildProduct.Shared/Validation.cs`](../src/ChildProduct.Shared/Validation.cs)

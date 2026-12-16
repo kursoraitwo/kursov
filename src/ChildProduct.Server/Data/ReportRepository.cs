@@ -31,7 +31,7 @@ public sealed partial class SqlRepository
         object? risks = await Scalar(c,null,"SELECT COUNT(*) FROM dbo.Risks WHERE Status<>N'Closed' AND (@Product IS NULL OR ProductId=@Product)",ct,("@Product",productId));
         result.RisksOpen = risks is int riskCount ? riskCount : 0;
         DateOnly first = KpiCalculations.Month(from), last = KpiCalculations.Month(to);
-        await using (SqlCommand cmd = Command(c,null,"SELECT k.Id AS KpiId,k.Name,COALESCE(d.Name,k.Unit) AS Unit,k.Direction,v.PeriodStart,v.PlanValue,v.ActualValue FROM dbo.KPI k JOIN dbo.KPIValues v ON v.KpiId=k.Id LEFT JOIN dbo.DictionaryItems d ON d.Category=N'KpiUnit' AND d.Code=k.Unit WHERE (@Product IS NULL OR k.ProductId=@Product) AND v.PeriodStart BETWEEN @From AND @To ORDER BY k.Name,v.PeriodStart",("@Product",productId),("@From",first),("@To",last)))
+        await using (SqlCommand cmd = Command(c,null,"SELECT k.Id AS KpiId,k.Name,COALESCE(d.Name,k.Unit) AS Unit,k.Direction,v.PeriodStart,v.PlanValue,v.ActualValue FROM dbo.KPI k JOIN dbo.KPIValues v ON v.KpiId=k.Id LEFT JOIN dbo.DictionaryItems d ON d.Category=N'KpiUnit' AND d.Code COLLATE DATABASE_DEFAULT=k.Unit WHERE (@Product IS NULL OR k.ProductId=@Product) AND v.PeriodStart BETWEEN @From AND @To ORDER BY k.Name,v.PeriodStart",("@Product",productId),("@From",first),("@To",last)))
         await using (SqlDataReader r = await cmd.ExecuteReaderAsync(ct))
         {
             while (await r.ReadAsync(ct))

@@ -7,13 +7,13 @@ public sealed class KPIForm : CrudForm<KpiDto>
     public KPIForm(ApiClient api) : base(api,"Показатели KPI")
     {
         CanCreate=CanEdit=CanDelete=Ui.HasRole(api,Roles.Analyst); ConfigureActions();
-        Column("Id","ID",45); Column("Name","Показатель",170); Column("ProductName","Продукт",115); Column("ComponentName","Компонент",120); Column("UnitName","Единица",95); Column("Direction","Направление",125); Column("Description","Описание",180);
+        Column("Id","№",45); Column("Name","Показатель",170); Column("ProductName","Продукт",115); Column("ComponentName","Компонент",120); Column("UnitName","Единица",95); Column("Direction","Направление",125); Column("Description","Описание",180);
         Filter("Продукт",k=>k.ProductId,k=>k.ProductName);
         Action("Значения",item=>{ using var form=new KpiValuesForm(Api,item); form.ShowDialog(this); return Task.CompletedTask; });
     }
     protected override async Task<IReadOnlyList<KpiDto>> FetchAsync() => await Api.Get<List<KpiDto>>("api/kpi");
     protected override long Id(KpiDto item) => item.Id;
-    protected override string SearchText(KpiDto item) => $"{item.Name} {item.Description} {item.ProductName} {item.ComponentName}";
+    protected override string SearchText(KpiDto item) => $"{item.Name} {item.Description} {item.ProductName} {item.ComponentName} {item.UnitName} {item.Unit} {item.Direction} {Statuses.Label(item.Direction)}";
     protected override async Task<IReadOnlyList<EditorField>> FieldsAsync(KpiDto? item)
     {
         Option[] components=Lookups.WithCurrent(await Lookups.Components(Api),item?.ComponentId,item?.ComponentName);

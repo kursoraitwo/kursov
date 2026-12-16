@@ -74,6 +74,7 @@ BEGIN
     CREATE TABLE dbo.DictionaryItems (
         Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_DictionaryItems PRIMARY KEY,
         Category nvarchar(40) NOT NULL,
+        -- Коды сохраняют Latin1; при JOIN с бизнес-таблицами запросы используют d.Code COLLATE DATABASE_DEFAULT.
         Code nvarchar(64) COLLATE Latin1_General_100_CI_AS NOT NULL,
         Name nvarchar(120) NOT NULL,
         SortOrder int NOT NULL CONSTRAINT DF_DictionaryItems_Sort DEFAULT(0),

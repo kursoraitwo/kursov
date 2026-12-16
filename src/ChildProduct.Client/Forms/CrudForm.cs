@@ -32,6 +32,7 @@ public abstract class CrudForm<T> : Form where T:class
         {
             if (e.Value is null) return;
             string property=Grid.Columns[e.ColumnIndex].DataPropertyName;
+            if (e.RowIndex>=0 && Grid.Rows[e.RowIndex].DataBoundItem is T item && FormatCell(property,e.Value,item) is { } text) { e.Value=text; e.FormattingApplied=true; return; }
             if (property=="Status" && e.Value is string status) { e.Value=Statuses.Label(status); e.FormattingApplied=true; }
             if (property=="Direction" && e.Value is string direction) { e.Value=Statuses.Label(direction); e.FormattingApplied=true; }
             if (property=="IsActive" && e.Value is bool active) { e.Value=active ? "Да" : "Нет"; e.FormattingApplied=true; }
@@ -52,6 +53,7 @@ public abstract class CrudForm<T> : Form where T:class
     protected virtual Task DeleteAsync(T item) => Task.CompletedTask;
     protected virtual bool CanEditItem(T item) => true;
     protected virtual bool CanDeleteItem(T item) => true;
+    protected virtual string? FormatCell(string property,object value,T item) => null;
     protected virtual string DeleteMessage(T item) => "Удалить выбранную запись?";
     protected virtual string EditorTitle(T? item) => item is null ? "Добавление" : "Изменение";
 
@@ -71,9 +73,9 @@ public abstract class CrudForm<T> : Form where T:class
         button.Click+=async (_,_)=>await Ui.Run(()=>action(Selected)); Toolbar.Controls.Add(button); return button;
     }
 
-    protected void Filter(string label,Func<T,object?> value,Func<T,string> display,IEnumerable<Option>? options=null)
+    protected void Filter(string label,Func<T,object?> value,Func<T,string> display,IEnumerable<Option>? options=null,int width=155)
     {
-        var combo=new ComboBox { DropDownStyle=ComboBoxStyle.DropDownList,Width=155,Margin=new Padding(2,4,2,2) };
+        var combo=new ComboBox { DropDownStyle=ComboBoxStyle.DropDownList,Width=width,Margin=new Padding(2,4,2,2) };
         var filter=new FilterSpec(combo,value,display,options?.ToArray()); _filters.Add(filter);
         combo.Items.Add(new Option(null,"Все")); if (options is not null) combo.Items.AddRange(options.ToArray()); combo.SelectedIndex=0; combo.SelectedIndexChanged+=(_,_)=>Apply();
         Toolbar.Controls.Add(new Label { Text=label,AutoSize=true,Padding=new Padding(6,8,2,0) }); Toolbar.Controls.Add(combo);

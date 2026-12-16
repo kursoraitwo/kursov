@@ -7,7 +7,7 @@ public sealed class UsersForm : CrudForm<UserDto>
     public UsersForm(ApiClient api) : base(api,"Пользователи и роли")
     {
         CanCreate=CanEdit=CanDelete=Ui.HasRole(api,Roles.Admin); ConfigureActions();
-        Column("Id","ID",45); Column("Login","Логин",115); Column("FullName","ФИО",180); Column("RoleName","Роль",150); Column("IsActive","Активен",75); Column("CreatedAt","Создан",130); Column("UpdatedAt","Изменён",130);
+        Column("Id","№",45); Column("Login","Логин",115); Column("FullName","ФИО",180); Column("RoleName","Роль",150); Column("IsActive","Активен",75); Column("CreatedAt","Создан",130); Column("UpdatedAt","Изменён",130);
         Filter("Роль",u=>u.RoleId,u=>u.RoleName); Filter("Активность",u=>u.IsActive,u=>u.IsActive ? "Да" : "Нет",[new Option(true,"Активен"),new Option(false,"Неактивен")]);
     }
     protected override async Task<IReadOnlyList<UserDto>> FetchAsync() => await Api.Get<List<UserDto>>("api/users");

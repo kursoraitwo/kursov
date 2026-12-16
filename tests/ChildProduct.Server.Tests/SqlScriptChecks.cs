@@ -29,6 +29,31 @@ internal static class SqlScriptChecks
         check("SQL: Service и Digital содержат отдельные код и название",HasDictionary(schema,"ComponentType","Service","Сервис",3) && HasDictionary(schema,"ComponentType","Digital","Цифровой канал",4));
         check("SQL: проверка обнаруживает пропущенное значение",Analyze("INSERT dbo.Test(A,B) VALUES(1);").Issues.Count==1);
         check("SQL: 03_Verify показывает отсутствующие справочники",verify.Contains("MissingDictionaryCode",StringComparison.Ordinal));
+        RepositoryJoins(check);
+    }
+
+    private static void RepositoryJoins(Action<string,bool> check)
+    {
+        string folder=Path.Combine(AppContext.BaseDirectory,"RepositorySources");
+        var expected=new Dictionary<string,(string Category,string Field)[]>
+        {
+            ["CatalogRepository.cs"]=[("ComponentType","c.Type")],
+            ["WorkflowRepository.cs"]=[("Priority","i.Priority"),("Priority","t.Priority"),("RiskLevel","r.Level")],
+            ["KpiRepository.cs"]=[("KpiUnit","k.Unit")],
+            ["ReportRepository.cs"]=[("KpiUnit","k.Unit")]
+        };
+        var join=new Regex(@"\bLEFT\s+JOIN\s+dbo\.DictionaryItems\s+d\s+ON\s+d\.Category\s*=\s*N'(?<category>\w+)'\s+AND\s+d\.Code\s*(?<collation>COLLATE\s+DATABASE_DEFAULT)?\s*=\s*(?<field>\w+\.\w+)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+        int total=0;
+        foreach (var (file,fields) in expected)
+        {
+            string source=File.ReadAllText(Path.Combine(folder,file));
+            var matches=join.Matches(source).Cast<Match>().ToArray();
+            total+=matches.Length;
+            bool safe=matches.Length==fields.Length && fields.All(field=>matches.Any(match=>match.Groups["category"].Value==field.Category && match.Groups["field"].Value==field.Field && match.Groups["collation"].Success) && Regex.IsMatch(source,$@"COALESCE\s*\(\s*d\.Name\s*,\s*{Regex.Escape(field.Field)}\s*\)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant));
+            check($"SQL: {file}, сравнение кодов справочников с DATABASE_DEFAULT",safe);
+        }
+        int dictionaryJoins=Directory.GetFiles(folder,"*.cs").Sum(file=>Regex.Matches(File.ReadAllText(file),@"\bJOIN\s+dbo\.DictionaryItems\s+d\b",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant).Count);
+        check("SQL: все 6 соединений справочников проверены без пропусков",total==6 && dictionaryJoins==6);
     }
 
     private static bool HasDictionary(string sql,string category,string code,string name,int sort) => Regex.IsMatch(sql,$@"VALUES\s*\(\s*N'{Regex.Escape(category)}'\s*,\s*N'{Regex.Escape(code)}'\s*,\s*N'{Regex.Escape(name)}'\s*,\s*{sort}\s*\)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);

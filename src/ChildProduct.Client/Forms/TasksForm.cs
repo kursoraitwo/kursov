@@ -7,13 +7,13 @@ public sealed class TasksForm : CrudForm<TaskDto>
     public TasksForm(ApiClient api) : base(api,"Задачи")
     {
         CanCreate=CanEdit=CanDelete=Ui.HasRole(api,Roles.ProductManager); ConfigureActions();
-        Column("Id","ID",45); Column("Title","Задача",170); Column("ProductName","Продукт",110); Column("InitiativeTitle","Инициатива",130); Column("AssigneeName","Исполнитель",120); Column("Status","Статус",105); Column("PriorityName","Приоритет",85); Column("DueDate","Срок",95);
+        Column("Id","№",45); Column("Title","Задача",170); Column("ProductName","Продукт",110); Column("InitiativeTitle","Инициатива",130); Column("AssigneeName","Исполнитель",120); Column("Status","Статус",105); Column("PriorityName","Приоритет",85); Column("DueDate","Срок",95);
         Filter("Продукт",t=>t.ProductId,t=>t.ProductName); Filter("Статус",t=>t.Status,t=>Statuses.Label(t.Status),Lookups.Statuses(Statuses.Task));
         Action("Изменить статус",async item=>await ChangeStatus(item),visible:Ui.HasRole(api,Roles.Head));
     }
     protected override async Task<IReadOnlyList<TaskDto>> FetchAsync() => await Api.Get<List<TaskDto>>("api/tasks");
     protected override long Id(TaskDto item) => item.Id;
-    protected override string SearchText(TaskDto item) => $"{item.Title} {item.Description} {item.ProductName} {item.AssigneeName} {item.InitiativeTitle}";
+    protected override string SearchText(TaskDto item) => $"{item.Title} {item.Description} {item.ProductName} {item.AssigneeName} {item.InitiativeTitle} {item.PriorityName} {item.Priority} {item.Status} {Statuses.Label(item.Status)}";
     protected override async Task<IReadOnlyList<EditorField>> FieldsAsync(TaskDto? item)
     {
         Option[] users=Lookups.WithCurrent(await Lookups.Assignees(Api),item?.AssigneeId,item?.AssigneeName);

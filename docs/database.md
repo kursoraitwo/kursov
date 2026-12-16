@@ -19,6 +19,10 @@
 | `Documents` | `Id` PK, `ProductId` FK → `Products`, `InitiativeId` FK → `Initiatives` (SET NULL), `Title`, `FileName`, `ContentType`, `Content` varbinary(max) до 10 МБ, `UploadedBy` FK → `Users`, `CreatedAt`. Индекс `ProductId,InitiativeId`. |
 | `AuditLogs` | `Id` bigint PK, `UserId` FK → `Users` (NULL для анонимных событий), `Action`, `Entity`, `EntityId`, `Details` nvarchar(max), `CreatedAt` UTC. Индексы по времени и пользователю. |
 
+## Правила сравнения кодов справочников
+
+`DictionaryItems.Code` имеет явное правило `Latin1_General_100_CI_AS`, а поля `Components.Type`, `Initiatives.Priority`, `Tasks.Priority`, `Risks.Level` и `KPI.Unit` наследуют правило базы (по умолчанию `Cyrillic_General_100_CI_AS`). Прямое сравнение двух столбцов в JOIN без явного правила вызывает SQL Server 468, даже если таблицы и данные уже существуют. Во всех шести соединениях справочников, включая отчёт KPI, сервер использует `d.Code COLLATE DATABASE_DEFAULT = поле_бизнес_таблицы`. Это работает с уже созданной базой: менять сортировку столбца, удалять базу или повторно выполнять seed для исправления не нужно. `03_Verify.sql` проверяет наличие таблиц/индексов/справочников, но не выполняет запросы приложения; для их проверки используйте интеграционный тест из `docs/testing.md`.
+
 ## Статусы и правила
 
 - Продукт/компонент: `Draft`, `Active`, `Archived`.

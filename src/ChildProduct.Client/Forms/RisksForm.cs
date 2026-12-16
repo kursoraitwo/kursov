@@ -7,12 +7,12 @@ public sealed class RisksForm : CrudForm<RiskDto>
     public RisksForm(ApiClient api) : base(api,"Риски")
     {
         CanCreate=CanEdit=CanDelete=Ui.HasRole(api,Roles.ProductManager); ConfigureActions();
-        Column("Id","ID",45); Column("Title","Риск",170); Column("ProductName","Продукт",110); Column("InitiativeTitle","Инициатива",130); Column("LevelName","Уровень",85); Column("Probability","Вероятность",90); Column("Impact","Влияние",75); Column("OwnerName","Владелец",110); Column("Status","Статус",95);
+        Column("Id","№",45); Column("Title","Риск",170); Column("ProductName","Продукт",110); Column("InitiativeTitle","Инициатива",130); Column("LevelName","Уровень",85); Column("Probability","Вероятность",90); Column("Impact","Влияние",75); Column("OwnerName","Владелец",110); Column("Status","Статус",95);
         Filter("Продукт",r=>r.ProductId,r=>r.ProductName); Filter("Статус",r=>r.Status,r=>Statuses.Label(r.Status),Lookups.Statuses(Statuses.Risk));
     }
     protected override async Task<IReadOnlyList<RiskDto>> FetchAsync() => await Api.Get<List<RiskDto>>("api/risks");
     protected override long Id(RiskDto item) => item.Id;
-    protected override string SearchText(RiskDto item) => $"{item.Title} {item.Description} {item.ProductName} {item.OwnerName} {item.Mitigation}";
+    protected override string SearchText(RiskDto item) => $"{item.Title} {item.Description} {item.ProductName} {item.OwnerName} {item.Mitigation} {item.LevelName} {item.Level} {item.Status} {Statuses.Label(item.Status)}";
     protected override async Task<IReadOnlyList<EditorField>> FieldsAsync(RiskDto? item)
     {
         Option[] users=Lookups.WithCurrent(await Lookups.Assignees(Api),item?.OwnerId,item?.OwnerName);

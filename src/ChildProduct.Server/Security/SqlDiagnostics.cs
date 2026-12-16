@@ -26,6 +26,7 @@ public static class SqlDiagnostics
         {
             208 => ("database_schema_missing",Table(message) is { } table ? $"В базе данных отсутствует таблица dbo.{table}. {SchemaScript}" : $"В базе данных отсутствует таблица или объект схемы. {SchemaScript}"),
             207 => ("database_schema_mismatch",$"Структура таблицы не соответствует приложению (отсутствует столбец). {SchemaScript}"),
+            468 => ("database_collation_conflict","Конфликт правил сравнения текста в SQL Server (код 468). Получите последнюю версию приложения и перезапустите API. Удалять базу не нужно; проверьте сравнение кодов справочников в запросах (COLLATE DATABASE_DEFAULT)."),
             4060 or 911 or 916 => ("database_not_available","База ChildProductDB не найдена или недоступна для текущей учётной записи. Проверьте имя базы и права доступа; при необходимости выполните database/01_CreateDatabase.sql в SSMS."),
             18452 or 18456 => ("database_login_failed","SQL Server отклонил вход. Проверьте учётную запись, Integrated Security и права доступа к ChildProductDB."),
             229 or 262 => ("database_permission_denied",Table(message) is { } table ? $"Недостаточно прав для доступа к dbo.{table}. Проверьте права учётной записи SQL Server в базе ChildProductDB." : "Недостаточно прав для доступа к базе данных. Проверьте права учётной записи SQL Server в базе ChildProductDB."),

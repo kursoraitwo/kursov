@@ -8,7 +8,7 @@ public sealed class KpiValuesForm : CrudForm<KpiValueDto>
     public KpiValuesForm(ApiClient api,KpiDto kpi) : base(api,$"Значения KPI — {kpi.Name}")
     {
         _kpi=kpi; CanCreate=CanEdit=CanDelete=Ui.HasRole(api,Roles.Analyst); ConfigureActions();
-        Column("Id","ID",45); Column("PeriodStart","Период",100); Column("PlanValue","План",100); Column("ActualValue","Факт",100); Column("Comment","Комментарий",220); Column("UpdatedByName","Автор изменения",150); Column("UpdatedAt","Изменено",125);
+        Column("Id","№",45); Column("PeriodStart","Период",100); Column("PlanValue","План",100); Column("ActualValue","Факт",100); Column("Comment","Комментарий",220); Column("UpdatedByName","Автор изменения",150); Column("UpdatedAt","Изменено",125);
     }
     protected override async Task<IReadOnlyList<KpiValueDto>> FetchAsync() => await Api.Get<List<KpiValueDto>>($"api/kpi/{_kpi.Id}/values");
     protected override long Id(KpiValueDto item) => item.Id;

@@ -6,7 +6,7 @@ namespace ChildProduct.Server.Data;
 
 public sealed partial class SqlRepository
 {
-    private const string KpiSelect = "SELECT k.Id,k.ProductId,p.Name AS ProductName,k.ComponentId,c.Name AS ComponentName,k.Name,k.Description,k.Unit,COALESCE(d.Name,k.Unit) AS UnitName,k.Direction,k.CreatedAt,k.UpdatedAt FROM dbo.KPI k JOIN dbo.Products p ON p.Id=k.ProductId LEFT JOIN dbo.Components c ON c.Id=k.ComponentId LEFT JOIN dbo.DictionaryItems d ON d.Category=N'KpiUnit' AND d.Code=k.Unit";
+    private const string KpiSelect = "SELECT k.Id,k.ProductId,p.Name AS ProductName,k.ComponentId,c.Name AS ComponentName,k.Name,k.Description,k.Unit,COALESCE(d.Name,k.Unit) AS UnitName,k.Direction,k.CreatedAt,k.UpdatedAt FROM dbo.KPI k JOIN dbo.Products p ON p.Id=k.ProductId LEFT JOIN dbo.Components c ON c.Id=k.ComponentId LEFT JOIN dbo.DictionaryItems d ON d.Category=N'KpiUnit' AND d.Code COLLATE DATABASE_DEFAULT=k.Unit";
     private const string ValueSelect = "SELECT v.Id,v.KpiId,v.PeriodStart,v.PlanValue,v.ActualValue,v.Comment,v.UpdatedBy,u.FullName AS UpdatedByName,v.CreatedAt,v.UpdatedAt FROM dbo.KPIValues v JOIN dbo.Users u ON u.Id=v.UpdatedBy";
 
     private static KpiDto MapKpi(SqlDataReader r) => new() { Id=I(r,"Id"),ProductId=I(r,"ProductId"),ProductName=S(r,"ProductName"),ComponentId=NI(r,"ComponentId"),ComponentName=NS(r,"ComponentName"),Name=S(r,"Name"),Description=S(r,"Description"),Unit=S(r,"Unit"),UnitName=S(r,"UnitName"),Direction=S(r,"Direction"),CreatedAt=DT(r,"CreatedAt"),UpdatedAt=DT(r,"UpdatedAt") };

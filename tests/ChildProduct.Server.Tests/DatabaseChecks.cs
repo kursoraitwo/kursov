@@ -22,6 +22,10 @@ internal static class DatabaseChecks
         var missing=SqlDiagnostics.Describe(208,"Invalid object name 'dbo.Components'.");
         check("БД: отсутствующая таблица указана явно",missing.Code=="database_schema_missing" && missing.Message.Contains("dbo.Components") && missing.Message.Contains("01_CreateDatabase.sql"));
         check("БД: отсутствующий столбец отличается от таблицы",SqlDiagnostics.Describe(207,"Invalid column name 'Foo'.").Code=="database_schema_mismatch");
+        const string conflict="Cannot resolve the collation conflict between Cyrillic_General_100_CI_AS and Latin1_General_100_CI_AS in the equal to operation. password=secret";
+        var collation=SqlDiagnostics.Describe(468,conflict);
+        check("БД: конфликт сортировок 468 имеет понятную подсказку",collation.Code=="database_collation_conflict" && collation.Message.Contains("468") && collation.Message.Contains("COLLATE DATABASE_DEFAULT") && collation.Message.Contains("Удалять базу не нужно") && !collation.Message.Contains("secret"));
+        check("БД: ошибка 468 находится среди нескольких ошибок",SqlDiagnostics.Describe([(0,"outer"),(468,conflict)]).Code=="database_collation_conflict");
         check("БД: нет прав на таблицу",SqlDiagnostics.Describe(229,"The SELECT permission was denied on the object 'Risks'.").Message.Contains("dbo.Risks"));
         check("БД: ошибки входа и имени базы различаются",SqlDiagnostics.Describe(18456,"Login failed for user").Code=="database_login_failed" && SqlDiagnostics.Describe(4060,"Cannot open database").Code=="database_not_available");
         check("БД: сетевые ошибки распознаются",SqlDiagnostics.Describe(53).Code=="database_connection_failed" && SqlDiagnostics.Describe(0,"A network-related error occurred").Code=="database_connection_failed");

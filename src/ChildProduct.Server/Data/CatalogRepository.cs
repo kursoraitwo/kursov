@@ -7,7 +7,7 @@ namespace ChildProduct.Server.Data;
 public sealed partial class SqlRepository
 {
     private const string ProductSelect = "SELECT p.Id,p.Name,p.Description,p.TargetAudience,p.Status,p.OwnerId,u.FullName AS OwnerName,p.CreatedAt,p.UpdatedAt FROM dbo.Products p LEFT JOIN dbo.Users u ON u.Id=p.OwnerId";
-    private const string ComponentSelect = "SELECT c.Id,c.ProductId,p.Name AS ProductName,c.Name,c.Type,COALESCE(d.Name,c.Type) AS TypeName,c.Description,c.Status,c.CreatedAt,c.UpdatedAt FROM dbo.Components c JOIN dbo.Products p ON p.Id=c.ProductId LEFT JOIN dbo.DictionaryItems d ON d.Category=N'ComponentType' AND d.Code=c.Type";
+    private const string ComponentSelect = "SELECT c.Id,c.ProductId,p.Name AS ProductName,c.Name,c.Type,COALESCE(d.Name,c.Type) AS TypeName,c.Description,c.Status,c.CreatedAt,c.UpdatedAt FROM dbo.Components c JOIN dbo.Products p ON p.Id=c.ProductId LEFT JOIN dbo.DictionaryItems d ON d.Category=N'ComponentType' AND d.Code COLLATE DATABASE_DEFAULT=c.Type";
     private const string DictionarySelect = "SELECT Id,Category,Code,Name,SortOrder,IsActive FROM dbo.DictionaryItems";
 
     private static ProductDto MapProduct(SqlDataReader r) => new() { Id=I(r,"Id"),Name=S(r,"Name"),Description=S(r,"Description"),TargetAudience=S(r,"TargetAudience"),Status=S(r,"Status"),OwnerId=NI(r,"OwnerId"),OwnerName=NS(r,"OwnerName"),CreatedAt=DT(r,"CreatedAt"),UpdatedAt=DT(r,"UpdatedAt") };

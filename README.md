@@ -11,7 +11,7 @@
 | `/home/user/kursov/ChildProduct.sln` | Решение: два основных проекта, общие контракты и тесты. |
 | `/home/user/kursov/Directory.Build.props`, `/home/user/kursov/global.json`, `/home/user/kursov/.gitignore` | Общие настройки, .NET SDK и исключения Git. |
 | `/home/user/kursov/.vscode/`, `/home/user/kursov/scripts/wait-for-api.ps1` | Запуск и отладка из VS Code, сборка и ожидание готовности API. |
-| `/home/user/kursov/src/ChildProduct.Shared/` | `ChildProduct.Shared.csproj`, `Constants.cs`, `Contracts.cs`, `Validation.cs`. |
+| `/home/user/kursov/src/ChildProduct.Shared/` | `ChildProduct.Shared.csproj`, `AuditLabels.cs`, `Constants.cs`, `Contracts.cs`, `Validation.cs`. |
 | `/home/user/kursov/src/ChildProduct.Server/` | `ChildProduct.Server.csproj`, `Program.cs`, `appsettings.json`, `appsettings.Development.json`, `Properties/launchSettings.json`, `Controllers/`, `Data/`, `Security/`. |
 | `/home/user/kursov/src/ChildProduct.Client/` | `ChildProduct.Client.csproj`, `Program.cs`, `ApiClient.cs`, `Ui.cs`, `appsettings.json`, `Forms/`. |
 | `/home/user/kursov/database/01_CreateDatabase.sql` | Создание базы, таблиц, ключей, индексов и справочников. |
@@ -53,6 +53,7 @@ WinForms работает на **Windows 10/11**. На Linux/macOS можно о
 
 - Клиент обращается к API, а API — к SQL Server. Ответ 200 от `/api/health` означает, что работает только API; он не подтверждает доступность SQL.
 - В SSMS выполните `database/01_CreateDatabase.sql` целиком, затем `02_SeedData.sql` и `03_Verify.sql`. В старой версии скрипта в строках справочника `Service` и `Digital` не хватало кодов: это могло остановить создание таблиц, которые идут после справочника. Исправленный скрипт можно выполнить повторно; он не удаляет данные и создаст пропущенные таблицы. Индексы также создаются только при отсутствии: сообщения редактора «индекс уже существует» при повторном открытии старой версии не требуют удаления базы. В диагностике API при SQL-коде 208 указывается отсутствующая таблица, если она известна. При ошибке входа или сети проверьте экземпляр, службу SQL Server/SQL Server Browser и права Windows-пользователя, от имени которого запущен VS Code.
+- Если `03_Verify.sql` уже показывает все таблицы и данные, но вкладки «Компоненты», «Инициативы», «Задачи», «Риски», «KPI» дают 503 и в Debug Console есть **SQL 468** (`Cannot resolve the collation conflict`), причина — разные правила сравнения `DictionaryItems.Code` (`Latin1_General_100_CI_AS`) и кодов бизнес-таблиц (`Cyrillic_General_100_CI_AS`). Запросы сервера исправлены через `d.Code COLLATE DATABASE_DEFAULT`; это также касается отчётов. Получите последнюю версию и перезапустите API и клиент через `F5`. Повторно выполнять SQL или удалять базу для этого исправления не нужно. Клиент показывает отдельную подсказку для 468, если запущена старая версия сервера.
 - Если ошибка остаётся, в VS Code откройте **View → Debug Console**, выберите сессию **ChildProduct: сервер (API)** и сохраните первое сообщение `Ошибка SQL Server (код …)` вместе с текстом исключения. Не присылайте пароли или полную строку подключения с секретами.
 
 ## 3. Этап 1 — база данных
@@ -124,7 +125,7 @@ dotnet build src/ChildProduct.Client/ChildProduct.Client.csproj
 dotnet run --project src/ChildProduct.Client/ChildProduct.Client.csproj
 ```
 
-В форме входа можно изменить адрес API; по умолчанию он берётся из `src/ChildProduct.Client/appsettings.json`. Для клиента на другом компьютере укажите адрес сервера, например `http://192.168.1.10:5080/`; `localhost` означает компьютер самого клиента. Клиент не содержит строки подключения к SQL.
+В форме входа можно изменить «Адрес сервера» (API); по умолчанию он берётся из `src/ChildProduct.Client/appsettings.json`. Для клиента на другом компьютере укажите адрес сервера, например `http://192.168.1.10:5080/`; `localhost` означает компьютер самого клиента. Клиент не содержит строки подключения к SQL. В окне входа нет подсказки про README; демонстрационные учётные записи приведены выше.
 
 ## 6. Проверка всего решения и тестов
 
@@ -134,7 +135,7 @@ dotnet build ChildProduct.sln
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj
 ```
 
-Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; 71 автономная проверка покрывает PBKDF2, подпись токена, валидацию, KPI, отчёт, CSV, повторный вход/смену адреса клиента, диагностику SQL и корректность INSERT/справочников/индексов в SQL-скриптах. Для проверки реальной БД и четырёх ролей запустите API, затем задачу **verify: API + SQL (демо)** или команду ниже; подробности — `docs/testing.md`.
+Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; 90 автономных проверок покрывают PBKDF2, подпись токена, валидацию, KPI, отчёт, CSV, повторный вход/смену адреса клиента, диагностику SQL 468, сравнение кодов справочников в запросах, русские надписи и корректность INSERT/справочников/индексов в SQL-скриптах. Для проверки реальной БД и четырёх ролей запустите API, затем задачу **verify: API + SQL (демо)** или команду ниже; подробности — `docs/testing.md`.
 
 ```powershell
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj -- --integration --expect-demo-data

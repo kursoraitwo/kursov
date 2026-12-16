@@ -45,7 +45,13 @@ internal static class IntegrationChecks
                 Require(products.Any(p=>p.Name=="Детский"),"Демо-продукт Детский");
                 Require(components.Count>=4 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
                 Require(dictionaries.Count>=13 && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Service") && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Digital"),"Обязательные справочники, включая Service и Digital");
+                Require(components.All(c=>DictionaryName(dictionaries,DictionaryCodes.ComponentType,c.Type)==c.TypeName) && initiatives.All(i=>DictionaryName(dictionaries,DictionaryCodes.Priority,i.Priority)==i.PriorityName) && tasks.All(t=>DictionaryName(dictionaries,DictionaryCodes.Priority,t.Priority)==t.PriorityName) && risks.All(r=>DictionaryName(dictionaries,DictionaryCodes.RiskLevel,r.Level)==r.LevelName) && kpis.All(k=>DictionaryName(dictionaries,DictionaryCodes.KpiUnit,k.Unit)==k.UnitName),"Русские названия справочников в пяти бизнес-таблицах");
             }
+            if (components.FirstOrDefault() is { } component) { var detail=await api.Get<ComponentDto>($"api/components/{component.Id}"); Require(detail.TypeName==component.TypeName,"Компонент: название типа в деталях"); }
+            if (initiatives.FirstOrDefault() is { } initiative) { var detail=await api.Get<InitiativeDto>($"api/initiatives/{initiative.Id}"); Require(detail.PriorityName==initiative.PriorityName,"Инициатива: название приоритета в деталях"); }
+            if (tasks.FirstOrDefault() is { } task) { var detail=await api.Get<TaskDto>($"api/tasks/{task.Id}"); Require(detail.PriorityName==task.PriorityName,"Задача: название приоритета в деталях"); }
+            if (risks.FirstOrDefault() is { } risk) { var detail=await api.Get<RiskDto>($"api/risks/{risk.Id}"); Require(detail.LevelName==risk.LevelName,"Риск: название уровня в деталях"); }
+            if (kpis.FirstOrDefault() is { } kpiDetail) { var detail=await api.Get<KpiDto>($"api/kpi/{kpiDetail.Id}"); Require(detail.UnitName==kpiDetail.UnitName,"KPI: название единицы в деталях"); }
 
             if (products.FirstOrDefault() is { } product)
             {
@@ -61,7 +67,12 @@ internal static class IntegrationChecks
                 var values=await api.Get<List<KpiValueDto>>($"api/kpi/{kpi.Id}/values");
                 if (expectDemoData && kpi.Name=="Новые клиенты") Require(values.Count>=3,"Демонстрационные значения KPI");
             }
-            if (account.Role is Roles.Head or Roles.ProductManager or Roles.Analyst) await api.Get<ReportSummary>("api/reports/summary");
+            if (account.Role is Roles.Head or Roles.ProductManager or Roles.Analyst)
+            {
+                await api.Get<ReportSummary>("api/reports/summary");
+                var report=await api.Get<ReportSummary>("api/reports/summary?from=2026-10-01&to=2026-12-31");
+                if (expectDemoData) Require(report.Kpis.Count>=5 && report.Kpis.All(row=>kpis.FirstOrDefault(k=>k.Id==row.KpiId) is { } kpi && row.Unit==kpi.UnitName),"Отчёт: названия единиц KPI из справочника");
+            }
             Console.WriteLine($"PASS SQL/API: таблицы и фильтры ({account.Login})");
 
             await api.NoContent(HttpMethod.Post,"api/auth/logout");
@@ -84,6 +95,8 @@ internal static class IntegrationChecks
     }
 
     private static string Password(string login,string fallback) => Environment.GetEnvironmentVariable("CHILDPRODUCT_"+login.ToUpperInvariant()+"_PASSWORD") ?? fallback;
+
+    private static string DictionaryName(IEnumerable<DictionaryItemDto> items,string category,string code) => items.FirstOrDefault(item=>item.Category==category && string.Equals(item.Code,code,StringComparison.OrdinalIgnoreCase))?.Name ?? code;
 
     private static void Require(bool condition,string name)
     {

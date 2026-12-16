@@ -6,7 +6,7 @@ using ChildProduct.Shared;
 
 namespace ChildProduct.Client;
 
-public sealed class ApiException(int status, string message, string? code = null) : Exception(message)
+public sealed class ApiException(int status, string message, string? code = null, Exception? inner = null) : Exception(message,inner)
 {
     public int Status { get; } = status;
     public string? Code { get; } = code;
@@ -100,7 +100,7 @@ public sealed class ApiClient : IDisposable
         HttpResponseMessage response;
         try { response=await _http.SendAsync(request); }
         catch (TaskCanceledException) { throw new ApiException(0,"Сервер не ответил вовремя. Проверьте адрес и доступность сервера."); }
-        catch (HttpRequestException ex) { throw new ApiException(0,$"Не удалось подключиться к серверу. Проверьте адрес и сеть. {ex.Message}"); }
+        catch (HttpRequestException ex) { throw new ApiException(0,"Не удалось подключиться к серверу. Проверьте адрес и сеть.",inner:ex); }
         if (response.IsSuccessStatusCode) return response;
         var (message,code)=await Error(response);
         int status=(int)response.StatusCode;
