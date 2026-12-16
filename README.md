@@ -10,6 +10,7 @@
 | --- | --- |
 | `/home/user/kursov/ChildProduct.sln` | Решение: два основных проекта, общие контракты и тесты. |
 | `/home/user/kursov/Directory.Build.props`, `/home/user/kursov/global.json`, `/home/user/kursov/.gitignore` | Общие настройки, .NET SDK и исключения Git. |
+| `/home/user/kursov/.vscode/`, `/home/user/kursov/scripts/wait-for-api.ps1` | Запуск и отладка из VS Code, сборка и ожидание готовности API. |
 | `/home/user/kursov/src/ChildProduct.Shared/` | `ChildProduct.Shared.csproj`, `Constants.cs`, `Contracts.cs`, `Validation.cs`. |
 | `/home/user/kursov/src/ChildProduct.Server/` | `ChildProduct.Server.csproj`, `Program.cs`, `appsettings.json`, `appsettings.Development.json`, `Properties/launchSettings.json`, `Controllers/`, `Data/`, `Security/`. |
 | `/home/user/kursov/src/ChildProduct.Client/` | `ChildProduct.Client.csproj`, `Program.cs`, `ApiClient.cs`, `Ui.cs`, `appsettings.json`, `Forms/`. |
@@ -28,6 +29,18 @@
 - .NET 8 SDK (или более новый совместимый SDK; `global.json` разрешает переход на более новый SDK, проекты целятся в `net8.0`). Для клиента нужен Windows Desktop runtime .NET 8.
 - SQL Server Express 2019/2022 или новее и SSMS. Для локального запуска по умолчанию используется `localhost\SQLEXPRESS` и Windows Authentication.
 - Для первого `dotnet restore` нужен доступ к NuGet; на Windows при установке SDK пакеты обычно доступны через стандартный источник NuGet.
+
+## 2.1. Запуск в VS Code без ручного терминала
+
+1. Установите **Visual Studio Code**, **.NET 8 SDK** и расширение **C# от Microsoft** (`ms-dotnettools.csharp`). **C# Dev Kit** (`ms-dotnettools.csdevkit`) рекомендуется для удобной работы с решением. VS Code предложит оба расширения при открытии папки; их можно установить через **Extensions**.
+2. Откройте в VS Code **корень репозитория** (`File → Open Folder…`), где лежит `ChildProduct.sln`. Если VS Code спросит о доверии папке, разрешите её для этого проекта.
+3. Выполните SQL-скрипты из этапа 1 ниже: серверу по-прежнему нужна SQL Server Express и база `ChildProductDB`.
+4. Откройте **Run and Debug** (`Ctrl+Shift+D`), выберите **ChildProduct: всё (API + клиент)** и нажмите `F5` или зелёную кнопку запуска. `Ctrl+F5` запускает без отладчика. VS Code сам соберёт решение, запустит API и дождётся ответа `/api/health`; затем откроется окно WinForms. Команды в терминале вводить не нужно.
+5. Для остановки нажмите `Shift+F5` или красный квадрат. Общая конфигурация останавливает сервер и клиент вместе.
+
+Можно запускать части отдельно: **ChildProduct: сервер (API)** и **ChildProduct: клиент (WinForms)**. При отдельном запуске клиента сервер должен быть уже доступен по адресу из `src/ChildProduct.Client/appsettings.json`. Для тестов выберите **Terminal → Run Test Task**; это также запускается из VS Code, без ручного ввода команды.
+
+WinForms работает на **Windows 10/11**. На Linux/macOS можно отлаживать только сервер; окно клиента там не запустится. Логи API доступны в **Debug Console**; обычный терминал при успешном запуске автоматически не открывается.
 
 ## 3. Этап 1 — база данных
 

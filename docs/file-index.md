@@ -10,6 +10,14 @@
 - [`/home/user/kursov/global.json`](../global.json)
 - [`/home/user/kursov/README.md`](../README.md)
 
+## VS Code и вспомогательные скрипты
+
+- [`/home/user/kursov/.vscode/extensions.json`](../.vscode/extensions.json)
+- [`/home/user/kursov/.vscode/launch.json`](../.vscode/launch.json)
+- [`/home/user/kursov/.vscode/settings.json`](../.vscode/settings.json)
+- [`/home/user/kursov/.vscode/tasks.json`](../.vscode/tasks.json)
+- [`/home/user/kursov/scripts/wait-for-api.ps1`](../scripts/wait-for-api.ps1)
+
 ## База данных
 
 - [`/home/user/kursov/database/01_CreateDatabase.sql`](../database/01_CreateDatabase.sql)
