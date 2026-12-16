@@ -6,7 +6,7 @@ namespace ChildProduct.Server.Security;
 public static class SqlDiagnostics
 {
     private const string Unavailable="База данных недоступна. Проверьте SQL Server и строку подключения.";
-    private const string SchemaScript="Выполните database/01_CreateDatabase.sql целиком в SSMS и проверьте, что сервер подключается к ChildProductDB.";
+    private const string SchemaScript="Выполните database/01_CreateDatabase.sql и database/AddClientsModule.sql в SSMS и проверьте, что сервер подключается к ChildProductDB.";
     private const string Connection="Не удалось подключиться к SQL Server. Проверьте, запущен ли сервер и служба SQL Server Browser для именованного экземпляра, а также имя экземпляра и сетевые настройки.";
 
     public static (string Code,string Message) Describe(IEnumerable<(int Number,string Message)> errors)

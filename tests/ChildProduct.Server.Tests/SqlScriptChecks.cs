@@ -12,13 +12,14 @@ internal static class SqlScriptChecks
         string schema=File.ReadAllText(Path.Combine(folder,"01_CreateDatabase.sql"));
         string seed=File.ReadAllText(Path.Combine(folder,"02_SeedData.sql"));
         string verify=File.ReadAllText(Path.Combine(folder,"03_Verify.sql"));
-        foreach (var (name,sql) in new[] { ("01_CreateDatabase.sql",schema),("02_SeedData.sql",seed),("03_Verify.sql",verify) })
+        string clients=File.ReadAllText(Path.Combine(folder,"AddClientsModule.sql"));
+        foreach (var (name,sql) in new[] { ("01_CreateDatabase.sql",schema),("02_SeedData.sql",seed),("03_Verify.sql",verify),("AddClientsModule.sql",clients) })
         {
             var (statements,issues)=Analyze(sql);
             check($"SQL: {name}, столбцы INSERT соответствуют VALUES",statements>0 && issues.Count==0);
         }
 
-        check("SQL: схема создаёт все 12 таблиц",DatabaseSchema.RequiredTables.All(table=>schema.Contains("CREATE TABLE dbo."+table+" (",StringComparison.OrdinalIgnoreCase)));
+        check("SQL: схема создаёт все 12 таблиц",DatabaseSchema.RequiredTables.Take(12).All(table=>schema.Contains("CREATE TABLE dbo."+table+" (",StringComparison.OrdinalIgnoreCase)));
         var indexes=Regex.Matches(schema,@"(?im)^[ \t]*EXEC\(N'CREATE INDEX (?<name>IX_\w+) ON dbo\.(?<table>\w+)\([^\r\n]+\)'\);");
         int guarded=Regex.Matches(schema,@"(?im)IF NOT EXISTS \(SELECT 1 FROM sys\.indexes[^\r\n]+\)\s*\r?\n[ \t]*EXEC\(N'CREATE INDEX").Count;
         check("SQL: 16 индексов создаются динамически и только при отсутствии",indexes.Count==16 && indexes.Cast<Match>().Select(match=>match.Groups["name"].Value).Distinct(StringComparer.OrdinalIgnoreCase).Count()==16 && guarded==16);
@@ -29,6 +30,13 @@ internal static class SqlScriptChecks
         check("SQL: Service и Digital содержат отдельные код и название",HasDictionary(schema,"ComponentType","Service","Сервис",3) && HasDictionary(schema,"ComponentType","Digital","Цифровой канал",4));
         check("SQL: проверка обнаруживает пропущенное значение",Analyze("INSERT dbo.Test(A,B) VALUES(1);").Issues.Count==1);
         check("SQL: 03_Verify показывает отсутствующие справочники",verify.Contains("MissingDictionaryCode",StringComparison.Ordinal));
+        check("SQL: модуль создаёт девять таблиц",DatabaseSchema.RequiredTables.Skip(12).All(table=>clients.Contains("CREATE TABLE dbo."+table+" (",StringComparison.OrdinalIgnoreCase)));
+        check("SQL: модуль не удаляет базу и данные",!Regex.IsMatch(clients,@"(?i)\b(DROP\s+(DATABASE|TABLE)|TRUNCATE|DELETE\s+FROM)\b"));
+        check("SQL: модуль сохраняет семь компонентов",new[] { "Накопительный вклад «Растём вместе»","Накопительный вклад «На будущее»","Платёжная карточка законного представителя","Дополнительная детская платёжная карточка","Основная детская платёжная карточка","Страхование «С заботой о детях»","Программа подарков для юных клиентов" }.All(name=>clients.Contains(name,StringComparison.Ordinal)));
+        check("SQL: связи и компоненты имеют FK и защиту",clients.Contains("FK_ClientProducts_Component FOREIGN KEY REFERENCES dbo.Components(Id)") && clients.Contains("CK_ClientRelationships_Self") && clients.Contains("TR_ClientRelationships_Types"));
+        check("SQL: будущие даты защищены триггерами",clients.Contains("TR_Clients_BirthDate") && clients.Contains("TR_GiftIssuances_Date") && clients.Contains("SYSUTCDATETIME()"));
+        check("SQL: демонстрационные клиенты выключены по умолчанию",clients.Contains("DECLARE @SeedDemoClients bit=0;"));
+        check("SQL: модуль не содержит повторённого хвоста",Regex.Matches(clients,@"(?m)^COMMIT TRANSACTION;").Count==2 && Regex.Matches(clients,@"(?m)^SELECT t\.name AS ClientModuleTable").Count==1);
         RepositoryJoins(check);
     }
 

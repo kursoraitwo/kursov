@@ -18,8 +18,8 @@ public sealed class MainForm : Form
         header.Controls.Add(title); header.Controls.Add(user);
         var navigation=new Panel { Dock=DockStyle.Left,Width=210,BackColor=Color.FromArgb(237,243,248),Padding=new Padding(8) };
         var nav=new FlowLayoutPanel { Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true };
-        Nav("Продукт",()=>new ProductsForm(api)); Nav("Компоненты",()=>new ComponentsForm(api)); Nav("Инициативы",()=>new InitiativesForm(api)); Nav("Задачи",()=>new TasksForm(api)); Nav("Риски",()=>new RisksForm(api)); Nav("KPI",()=>new KPIForm(api));
-        if (Ui.HasRole(api,Roles.Head,Roles.Analyst,Roles.ProductManager)) Nav("Отчёты",()=>new ReportsForm(api));
+        Nav("Продукт",()=>new ProductsForm(api)); Nav("Компоненты",()=>new ComponentsForm(api)); Nav("Клиенты",()=>new ClientsForm(api)); Nav("Инициативы",()=>new InitiativesForm(api)); Nav("Задачи",()=>new TasksForm(api)); Nav("Риски",()=>new RisksForm(api)); Nav("KPI",()=>new KPIForm(api));
+        if (Ui.HasRole(api,Roles.Head,Roles.Analyst,Roles.ProductManager)) { Nav("Отчёты",()=>new ReportsForm(api)); Nav("Отчёты по клиентам",()=>new ClientReportsForm(api)); }
         if (Ui.HasRole(api,Roles.Admin)) { Nav("Пользователи",()=>new UsersForm(api)); Nav("Роли",()=>new RolesForm(api)); Nav("Справочники",()=>new DictionariesForm(api)); Nav("Журнал действий",()=>new AuditLogsForm(api)); }
         var password=new Button { Text="Сменить пароль",Width=185,Height=38,Margin=new Padding(3) }; password.Click+=async (_,_)=>await Ui.Run(ChangePassword); nav.Controls.Add(password);
         var logout=new Button { Text="Выйти",Width=185,Height=38,Margin=new Padding(3) }; logout.Click+=async (_,_)=>await Ui.Run(Logout); nav.Controls.Add(logout);

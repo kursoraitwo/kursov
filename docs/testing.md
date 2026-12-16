@@ -2,9 +2,9 @@
 
 ## 1. База данных
 
-В SSMS выполните `database/01_CreateDatabase.sql`, `database/02_SeedData.sql`, затем `database/03_Verify.sql`. Ожидается:
+В SSMS выполните `database/01_CreateDatabase.sql`, `database/02_SeedData.sql`, затем `database/03_Verify.sql` и `database/AddClientsModule.sql`. Ожидается:
 
-- результат `MissingTable` пуст; 12 таблиц схемы `dbo`: `Roles`, `Users`, `Products`, `DictionaryItems`, `Components`, `Initiatives`, `Tasks`, `Risks`, `KPI`, `KPIValues`, `Documents`, `AuditLogs`;
+- результат `MissingTable` пуст; 12 базовых таблиц схемы `dbo` (модуль добавляет ещё 9): `Roles`, `Users`, `Products`, `DictionaryItems`, `Components`, `Initiatives`, `Tasks`, `Risks`, `KPI`, `KPIValues`, `Documents`, `AuditLogs`;
 - результат `MissingIndex` пуст; 16 дополнительных индексов, созданных только при отсутствии;
 - результат `MissingDictionaryCode` пуст; 13 справочных значений, включая `ComponentType/Service` и `ComponentType/Digital`;
 - 4 роли и 4 активных демо-пользователя;
@@ -19,7 +19,7 @@
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj
 ```
 
-Проверяются 90 условий: PBKDF2/соль, подпись и срок токена, валидация (включая названия ролей), KPI/проценты, CSV BOM и защита от формул, повторный вход и смена адреса HTTP-клиента, типы SQL-параметров, список таблиц, диагностика SQL 468, все шесть JOIN со справочниками, русские надписи/журнал, отсутствие подсказки README в окне входа, соответствие столбцов/значений INSERT и повторное создание индексов в SQL-скриптах. SQL Server для этих тестов не нужен.
+Проверяются 136 условий: PBKDF2/соль, подпись и срок токена, валидация (включая названия ролей), KPI/проценты, CSV BOM и защита от формул, повторный вход и смена адреса HTTP-клиента, типы SQL-параметров, список таблиц, диагностика SQL 468, все шесть JOIN со справочниками, русские надписи/журнал, отсутствие подсказки README в окне входа, соответствие столбцов/значений INSERT и повторное создание индексов в SQL-скриптах. SQL Server для этих тестов не нужен.
 
 ## 3. HTTP и роли (PowerShell)
 
@@ -48,7 +48,7 @@ Invoke-RestMethod "$base/users" -Headers $adminHeaders
 Invoke-RestMethod "$base/audit" -Headers $adminHeaders
 ```
 
-Ожидаемое: 200; `/health/database` возвращает `status=ok` только при наличии всех 12 таблиц в схеме `dbo`. Если таблицы отсутствуют, ответ 503 содержит `missingTables`, код `database_schema_missing` и подсказку. Без токена защищённый endpoint возвращает 401; аналитик на `/users` — 403.
+Ожидаемое: 200; `/health/database` возвращает `status=ok` только при наличии всех 21 таблиц в схеме `dbo`. Если таблицы отсутствуют, ответ 503 содержит `missingTables`, код `database_schema_missing` и подсказку. Без токена защищённый endpoint возвращает 401; аналитик на `/users` — 403.
 
 Автоматическая проверка реального SQL (API должен быть уже запущен):
 
@@ -108,3 +108,7 @@ Invoke-RestMethod -Method Delete -Uri "$base/kpi/$($kpi.id)" -Headers $analystHe
 - SQL-скрипты разобраны парсером T-SQL без синтаксических ошибок; отдельная проверка INSERT обнаружила и предотвратила повторение ошибки с пропущенными кодами `Service` и `Digital`; PBKDF2-хеши четырёх демо-паролей проверены отдельно.
 - При попытке входа с корректным форматом без SQL Server API вернул 503 с кодом `database_connection_failed` и подсказкой; это подтверждает обработку сетевой ошибки SQL без раскрытия строки подключения.
 - SQL Server Express/SSMS и графический Windows Forms в этой Linux-среде отсутствуют: выполнение SQL, интеграционные сценарии с БД и визуальный запуск клиента не подтверждены; соответствующие инструкции приведены выше.
+
+## Модуль клиентов
+
+После `database/AddClientsModule.sql` проверьте девять таблиц и семь компонентов в конце скрипта. `GET /api/clients` доступен всем четырём ролям; `GET /api/clientproducts`, `/api/gifts/catalog`, `/api/reports/clients` — Head/ProductManager/Analyst; мутации — только ProductManager. Для полного сценария с вымышленными данными добавьте `--clients` к команде интеграции. Он проверяет связи, два вклада, карточки, страхование, подарок, аудит, отчёт и деактивацию без физического удаления клиентов. Подробности: [clients-module.md](clients-module.md).

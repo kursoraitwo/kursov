@@ -79,7 +79,7 @@ public sealed partial class SqlRepository
             await EnsureProduct(c,tx,m.ProductId,ct);
             if (old.ProductId != m.ProductId)
             {
-                object? used = await Scalar(c,tx,"SELECT (SELECT COUNT(*) FROM dbo.Initiatives WHERE ComponentId=@Id)+(SELECT COUNT(*) FROM dbo.Tasks WHERE ComponentId=@Id)+(SELECT COUNT(*) FROM dbo.KPI WHERE ComponentId=@Id)",ct,("@Id",id));
+                object? used = await Scalar(c,tx,"SELECT (SELECT COUNT(*) FROM dbo.Initiatives WHERE ComponentId=@Id)+(SELECT COUNT(*) FROM dbo.Tasks WHERE ComponentId=@Id)+(SELECT COUNT(*) FROM dbo.KPI WHERE ComponentId=@Id)+(SELECT COUNT(*) FROM dbo.ClientProducts WHERE ComponentId=@Id)",ct,("@Id",id));
                 if (used is int count && count > 0) throw DomainException.Conflict("Нельзя перенести компонент с привязанными данными в другой продукт.");
             }
             await EnsureDictionary(c,tx,DictionaryCodes.ComponentType,m.Type,ct,old.Type);
@@ -94,6 +94,7 @@ public sealed partial class SqlRepository
         await Write(async (c,tx) =>
         {
             if (await Scalar(c,tx,"SELECT Id FROM dbo.Components WITH (UPDLOCK,HOLDLOCK) WHERE Id=@Id",ct,("@Id",id)) is not int) throw DomainException.NotFound("Компонент");
+            if (await Scalar(c,tx,"SELECT COUNT(*) FROM dbo.ClientProducts WHERE ComponentId=@Id",ct,("@Id",id)) is int linked && linked>0) throw DomainException.Conflict("Нельзя удалить компонент с подключёнными клиентами. Переведите его в архив, чтобы сохранить историю.");
             await Execute(c,tx,"UPDATE dbo.Initiatives SET ComponentId=NULL,UpdatedAt=SYSUTCDATETIME() WHERE ComponentId=@Id",ct,("@Id",id));
             await Execute(c,tx,"DELETE dbo.Components WHERE Id=@Id",ct,("@Id",id));
             await Audit(c,tx,actor,"ComponentDeleted","Components",id.ToString(),null,ct);

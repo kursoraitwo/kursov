@@ -8,6 +8,7 @@ public static class Roles
     public const string Analyst = "Analyst";
     public const string ManagerOrHead = ProductManager + "," + Head;
     public const string Reports = ProductManager + "," + Head + "," + Analyst;
+    public const string ClientServices = ProductManager + "," + Head + "," + Analyst;
 
     public static string Label(string role) => role.ToUpperInvariant() switch
     {

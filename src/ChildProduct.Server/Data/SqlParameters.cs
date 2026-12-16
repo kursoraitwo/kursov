@@ -13,14 +13,20 @@ internal static class SqlParameters
         if (value is not null) return new SqlParameter(name,value);
         return name switch
         {
-            "@Product" or "@Component" or "@Initiative" or "@Assignee" or "@Owner" or "@Actor" or "@User" or "@Kpi" or "@Role" or "@Iterations" => Null(name,SqlDbType.Int),
-            "@Active" => Null(name,SqlDbType.Bit),
-            "@Search" => Null(name,SqlDbType.NVarChar,-1),
-            "@Status" => Null(name,SqlDbType.NVarChar,24),
+            "@Product" or "@Component" or "@Initiative" or "@Assignee" or "@Owner" or "@Actor" or "@User" or "@Kpi" or "@Role" or "@Iterations" or "@Client" or "@Child" or "@Parent" or "@Representative" or "@Holder" or "@Gift" or "@ClientProduct" or "@Term" or "@Min" or "@Max" => Null(name,SqlDbType.Int),
+            "@Active" or "@Legal" or "@Replenish" => Null(name,SqlDbType.Bit),
+            "@Search" or "@Settings" => Null(name,SqlDbType.NVarChar,-1),
+            "@Status" or "@Type" or "@ServiceStatus" or "@Currency" or "@Capitalization" => Null(name,SqlDbType.NVarChar,32),
             "@Category" => Null(name,SqlDbType.NVarChar,40),
             "@Code" => Null(name,SqlDbType.NVarChar,64),
-            "@Id" => Null(name,SqlDbType.NVarChar,80), // Nullable audit entity ID; lookup IDs are non-null and inferred as int.
-            "@Due" or "@Period" or "@From" or "@To" => Null(name,SqlDbType.Date),
+            "@Phone" => Null(name,SqlDbType.NVarChar,30),
+            "@Last" or "@First" => Null(name,SqlDbType.NVarChar,100),
+            "@Name" or "@Payment" or "@AgeCategory" => Null(name,SqlDbType.NVarChar,200),
+            "@Conditions" => Null(name,SqlDbType.NVarChar,2000),
+            "@EntityId" or "@Id" => Null(name,SqlDbType.NVarChar,80), // Nullable audit entity ID; lookup IDs are non-null and inferred as int.
+            "@Due" or "@Period" or "@From" or "@To" or "@Start" or "@End" or "@Birth" or "@Expiration" or "@GiftDate" => Null(name,SqlDbType.Date),
+            "@Amount" or "@Coverage" or "@Premium" => new SqlParameter(name,SqlDbType.Decimal) { Precision=18,Scale=2,Value=DBNull.Value },
+            "@Rate" => new SqlParameter(name,SqlDbType.Decimal) { Precision=9,Scale=4,Value=DBNull.Value },
             "@Hash" => Null(name,SqlDbType.VarBinary,32),
             "@Salt" => Null(name,SqlDbType.VarBinary,16),
             _ => new SqlParameter(name,DBNull.Value)

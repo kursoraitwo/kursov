@@ -28,6 +28,15 @@ public sealed partial class SqlRepository(IConfiguration configuration)
         return result;
     }
 
+    private static async Task<IReadOnlyList<T>> Query<T>(SqlConnection connection, SqlTransaction? tx, string sql, Func<SqlDataReader,T> map, CancellationToken ct, params (string, object?)[] parameters)
+    {
+        await using SqlCommand command = Command(connection, tx, sql, parameters);
+        await using SqlDataReader reader = await command.ExecuteReaderAsync(ct);
+        var result = new List<T>();
+        while (await reader.ReadAsync(ct)) result.Add(map(reader));
+        return result;
+    }
+
     private async Task<T?> One<T>(string sql, Func<SqlDataReader,T> map, CancellationToken ct, params (string, object?)[] parameters) where T : class
     {
         await using SqlConnection connection = await Open(ct);

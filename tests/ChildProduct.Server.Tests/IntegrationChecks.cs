@@ -25,7 +25,7 @@ internal static class IntegrationChecks
             if (account.Role==Roles.Admin)
             {
                 var database=await api.Get<JsonElement>("api/health/database");
-                Require(database.GetProperty("status").GetString()=="ok","Схема SQL: 12 таблиц");
+                Require(database.GetProperty("status").GetString()=="ok","Схема SQL: 21 таблица");
                 await api.Get<List<UserDto>>("api/users");
                 await api.Get<List<RoleDto>>("api/roles");
                 await api.Get<List<AuditDto>>("api/audit");
@@ -40,10 +40,14 @@ internal static class IntegrationChecks
             var kpis=await api.Get<List<KpiDto>>("api/kpi");
             var documents=await api.Get<List<DocumentDto>>("api/documents");
             var dictionaries=await api.Get<List<DictionaryItemDto>>("api/dictionaries");
+            var clients=await api.Get<List<ClientDto>>("api/clients");
+            if (account.Role is Roles.Head or Roles.ProductManager or Roles.Analyst) { await api.Get<List<ClientProductDto>>("api/clientproducts"); await api.Get<List<GiftCatalogDto>>("api/gifts/catalog"); await api.Get<ClientReportDto>("api/reports/clients"); }
+            else { await Status(api,403,"api/clientproducts"); await Status(api,403,"api/reports/clients"); }
+            if (account.Role!=Roles.ProductManager) await StatusMutation(api,403,"api/clients",new ClientSave());
             if (expectDemoData)
             {
                 Require(products.Any(p=>p.Name=="Детский"),"Демо-продукт Детский");
-                Require(components.Count>=4 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
+                Require(components.Count>=11 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
                 Require(dictionaries.Count>=13 && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Service") && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Digital"),"Обязательные справочники, включая Service и Digital");
                 Require(components.All(c=>DictionaryName(dictionaries,DictionaryCodes.ComponentType,c.Type)==c.TypeName) && initiatives.All(i=>DictionaryName(dictionaries,DictionaryCodes.Priority,i.Priority)==i.PriorityName) && tasks.All(t=>DictionaryName(dictionaries,DictionaryCodes.Priority,t.Priority)==t.PriorityName) && risks.All(r=>DictionaryName(dictionaries,DictionaryCodes.RiskLevel,r.Level)==r.LevelName) && kpis.All(k=>DictionaryName(dictionaries,DictionaryCodes.KpiUnit,k.Unit)==k.UnitName),"Русские названия справочников в пяти бизнес-таблицах");
             }
@@ -101,6 +105,13 @@ internal static class IntegrationChecks
     private static void Require(bool condition,string name)
     {
         if (!condition) throw new Exception("Интеграционная проверка не пройдена: "+name);
+    }
+
+    private static async Task StatusMutation(ApiClient api,int expected,string path,object model)
+    {
+        try { await api.Post<JsonElement>(path,model); }
+        catch (ApiException ex) when (ex.Status==expected) { return; }
+        throw new Exception($"Ожидался HTTP {expected} для POST {path}.");
     }
 
     private static async Task Status(ApiClient api,int expected,string path)

@@ -11,6 +11,7 @@
 | `database/01_CreateDatabase.sql` | Идемпотентное создание ChildProductDB и справочников; не удаляет данные. |
 | `database/02_SeedData.sql` | Идемпотентное наполнение; хеши PBKDF2, без открытых паролей. |
 | `database/03_Verify.sql` | Проверка таблиц, количества данных и длины хешей. |
+| `database/AddClientsModule.sql` | Клиенты, связи, подключения, специальные услуги, настройки и подарки; идемпотентное расширение. |
 
 ## Поток запросов
 
@@ -59,6 +60,10 @@ Windows Forms → ApiClient (HTTP/JSON, Authorization: Bearer) → ASP.NET Core
 | GET | `/api/audit?search=&from=&to=&action=` | администратор |
 
 Все коллекции поддерживают `search`; доменные коллекции также `productId`, где применимо, и `status` для инициатив, задач, рисков и продуктов. Параметры фильтров не обязательны. Ошибки: 400 (валидация), 401 (авторизация), 403 (роль), 404, 409 (уникальность/бизнес-конфликт), 503 (БД недоступна или конфликт правил сравнения SQL 468), 500 (неожиданная ошибка). Формат ошибок — `application/problem+json` (`detail`, `errors`, `code` для диагностируемых ошибок SQL).
+
+## Модуль клиентов
+
+Клиенты — записи, не учётные записи сотрудников. `ClientsController`, `ClientRelationshipsController`, `ClientProductsController`, `GiftsController` используют существующий `ApiController`, JWT, роли и транзакционный `SqlRepository`. Специализированные данные находятся в `DepositDetails`, `CardDetails`, `InsuranceDetails`, `GiftIssuances`; настройки — в `ComponentServiceSettings` и `GiftCatalog`. История мутаций хранится в существующем `AuditLogs`. Полная матрица, API, SQL и список файлов: [clients-module.md](clients-module.md).
 
 ## Этапы разработки и проверки
 

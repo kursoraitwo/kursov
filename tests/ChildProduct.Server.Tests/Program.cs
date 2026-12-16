@@ -55,6 +55,7 @@ Check("CSV: защита от формул",csvText.Contains("'=опасно"));
 Check("CSV: отрицательное числовое отклонение",csvText.Contains(";-2;80"));
 
 await ClientChecks.Run(Check);
+ClientModuleChecks.Run(Check);
 await DatabaseChecks.Run(Check);
 SqlScriptChecks.Run(Check);
 Console.WriteLine($"Всего проверок: {passed}");
@@ -64,6 +65,7 @@ if (args.Contains("--integration"))
     int index=Array.IndexOf(args,"--url");
     string url=index>=0 && index+1<args.Length ? args[index+1] : "http://localhost:5080/";
     await IntegrationChecks.Run(url,args.Contains("--expect-demo-data"));
+    if (args.Contains("--clients")) await ClientIntegrationChecks.Run(url);
 }
 
 sealed class TestEnvironment : IWebHostEnvironment

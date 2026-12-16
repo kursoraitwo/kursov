@@ -16,9 +16,10 @@ internal static class DatabaseChecks
         check("SQL: хеш и соль сохраняют размеры",SqlParameters.Create("@Hash",null).Size==32 && SqlParameters.Create("@Salt",null).Size==16 && SqlParameters.Create("@Iterations",null).SqlDbType==SqlDbType.Int);
         check("SQL: ID записи и ID аудита различаются",SqlParameters.Create("@Id",5).SqlDbType==SqlDbType.Int && SqlParameters.Create("@Id",null).SqlDbType==SqlDbType.NVarChar);
 
-        check("БД: полный список содержит 12 таблиц",DatabaseSchema.RequiredTables.Count==12 && DatabaseSchema.MissingTables(DatabaseSchema.RequiredTables).Count==0);
+        check("БД: полный список содержит 21 таблицу",DatabaseSchema.RequiredTables.Count==21 && DatabaseSchema.MissingTables(DatabaseSchema.RequiredTables).Count==0);
         check("БД: отсутствующие таблицы определяются без учёта регистра",DatabaseSchema.MissingTables(DatabaseSchema.RequiredTables.Where(name=>name!="Components" && name!="KPIValues").Select(name=>name.ToLowerInvariant())).SequenceEqual(new[] { "Components","KPIValues" }));
 
+        check("БД: модуль клиентов обнаруживается отдельно",DatabaseSchema.MissingTables(DatabaseSchema.RequiredTables.Take(12)).SequenceEqual(new[] { "Clients","ClientRelationships","ClientProducts","DepositDetails","CardDetails","InsuranceDetails","ComponentServiceSettings","GiftCatalog","GiftIssuances" }));
         var missing=SqlDiagnostics.Describe(208,"Invalid object name 'dbo.Components'.");
         check("БД: отсутствующая таблица указана явно",missing.Code=="database_schema_missing" && missing.Message.Contains("dbo.Components") && missing.Message.Contains("01_CreateDatabase.sql"));
         check("БД: отсутствующий столбец отличается от таблицы",SqlDiagnostics.Describe(207,"Invalid column name 'Foo'.").Code=="database_schema_mismatch");
