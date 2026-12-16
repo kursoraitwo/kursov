@@ -81,12 +81,30 @@ public abstract class CrudForm<T> : Form where T:class
 
     protected async Task LoadDataAsync()
     {
-        if (_loading) return; _loading=true; try { long? id=Selected is { } current ? Id(current) : null; _all=(await FetchAsync()).ToArray(); foreach (FilterSpec filter in _filters) filter.Populate(_all); Apply(); if (id is { } selected) foreach (DataGridViewRow row in Grid.Rows) if (row.DataBoundItem is T item && Id(item)==selected) { Grid.CurrentCell=row.Cells[0]; break; } }
+        if (_loading || IsDisposed || Disposing) return;
+        _loading=true; _count.Text="Загрузка…";
+        try
+        {
+            long? id=Selected is { } current ? Id(current) : null;
+            T[] data=(await FetchAsync()).ToArray();
+            if (IsDisposed || Disposing) return;
+            _all=data;
+            foreach (FilterSpec filter in _filters) filter.Populate(_all);
+            Apply();
+            if (id is { } selected) foreach (DataGridViewRow row in Grid.Rows) if (row.DataBoundItem is T item && Id(item)==selected) { Grid.CurrentCell=row.Cells[0]; break; }
+        }
+        catch (ApiException) when (IsDisposed || Disposing) { return; }
+        catch (Exception)
+        {
+            if (!IsDisposed && !Disposing) _count.Text="Не удалось загрузить данные. Нажмите «Обновить».";
+            throw;
+        }
         finally { _loading=false; }
     }
 
     private void Apply()
     {
+        if (IsDisposed || Disposing) return;
         string search=SearchBox.Text.Trim(); IEnumerable<T> rows=_all;
         if (search.Length>0) rows=rows.Where(i=>SearchText(i).Contains(search,StringComparison.CurrentCultureIgnoreCase));
         foreach (FilterSpec filter in _filters) if (filter.Combo.SelectedItem is Option { Value:not null } option) rows=rows.Where(i=>Equals(filter.Value(i),option.Value));
@@ -95,6 +113,7 @@ public abstract class CrudForm<T> : Form where T:class
 
     private void UpdateActions()
     {
+        if (IsDisposed || Disposing) return;
         T? item=Selected; _add.Enabled=CanCreate; _edit.Enabled=item is not null && CanEditItem(item); _delete.Enabled=item is not null && CanDeleteItem(item);
         foreach (ActionButton action in _actions) action.Button.Enabled=item is not null && (action.Enabled?.Invoke(item) ?? true);
     }

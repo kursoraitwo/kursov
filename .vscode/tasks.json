@@ -53,6 +53,16 @@
       "problemMatcher": [],
       "group": { "kind": "test", "isDefault": true },
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "verify: API + SQL (демо)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj", "--", "--integration", "--expect-demo-data"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     }
   ]
 }

@@ -1,4 +1,3 @@
-using System.Data;
 using System.Globalization;
 using System.Text.Json;
 using ChildProduct.Server.Security;
@@ -72,15 +71,7 @@ public sealed partial class SqlRepository(IConfiguration configuration)
     private static SqlCommand Command(SqlConnection connection, SqlTransaction? tx, string sql, params (string, object?)[] parameters)
     {
         var command = new SqlCommand(sql, connection, tx) { CommandTimeout = 30 };
-        foreach ((string name, object? value) in parameters)
-        {
-            if (value is byte[] bytes) command.Parameters.Add(name, SqlDbType.VarBinary, bytes.Length > 8000 ? -1 : Math.Max(1, bytes.Length)).Value = bytes;
-            else if (value is DateOnly date) command.Parameters.Add(name, SqlDbType.Date).Value = date.ToDateTime(TimeOnly.MinValue);
-            else if (value is null && name is "@Hash" or "@Salt") command.Parameters.Add(name, SqlDbType.VarBinary, name == "@Hash" ? 32 : 16).Value = DBNull.Value;
-            else if (value is null && name == "@Iterations") command.Parameters.Add(name, SqlDbType.Int).Value = DBNull.Value;
-            else if (value is null && name is "@Plan" or "@Actual") command.Parameters.Add(name, SqlDbType.Decimal).Value = DBNull.Value;
-            else command.Parameters.AddWithValue(name, value ?? DBNull.Value);
-        }
+        foreach ((string name, object? value) in parameters) command.Parameters.Add(SqlParameters.Create(name,value));
         return command;
     }
 
@@ -139,10 +130,11 @@ public sealed partial class SqlRepository(IConfiguration configuration)
         if (Convert.ToInt32(value) == 0 && !string.Equals(current,code,StringComparison.OrdinalIgnoreCase)) throw DomainException.Conflict("Значение справочника деактивировано.");
     }
 
-    public async Task<bool> DatabaseHealthy(CancellationToken ct)
+    public async Task<IReadOnlyList<string>> MissingTables(CancellationToken ct)
     {
-        await using SqlConnection c = await Open(ct);
-        object? value = await Scalar(c,null,"SELECT COUNT(*) FROM sys.tables WHERE name IN (N'Roles',N'Users',N'Products',N'Components',N'Initiatives',N'Tasks',N'KPI',N'KPIValues',N'Documents',N'AuditLogs',N'Risks',N'DictionaryItems')",ct);
-        return value is int n && n == 12;
+        var tables=await Query("SELECT t.name FROM sys.tables t WHERE t.schema_id=SCHEMA_ID(N'dbo') AND t.is_ms_shipped=0",r=>S(r,"name"),ct);
+        return DatabaseSchema.MissingTables(tables);
     }
+
+    public async Task<bool> DatabaseHealthy(CancellationToken ct) => (await MissingTables(ct)).Count==0;
 }

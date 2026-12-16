@@ -17,7 +17,7 @@
 | `/home/user/kursov/database/01_CreateDatabase.sql` | Создание базы, таблиц, ключей, индексов и справочников. |
 | `/home/user/kursov/database/02_SeedData.sql` | Демонстрационные пользователи, продукт, компоненты, инициативы, задачи, риски, KPI, документ и аудит. |
 | `/home/user/kursov/database/03_Verify.sql` | Проверка схемы, данных и хешей. |
-| `/home/user/kursov/tests/ChildProduct.Server.Tests/` | `ChildProduct.Server.Tests.csproj`, `Program.cs`: автономные тесты без SQL. |
+| `/home/user/kursov/tests/ChildProduct.Server.Tests/` | `ChildProduct.Server.Tests.csproj`, `Program.cs`, автономные проверки и необязательная интеграционная проверка API/SQL. |
 | `/home/user/kursov/docs/architecture.md` | Архитектура, REST API, роли и этапы. |
 | `/home/user/kursov/docs/database.md` | Описание таблиц, связей, ограничений и правил. |
 | `/home/user/kursov/docs/user-guide.md` | Руководство пользователя. |
@@ -38,7 +38,7 @@
 4. Откройте **Run and Debug** (`Ctrl+Shift+D`), выберите **ChildProduct: всё (API + клиент)** и нажмите `F5` или зелёную кнопку запуска. `Ctrl+F5` запускает без отладчика. VS Code сам соберёт решение, запустит API и дождётся ответа `/api/health`; затем откроется окно WinForms. Команды в терминале вводить не нужно.
 5. Для остановки нажмите `Shift+F5` или красный квадрат. Общая конфигурация останавливает сервер и клиент вместе.
 
-Можно запускать части отдельно: **ChildProduct: сервер (API)** и **ChildProduct: клиент (WinForms)**. При отдельном запуске клиента сервер должен быть уже доступен по адресу из `src/ChildProduct.Client/appsettings.json`. Для тестов выберите **Terminal → Run Test Task**; это также запускается из VS Code, без ручного ввода команды.
+Можно запускать части отдельно: **ChildProduct: сервер (API)** и **ChildProduct: клиент (WinForms)**. При отдельном запуске клиента сервер должен быть уже доступен по адресу из `src/ChildProduct.Client/appsettings.json`. Для автономных тестов выберите **Terminal → Run Test Task**. Для проверки реального SQL и всех ролей после запуска API выберите **Tasks: Run Task → verify: API + SQL (демо)**; это также запускается из VS Code, без ручного ввода команды.
 
 WinForms работает на **Windows 10/11**. На Linux/macOS можно отлаживать только сервер; окно клиента там не запустится. Логи API доступны в **Debug Console**; обычный терминал при успешном запуске автоматически не открывается.
 
@@ -49,12 +49,18 @@ WinForms работает на **Windows 10/11**. На Linux/macOS можно о
 - Конфигурация клиента запускает `ChildProduct.Client.dll`, созданный сборкой; если файл отсутствует, выполните **Tasks: Run Build Task** и проверьте ошибки сборки.
 - Если ошибка остаётся, откройте **View → Debug Console** и сохраните первое сообщение запуска. Оно покажет, отсутствует ли runtime, не удалось ли найти сборку или завершился ли сам процесс.
 
+### Если таблицы пусты или появляется «База данных недоступна»
+
+- Клиент обращается к API, а API — к SQL Server. Ответ 200 от `/api/health` означает, что работает только API; он не подтверждает доступность SQL.
+- В SSMS выполните `database/01_CreateDatabase.sql` целиком, затем `02_SeedData.sql` и `03_Verify.sql`. В диагностике API при SQL-коде 208 теперь указывается отсутствующая таблица, если она известна. При ошибке входа или сети проверьте экземпляр, службу SQL Server/SQL Server Browser и права Windows-пользователя, от имени которого запущен VS Code.
+- Если ошибка остаётся, в VS Code откройте **View → Debug Console**, выберите сессию **ChildProduct: сервер (API)** и сохраните первое сообщение `Ошибка SQL Server (код …)` вместе с текстом исключения. Не присылайте пароли или полную строку подключения с секретами.
+
 ## 3. Этап 1 — база данных
 
 1. Запустите SSMS и подключитесь к `localhost\SQLEXPRESS` (или своему экземпляру).
 2. Откройте `database/01_CreateDatabase.sql`, выполните целиком (`F5`). Скрипт создаёт `ChildProductDB`, если её нет, и не удаляет данные.
 3. Выполните `database/02_SeedData.sql` целиком. Повторный запуск не перезаписывает существующих пользователей/пароли и не дублирует данные.
-4. Выполните `database/03_Verify.sql`: ожидается 12 таблиц, 4 роли, продукт «Детский», компоненты, инициативы, задачи, KPI, значения и `PasswordHashesWithWrongLength = 0`.
+4. Выполните `database/03_Verify.sql`: первый результат `MissingTable` должен быть пуст; далее показаны 12 таблиц и количество строк в каждой. Ожидаются 4 роли, продукт «Детский», компоненты, инициативы, задачи, риски, KPI, значения и `PasswordHashesWithWrongLength = 0`.
 
 Для командной строки SSMS/SQL Server (необязательно, если скрипты уже выполнены через SSMS):
 
@@ -91,7 +97,7 @@ dotnet run --project src/ChildProduct.Server/ChildProduct.Server.csproj
 curl.exe http://localhost:5080/api/health
 ```
 
-Ожидается `{"status":"ok","application":"ChildProduct.Server"}`. Этот endpoint проверяет процесс, не БД. Для проверки БД войдите администратором и вызовите `GET /api/health/database` (см. `docs/testing.md`).
+Ожидается `{"status":"ok","application":"ChildProduct.Server"}`. Этот endpoint проверяет процесс, не БД. Для проверки БД войдите администратором и вызовите `GET /api/health/database` (см. `docs/testing.md`); если схема неполная, ответ 503 перечислит отсутствующие таблицы в `missingTables`.
 
 Настройки: `src/ChildProduct.Server/appsettings.json`. Строка подключения по умолчанию:
 
@@ -99,7 +105,7 @@ curl.exe http://localhost:5080/api/health
 Server=localhost\SQLEXPRESS;Database=ChildProductDB;Integrated Security=true;Encrypt=true;TrustServerCertificate=true;Connect Timeout=10;
 ```
 
-Для другого экземпляра/SQL-учётной записи задайте переменную окружения `ConnectionStrings__ChildProductDB` (двойное подчёркивание). Для Production задайте `Auth__SigningKey` длиной не менее 32 байт; без него сервер не стартует в Production. В Development при пустом ключе генерируется случайный ключ на время процесса; после перезапуска требуется повторный вход. Не храните реальные секреты в Git.
+Для другого экземпляра/SQL-учётной записи задайте переменную окружения `ConnectionStrings__ChildProductDB` (двойное подчёркивание) или измените строку в `src/ChildProduct.Server/appsettings.json`. Используйте тот же экземпляр, к которому подключаетесь в SSMS; `localhost\SQLEXPRESS` и `localhost` (экземпляр по умолчанию) — разные адреса. Для Production задайте `Auth__SigningKey` длиной не менее 32 байт; без него сервер не стартует в Production. В Development при пустом ключе генерируется случайный ключ на время процесса; после перезапуска требуется повторный вход. Не храните реальные секреты в Git.
 
 ```powershell
 $env:ConnectionStrings__ChildProductDB = 'Server=localhost\SQLEXPRESS;Database=ChildProductDB;Integrated Security=true;Encrypt=true;TrustServerCertificate=true;'
@@ -128,7 +134,11 @@ dotnet build ChildProduct.sln
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj
 ```
 
-Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; он проверяет PBKDF2, подпись токена, валидацию, KPI, отчёт и CSV. Для интеграционной проверки SQL/ролей используйте `docs/testing.md`.
+Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; 60 автономных проверок покрывают PBKDF2, подпись токена, валидацию, KPI, отчёт, CSV, повторный вход/смену адреса клиента и диагностику SQL. Для проверки реальной БД и четырёх ролей запустите API, затем задачу **verify: API + SQL (демо)** или команду ниже; подробности — `docs/testing.md`.
+
+```powershell
+dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj -- --integration --expect-demo-data
+```
 
 ## 7. Роли и функциональность
 

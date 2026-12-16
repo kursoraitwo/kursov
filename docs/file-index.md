@@ -60,9 +60,11 @@
 - [`/home/user/kursov/src/ChildProduct.Server/Data/AuditRepository.cs`](../src/ChildProduct.Server/Data/AuditRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/AuthRepository.cs`](../src/ChildProduct.Server/Data/AuthRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/CatalogRepository.cs`](../src/ChildProduct.Server/Data/CatalogRepository.cs)
+- [`/home/user/kursov/src/ChildProduct.Server/Data/DatabaseSchema.cs`](../src/ChildProduct.Server/Data/DatabaseSchema.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/DocumentRepository.cs`](../src/ChildProduct.Server/Data/DocumentRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/KpiRepository.cs`](../src/ChildProduct.Server/Data/KpiRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/ReportRepository.cs`](../src/ChildProduct.Server/Data/ReportRepository.cs)
+- [`/home/user/kursov/src/ChildProduct.Server/Data/SqlParameters.cs`](../src/ChildProduct.Server/Data/SqlParameters.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/SqlRepository.cs`](../src/ChildProduct.Server/Data/SqlRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Data/WorkflowRepository.cs`](../src/ChildProduct.Server/Data/WorkflowRepository.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Program.cs`](../src/ChildProduct.Server/Program.cs)
@@ -71,6 +73,7 @@
 - [`/home/user/kursov/src/ChildProduct.Server/Security/DomainException.cs`](../src/ChildProduct.Server/Security/DomainException.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Security/ErrorMiddleware.cs`](../src/ChildProduct.Server/Security/ErrorMiddleware.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Security/PasswordHasher.cs`](../src/ChildProduct.Server/Security/PasswordHasher.cs)
+- [`/home/user/kursov/src/ChildProduct.Server/Security/SqlDiagnostics.cs`](../src/ChildProduct.Server/Security/SqlDiagnostics.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/Security/TokenService.cs`](../src/ChildProduct.Server/Security/TokenService.cs)
 - [`/home/user/kursov/src/ChildProduct.Server/appsettings.Development.json`](../src/ChildProduct.Server/appsettings.Development.json)
 - [`/home/user/kursov/src/ChildProduct.Server/appsettings.json`](../src/ChildProduct.Server/appsettings.json)
@@ -104,4 +107,7 @@
 ## Тесты
 
 - [`/home/user/kursov/tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj`](../tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj)
+- [`/home/user/kursov/tests/ChildProduct.Server.Tests/ClientChecks.cs`](../tests/ChildProduct.Server.Tests/ClientChecks.cs)
+- [`/home/user/kursov/tests/ChildProduct.Server.Tests/DatabaseChecks.cs`](../tests/ChildProduct.Server.Tests/DatabaseChecks.cs)
+- [`/home/user/kursov/tests/ChildProduct.Server.Tests/IntegrationChecks.cs`](../tests/ChildProduct.Server.Tests/IntegrationChecks.cs)
 - [`/home/user/kursov/tests/ChildProduct.Server.Tests/Program.cs`](../tests/ChildProduct.Server.Tests/Program.cs)

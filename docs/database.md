@@ -1,6 +1,6 @@
 # База данных ChildProductDB
 
-СУБД: Microsoft SQL Server Express 2019/2022 или новее. Скрипты выполняются в SSMS целиком: `database/01_CreateDatabase.sql` → `database/02_SeedData.sql` → `database/03_Verify.sql`. Все скрипты не удаляют существующие данные; повторный запуск безопасен. Схема `dbo`.
+СУБД: Microsoft SQL Server Express 2019/2022 или новее. Скрипты выполняются в SSMS целиком: `database/01_CreateDatabase.sql` → `database/02_SeedData.sql` → `database/03_Verify.sql`. Все скрипты не удаляют существующие данные; повторный запуск безопасен. Схема `dbo`. Проверочный скрипт отдельно показывает отсутствующие таблицы и количество строк в каждой существующей таблице; первый результат `MissingTable` должен быть пуст.
 
 ## Таблицы и связи
 

@@ -53,7 +53,17 @@ byte[] csv=ReportsController.Csv(report); string csvText=Encoding.UTF8.GetString
 Check("CSV: BOM UTF-8",csv.Length>3 && csv[0]==0xEF && csv[1]==0xBB && csv[2]==0xBF);
 Check("CSV: защита от формул",csvText.Contains("'=опасно"));
 Check("CSV: отрицательное числовое отклонение",csvText.Contains(";-2;80"));
+
+await ClientChecks.Run(Check);
+await DatabaseChecks.Run(Check);
 Console.WriteLine($"Всего проверок: {passed}");
+
+if (args.Contains("--integration"))
+{
+    int index=Array.IndexOf(args,"--url");
+    string url=index>=0 && index+1<args.Length ? args[index+1] : "http://localhost:5080/";
+    await IntegrationChecks.Run(url,args.Contains("--expect-demo-data"));
+}
 
 sealed class TestEnvironment : IWebHostEnvironment
 {
