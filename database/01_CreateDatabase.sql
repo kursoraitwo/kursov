@@ -1,5 +1,6 @@
 /* ChildProductDB. Выполнять целиком в SSMS (SQL Server 2019/2022 Express или новее).
-   Скрипт идемпотентен: существующие данные не удаляет. Безопасно повторять. */
+   Скрипт идемпотентен: существующие данные не удаляет. Безопасно повторять.
+   Индексы создаются динамически после проверки, чтобы повторный запуск не давал ошибок IntelliSense. */
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 USE [master];
@@ -11,6 +12,7 @@ END;
 GO
 USE [ChildProductDB];
 GO
+PRINT N'ChildProductDB: создание или обновление схемы; существующие данные не удаляются.';
 IF OBJECT_ID(N'dbo.Roles', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Roles (
@@ -46,7 +48,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Users') AND name=N'IX_Users_RoleActive')
-    CREATE INDEX IX_Users_RoleActive ON dbo.Users(RoleId,IsActive);
+    EXEC(N'CREATE INDEX IX_Users_RoleActive ON dbo.Users(RoleId,IsActive)');
 GO
 IF OBJECT_ID(N'dbo.Products', N'U') IS NULL
 BEGIN
@@ -65,7 +67,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Products') AND name=N'IX_Products_StatusOwner')
-    CREATE INDEX IX_Products_StatusOwner ON dbo.Products(Status,OwnerId);
+    EXEC(N'CREATE INDEX IX_Products_StatusOwner ON dbo.Products(Status,OwnerId)');
 GO
 IF OBJECT_ID(N'dbo.DictionaryItems', N'U') IS NULL
 BEGIN
@@ -115,7 +117,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Components') AND name=N'IX_Components_ProductStatus')
-    CREATE INDEX IX_Components_ProductStatus ON dbo.Components(ProductId,Status);
+    EXEC(N'CREATE INDEX IX_Components_ProductStatus ON dbo.Components(ProductId,Status)');
 GO
 IF OBJECT_ID(N'dbo.Initiatives', N'U') IS NULL
 BEGIN
@@ -141,9 +143,9 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Initiatives') AND name=N'IX_Initiatives_ProductStatus')
-    CREATE INDEX IX_Initiatives_ProductStatus ON dbo.Initiatives(ProductId,Status);
+    EXEC(N'CREATE INDEX IX_Initiatives_ProductStatus ON dbo.Initiatives(ProductId,Status)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Initiatives') AND name=N'IX_Initiatives_Component')
-    CREATE INDEX IX_Initiatives_Component ON dbo.Initiatives(ComponentId);
+    EXEC(N'CREATE INDEX IX_Initiatives_Component ON dbo.Initiatives(ComponentId)');
 GO
 IF OBJECT_ID(N'dbo.Tasks', N'U') IS NULL
 BEGIN
@@ -168,13 +170,13 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Tasks') AND name=N'IX_Tasks_ProductStatusDue')
-    CREATE INDEX IX_Tasks_ProductStatusDue ON dbo.Tasks(ProductId,Status,DueDate);
+    EXEC(N'CREATE INDEX IX_Tasks_ProductStatusDue ON dbo.Tasks(ProductId,Status,DueDate)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Tasks') AND name=N'IX_Tasks_Assignee')
-    CREATE INDEX IX_Tasks_Assignee ON dbo.Tasks(AssigneeId);
+    EXEC(N'CREATE INDEX IX_Tasks_Assignee ON dbo.Tasks(AssigneeId)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Tasks') AND name=N'IX_Tasks_Initiative')
-    CREATE INDEX IX_Tasks_Initiative ON dbo.Tasks(InitiativeId);
+    EXEC(N'CREATE INDEX IX_Tasks_Initiative ON dbo.Tasks(InitiativeId)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Tasks') AND name=N'IX_Tasks_Component')
-    CREATE INDEX IX_Tasks_Component ON dbo.Tasks(ComponentId);
+    EXEC(N'CREATE INDEX IX_Tasks_Component ON dbo.Tasks(ComponentId)');
 GO
 IF OBJECT_ID(N'dbo.Risks', N'U') IS NULL
 BEGIN
@@ -201,9 +203,9 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Risks') AND name=N'IX_Risks_ProductStatus')
-    CREATE INDEX IX_Risks_ProductStatus ON dbo.Risks(ProductId,Status);
+    EXEC(N'CREATE INDEX IX_Risks_ProductStatus ON dbo.Risks(ProductId,Status)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Risks') AND name=N'IX_Risks_Initiative')
-    CREATE INDEX IX_Risks_Initiative ON dbo.Risks(InitiativeId);
+    EXEC(N'CREATE INDEX IX_Risks_Initiative ON dbo.Risks(InitiativeId)');
 GO
 IF OBJECT_ID(N'dbo.KPI', N'U') IS NULL
 BEGIN
@@ -224,7 +226,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.KPI') AND name=N'IX_KPI_ProductComponent')
-    CREATE INDEX IX_KPI_ProductComponent ON dbo.KPI(ProductId,ComponentId);
+    EXEC(N'CREATE INDEX IX_KPI_ProductComponent ON dbo.KPI(ProductId,ComponentId)');
 GO
 IF OBJECT_ID(N'dbo.KPIValues', N'U') IS NULL
 BEGIN
@@ -245,7 +247,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.KPIValues') AND name=N'IX_KPIValues_Period')
-    CREATE INDEX IX_KPIValues_Period ON dbo.KPIValues(PeriodStart,KpiId);
+    EXEC(N'CREATE INDEX IX_KPIValues_Period ON dbo.KPIValues(PeriodStart,KpiId)');
 GO
 IF OBJECT_ID(N'dbo.Documents', N'U') IS NULL
 BEGIN
@@ -265,7 +267,7 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.Documents') AND name=N'IX_Documents_ProductInitiative')
-    CREATE INDEX IX_Documents_ProductInitiative ON dbo.Documents(ProductId,InitiativeId);
+    EXEC(N'CREATE INDEX IX_Documents_ProductInitiative ON dbo.Documents(ProductId,InitiativeId)');
 GO
 IF OBJECT_ID(N'dbo.AuditLogs', N'U') IS NULL
 BEGIN
@@ -282,8 +284,8 @@ BEGIN
 END;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.AuditLogs') AND name=N'IX_AuditLogs_Created')
-    CREATE INDEX IX_AuditLogs_Created ON dbo.AuditLogs(CreatedAt DESC,Id DESC);
+    EXEC(N'CREATE INDEX IX_AuditLogs_Created ON dbo.AuditLogs(CreatedAt DESC,Id DESC)');
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.AuditLogs') AND name=N'IX_AuditLogs_User')
-    CREATE INDEX IX_AuditLogs_User ON dbo.AuditLogs(UserId,CreatedAt DESC);
+    EXEC(N'CREATE INDEX IX_AuditLogs_User ON dbo.AuditLogs(UserId,CreatedAt DESC)');
 GO
 PRINT N'ChildProductDB: схема готова. Выполните 02_SeedData.sql для демонстрационных данных.';

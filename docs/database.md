@@ -1,6 +1,6 @@
 # База данных ChildProductDB
 
-СУБД: Microsoft SQL Server Express 2019/2022 или новее. Скрипты выполняются в SSMS целиком: `database/01_CreateDatabase.sql` → `database/02_SeedData.sql` → `database/03_Verify.sql`. Все скрипты не удаляют существующие данные; повторный запуск безопасен. Схема `dbo`. Проверочный скрипт отдельно показывает отсутствующие таблицы, отсутствующие обязательные справочники и количество строк в каждой существующей таблице; результаты `MissingTable` и `MissingDictionaryCode` должны быть пусты. В `DictionaryItems` ожидается 13 значений, включая `ComponentType/Service` и `ComponentType/Digital`.
+СУБД: Microsoft SQL Server Express 2019/2022 или новее. Скрипты выполняются в SSMS целиком: `database/01_CreateDatabase.sql` → `database/02_SeedData.sql` → `database/03_Verify.sql`. Все скрипты не удаляют существующие данные; повторный запуск безопасен. Схема `dbo`. Проверочный скрипт отдельно показывает отсутствующие таблицы, 16 дополнительных индексов, отсутствующие обязательные справочники и количество строк в каждой существующей таблице; результаты `MissingTable`, `MissingIndex` и `MissingDictionaryCode` должны быть пусты. Индексы создаются динамически только при отсутствии, чтобы повторное выполнение не вызывало ошибок редактора. В `DictionaryItems` ожидается 13 значений, включая `ComponentType/Service` и `ComponentType/Digital`.
 
 ## Таблицы и связи
 

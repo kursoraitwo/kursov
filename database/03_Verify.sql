@@ -3,11 +3,18 @@ USE [ChildProductDB];
 GO
 DECLARE @Expected TABLE (Name sysname NOT NULL PRIMARY KEY);
 INSERT @Expected(Name) VALUES (N'Roles'),(N'Users'),(N'Products'),(N'DictionaryItems'),(N'Components'),(N'Initiatives'),(N'Tasks'),(N'Risks'),(N'KPI'),(N'KPIValues'),(N'Documents'),(N'AuditLogs');
+DECLARE @ExpectedIndexes TABLE (TableName sysname NOT NULL,IndexName sysname NOT NULL,PRIMARY KEY(TableName,IndexName));
+INSERT @ExpectedIndexes(TableName,IndexName) VALUES (N'Users',N'IX_Users_RoleActive'),(N'Products',N'IX_Products_StatusOwner'),(N'Components',N'IX_Components_ProductStatus'),(N'Initiatives',N'IX_Initiatives_ProductStatus'),(N'Initiatives',N'IX_Initiatives_Component'),(N'Tasks',N'IX_Tasks_ProductStatusDue'),(N'Tasks',N'IX_Tasks_Assignee'),(N'Tasks',N'IX_Tasks_Initiative'),(N'Tasks',N'IX_Tasks_Component'),(N'Risks',N'IX_Risks_ProductStatus'),(N'Risks',N'IX_Risks_Initiative'),(N'KPI',N'IX_KPI_ProductComponent'),(N'KPIValues',N'IX_KPIValues_Period'),(N'Documents',N'IX_Documents_ProductInitiative'),(N'AuditLogs',N'IX_AuditLogs_Created'),(N'AuditLogs',N'IX_AuditLogs_User');
 
 SELECT e.Name AS MissingTable
 FROM @Expected e
 WHERE NOT EXISTS (SELECT 1 FROM sys.tables t WHERE t.schema_id=SCHEMA_ID(N'dbo') AND t.name=e.Name)
 ORDER BY e.Name;
+
+SELECT e.TableName,e.IndexName AS MissingIndex
+FROM @ExpectedIndexes e
+WHERE NOT EXISTS (SELECT 1 FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id WHERE t.schema_id=SCHEMA_ID(N'dbo') AND t.name=e.TableName AND i.name=e.IndexName)
+ORDER BY e.TableName,e.IndexName;
 
 SELECT t.name AS TableName FROM sys.tables t WHERE t.schema_id=SCHEMA_ID(N'dbo') AND t.is_ms_shipped=0 ORDER BY t.name;
 

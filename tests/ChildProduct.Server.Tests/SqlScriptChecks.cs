@@ -19,6 +19,11 @@ internal static class SqlScriptChecks
         }
 
         check("SQL: схема создаёт все 12 таблиц",DatabaseSchema.RequiredTables.All(table=>schema.Contains("CREATE TABLE dbo."+table+" (",StringComparison.OrdinalIgnoreCase)));
+        var indexes=Regex.Matches(schema,@"(?im)^[ \t]*EXEC\(N'CREATE INDEX (?<name>IX_\w+) ON dbo\.(?<table>\w+)\([^\r\n]+\)'\);");
+        int guarded=Regex.Matches(schema,@"(?im)IF NOT EXISTS \(SELECT 1 FROM sys\.indexes[^\r\n]+\)\s*\r?\n[ \t]*EXEC\(N'CREATE INDEX").Count;
+        check("SQL: 16 индексов создаются динамически и только при отсутствии",indexes.Count==16 && indexes.Cast<Match>().Select(match=>match.Groups["name"].Value).Distinct(StringComparer.OrdinalIgnoreCase).Count()==16 && guarded==16);
+        check("SQL: нет прямых CREATE INDEX для повторного запуска",!Regex.IsMatch(schema,@"(?im)^[ \t]*CREATE INDEX "));
+        check("SQL: 03_Verify проверяет все 16 индексов",verify.Contains("MissingIndex",StringComparison.Ordinal) && indexes.Cast<Match>().All(match=>verify.Contains("N'"+match.Groups["name"].Value+"'",StringComparison.Ordinal)));
         var dictionary=new[] { ("ComponentType","Card","Банковская карта",1),("ComponentType","Account","Счёт",2),("ComponentType","Service","Сервис",3),("ComponentType","Digital","Цифровой канал",4),("Priority","Low","Низкий",1),("Priority","Medium","Средний",2),("Priority","High","Высокий",3),("RiskLevel","Low","Низкий",1),("RiskLevel","Medium","Средний",2),("RiskLevel","High","Высокий",3),("KpiUnit","Count","Количество",1),("KpiUnit","Percent","Процент",2),("KpiUnit","Currency","Денежная сумма",3) };
         check("SQL: все 13 обязательных справочных значений заданы",dictionary.All(item=>HasDictionary(schema,item.Item1,item.Item2,item.Item3,item.Item4)) && seed.Contains("N'Service'",StringComparison.Ordinal) && seed.Contains("N'Digital'",StringComparison.Ordinal));
         check("SQL: Service и Digital содержат отдельные код и название",HasDictionary(schema,"ComponentType","Service","Сервис",3) && HasDictionary(schema,"ComponentType","Digital","Цифровой канал",4));
