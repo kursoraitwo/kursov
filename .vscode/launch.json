@@ -11,13 +11,17 @@
       "args": [],
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ASPNETCORE_URLS": "http://0.0.0.0:5080"
+        "ASPNETCORE_URLS": "http://0.0.0.0:5080",
+        "DOTNET_ROLL_FORWARD": "Major"
       },
       "console": "internalConsole",
       "internalConsoleOptions": "neverOpen",
       "stopAtEntry": false,
       "justMyCode": true,
-      "presentation": { "group": "ChildProduct", "order": 2 }
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 2
+      }
     },
     {
       "name": "ChildProduct: клиент (WinForms)",
@@ -31,7 +35,13 @@
       "internalConsoleOptions": "neverOpen",
       "stopAtEntry": false,
       "justMyCode": true,
-      "presentation": { "group": "ChildProduct", "order": 3 }
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 3
+      },
+      "env": {
+        "DOTNET_ROLL_FORWARD": "Major"
+      }
     },
     {
       "name": "ChildProduct: API для общего запуска",
@@ -42,13 +52,16 @@
       "args": [],
       "env": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ASPNETCORE_URLS": "http://0.0.0.0:5080"
+        "ASPNETCORE_URLS": "http://0.0.0.0:5080",
+        "DOTNET_ROLL_FORWARD": "Major"
       },
       "console": "internalConsole",
       "internalConsoleOptions": "neverOpen",
       "stopAtEntry": false,
       "justMyCode": true,
-      "presentation": { "hidden": true }
+      "presentation": {
+        "hidden": true
+      }
     },
     {
       "name": "ChildProduct: клиент для общего запуска",
@@ -62,7 +75,12 @@
       "internalConsoleOptions": "neverOpen",
       "stopAtEntry": false,
       "justMyCode": true,
-      "presentation": { "hidden": true }
+      "presentation": {
+        "hidden": true
+      },
+      "env": {
+        "DOTNET_ROLL_FORWARD": "Major"
+      }
     }
   ],
   "compounds": [
@@ -74,7 +92,10 @@
       ],
       "preLaunchTask": "build: solution",
       "stopAll": true,
-      "presentation": { "group": "ChildProduct", "order": 1 }
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 1
+      }
     }
   ]
 }
