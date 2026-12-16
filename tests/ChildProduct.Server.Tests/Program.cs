@@ -56,6 +56,7 @@ Check("CSV: отрицательное числовое отклонение",cs
 
 await ClientChecks.Run(Check);
 await DatabaseChecks.Run(Check);
+SqlScriptChecks.Run(Check);
 Console.WriteLine($"Всего проверок: {passed}");
 
 if (args.Contains("--integration"))

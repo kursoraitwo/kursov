@@ -85,8 +85,8 @@ END;
 GO
 IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Card') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Card',N'Банковская карта',1);
 IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Account') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Account',N'Счёт',2);
-IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Service') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Сервис',3);
-IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Digital') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Цифровой канал',4);
+IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Service') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Service',N'Сервис',3);
+IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'ComponentType' AND Code=N'Digital') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'ComponentType',N'Digital',N'Цифровой канал',4);
 IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'Priority' AND Code=N'Low') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'Priority',N'Low',N'Низкий',1);
 IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'Priority' AND Code=N'Medium') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'Priority',N'Medium',N'Средний',2);
 IF NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems WHERE Category=N'Priority' AND Code=N'High') INSERT dbo.DictionaryItems(Category,Code,Name,SortOrder) VALUES(N'Priority',N'High',N'Высокий',3);

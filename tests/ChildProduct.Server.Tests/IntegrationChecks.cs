@@ -39,11 +39,12 @@ internal static class IntegrationChecks
             var risks=await api.Get<List<RiskDto>>("api/risks");
             var kpis=await api.Get<List<KpiDto>>("api/kpi");
             var documents=await api.Get<List<DocumentDto>>("api/documents");
-            await api.Get<List<DictionaryItemDto>>("api/dictionaries");
+            var dictionaries=await api.Get<List<DictionaryItemDto>>("api/dictionaries");
             if (expectDemoData)
             {
                 Require(products.Any(p=>p.Name=="Детский"),"Демо-продукт Детский");
                 Require(components.Count>=4 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
+                Require(dictionaries.Count>=13 && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Service") && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Digital"),"Обязательные справочники, включая Service и Digital");
             }
 
             if (products.FirstOrDefault() is { } product)

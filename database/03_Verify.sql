@@ -16,6 +16,8 @@ SELECT @counts=STRING_AGG(N'SELECT N'''+e.Name+N''' AS TableName, COUNT(*) AS [R
 FROM @Expected e
 WHERE EXISTS (SELECT 1 FROM sys.tables t WHERE t.schema_id=SCHEMA_ID(N'dbo') AND t.name=e.Name);
 IF @counts<>N'' EXEC(N'SELECT * FROM ('+@counts+N') counts ORDER BY TableName');
+IF OBJECT_ID(N'dbo.DictionaryItems',N'U') IS NOT NULL
+    EXEC(N'SELECT e.Category,e.Code AS MissingDictionaryCode FROM (VALUES (N''ComponentType'',N''Card''),(N''ComponentType'',N''Account''),(N''ComponentType'',N''Service''),(N''ComponentType'',N''Digital''),(N''Priority'',N''Low''),(N''Priority'',N''Medium''),(N''Priority'',N''High''),(N''RiskLevel'',N''Low''),(N''RiskLevel'',N''Medium''),(N''RiskLevel'',N''High''),(N''KpiUnit'',N''Count''),(N''KpiUnit'',N''Percent''),(N''KpiUnit'',N''Currency'')) e(Category,Code) WHERE NOT EXISTS (SELECT 1 FROM dbo.DictionaryItems d WHERE d.Category=e.Category AND d.Code=e.Code) ORDER BY e.Category,e.Code');
 GO
 IF OBJECT_ID(N'dbo.Roles',N'U') IS NOT NULL AND OBJECT_ID(N'dbo.Users',N'U') IS NOT NULL
     EXEC(N'SELECT r.Code,r.Name,COUNT(u.Id) AS Users FROM dbo.Roles r LEFT JOIN dbo.Users u ON u.RoleId=r.Id GROUP BY r.Code,r.Name ORDER BY r.Code');

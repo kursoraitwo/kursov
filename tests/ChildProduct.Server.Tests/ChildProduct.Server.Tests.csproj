@@ -6,5 +6,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/ChildProduct.Server/ChildProduct.Server.csproj" />
     <Compile Include="../../src/ChildProduct.Client/ApiClient.cs" Link="ApiClient.cs" />
+    <None Include="../../database/*.sql" Link="Database/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

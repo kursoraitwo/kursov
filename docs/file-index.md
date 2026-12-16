@@ -111,3 +111,4 @@
 - [`/home/user/kursov/tests/ChildProduct.Server.Tests/DatabaseChecks.cs`](../tests/ChildProduct.Server.Tests/DatabaseChecks.cs)
 - [`/home/user/kursov/tests/ChildProduct.Server.Tests/IntegrationChecks.cs`](../tests/ChildProduct.Server.Tests/IntegrationChecks.cs)
 - [`/home/user/kursov/tests/ChildProduct.Server.Tests/Program.cs`](../tests/ChildProduct.Server.Tests/Program.cs)
+- [`/home/user/kursov/tests/ChildProduct.Server.Tests/SqlScriptChecks.cs`](../tests/ChildProduct.Server.Tests/SqlScriptChecks.cs)
