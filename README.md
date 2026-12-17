@@ -15,13 +15,14 @@
 | `/home/user/kursov/src/ChildProduct.Server/` | `ChildProduct.Server.csproj`, `Program.cs`, `appsettings.json`, `appsettings.Development.json`, `Properties/launchSettings.json`, `Controllers/`, `Data/`, `Security/`. |
 | `/home/user/kursov/src/ChildProduct.Client/` | `ChildProduct.Client.csproj`, `Program.cs`, `ApiClient.cs`, `Ui.cs`, `appsettings.json`, `Forms/`. |
 | `/home/user/kursov/database/01_CreateDatabase.sql` | Создание базы, таблиц, ключей, индексов и справочников. |
-| `/home/user/kursov/database/02_SeedData.sql` | Демонстрационные пользователи, продукт, компоненты, инициативы, задачи, риски, KPI, документ и аудит. |
-| `/home/user/kursov/database/03_Verify.sql` | Проверка схемы, данных и хешей. |
-| `/home/user/kursov/database/AddClientsModule.sql` | Идемпотентное расширение: клиенты, связи, услуги, подарки и настройки; не удаляет данные. |
+| `/home/user/kursov/database/02_SeedData.sql` | Базовые демонстрационные пользователи, продукт, компоненты, инициативы, задачи, риски, KPI, документ и аудит. |
+| `/home/user/kursov/database/03_Verify.sql` | Проверка всех 21 таблиц, 26 индексов, тестовых данных, связей и хешей. |
+| `/home/user/kursov/database/AddClientsModule.sql` | Идемпотентное расширение: клиенты, связи, услуги, подарки, настройки и история; тестовые данные включены по умолчанию. |
 | `/home/user/kursov/tests/ChildProduct.Server.Tests/` | `ChildProduct.Server.Tests.csproj`, `Program.cs`, автономные проверки и необязательная интеграционная проверка API/SQL. |
 | `/home/user/kursov/docs/architecture.md` | Архитектура, REST API, роли и этапы. |
 | `/home/user/kursov/docs/database.md` | Описание таблиц, связей, ограничений и правил. |
-| `/home/user/kursov/docs/user-guide.md` | Руководство пользователя. |
+| `/home/user/kursov/docs/user-guide.md` | Краткое руководство пользователя. |
+| `/home/user/kursov/docs/user-manual.md`, `/home/user/kursov/docs/user-manual.docx` | Отдельное подробное руководство пользователя в Markdown и Word. |
 | `/home/user/kursov/docs/testing.md` | Проверка HTTP, ролей и бизнес-правил. |
 | `/home/user/kursov/docs/clients-module.md` | Модуль клиентов: SQL, API, роли, UI, отчёты, проверки и список файлов. |
 
@@ -54,7 +55,7 @@ WinForms работает на **Windows 10/11**. На Linux/macOS можно о
 ### Если таблицы пусты или появляется «База данных недоступна»
 
 - Клиент обращается к API, а API — к SQL Server. Ответ 200 от `/api/health` означает, что работает только API; он не подтверждает доступность SQL.
-- В SSMS выполните `database/01_CreateDatabase.sql` целиком, затем `02_SeedData.sql` и `03_Verify.sql`. В старой версии скрипта в строках справочника `Service` и `Digital` не хватало кодов: это могло остановить создание таблиц, которые идут после справочника. Исправленный скрипт можно выполнить повторно; он не удаляет данные и создаст пропущенные таблицы. Индексы также создаются только при отсутствии: сообщения редактора «индекс уже существует» при повторном открытии старой версии не требуют удаления базы. В диагностике API при SQL-коде 208 указывается отсутствующая таблица, если она известна. При ошибке входа или сети проверьте экземпляр, службу SQL Server/SQL Server Browser и права Windows-пользователя, от имени которого запущен VS Code.
+- В SSMS выполните `database/01_CreateDatabase.sql` целиком, затем `02_SeedData.sql`, `AddClientsModule.sql` и `03_Verify.sql`. В старой версии скрипта в строках справочника `Service` и `Digital` не хватало кодов: это могло остановить создание таблиц, которые идут после справочника. Исправленный скрипт можно выполнить повторно; он не удаляет данные и создаст пропущенные таблицы. Индексы также создаются только при отсутствии: сообщения редактора «индекс уже существует» при повторном открытии старой версии не требуют удаления базы. В диагностике API при SQL-коде 208 указывается отсутствующая таблица, если она известна. При ошибке входа или сети проверьте экземпляр, службу SQL Server/SQL Server Browser и права Windows-пользователя, от имени которого запущен VS Code.
 - Если `03_Verify.sql` уже показывает все таблицы и данные, но вкладки «Компоненты», «Инициативы», «Задачи», «Риски», «KPI» дают 503 и в Debug Console есть **SQL 468** (`Cannot resolve the collation conflict`), причина — разные правила сравнения `DictionaryItems.Code` (`Latin1_General_100_CI_AS`) и кодов бизнес-таблиц (`Cyrillic_General_100_CI_AS`). Запросы сервера исправлены через `d.Code COLLATE DATABASE_DEFAULT`; это также касается отчётов. Получите последнюю версию и перезапустите API и клиент через `F5`. Повторно выполнять SQL или удалять базу для этого исправления не нужно. Клиент показывает отдельную подсказку для 468, если запущена старая версия сервера.
 - Если ошибка остаётся, в VS Code откройте **View → Debug Console**, выберите сессию **ChildProduct: сервер (API)** и сохраните первое сообщение `Ошибка SQL Server (код …)` вместе с текстом исключения. Не присылайте пароли или полную строку подключения с секретами.
 
@@ -63,16 +64,16 @@ WinForms работает на **Windows 10/11**. На Linux/macOS можно о
 1. Запустите SSMS и подключитесь к `localhost\SQLEXPRESS` (или своему экземпляру).
 2. Откройте `database/01_CreateDatabase.sql`, выполните целиком (`F5`). Скрипт создаёт `ChildProductDB`, если её нет, и не удаляет данные.
 3. Выполните `database/02_SeedData.sql` целиком. Повторный запуск не перезаписывает существующих пользователей/пароли и не дублирует данные.
-4. Выполните `database/AddClientsModule.sql` целиком после базовой схемы/seed. Он добавляет девять таблиц, семь компонентов и настройки; существующие данные не удаляет.
-5. Выполните `database/03_Verify.sql`: результаты `MissingTable`, `MissingIndex` и `MissingDictionaryCode` должны быть пусты; далее показаны 12 таблиц и количество строк в каждой. Ожидаются 16 дополнительных индексов, 4 роли, 13 справочных значений, продукт «Детский», компоненты, инициативы, задачи, риски, KPI, значения и `PasswordHashesWithWrongLength = 0`. Скрипт явно переключается на `ChildProductDB`; если в обозревателе выбран `CustomerOrderDB` или другая база, её удалять не нужно.
+4. Выполните `database/AddClientsModule.sql` целиком после базовой схемы/seed. Он добавляет девять таблиц, семь компонентов/настроек, четыре позиции каталога и вымышленные клиенты/связи/услуги/историю. По умолчанию: 8 клиентов, 6 связей, 13 подключений (3 вклада, 3 карточки, 2 страхования, 4 подарка, 1 родительский контроль). Данные не перезаписываются и не дублируются; для схемы без фикстур можно установить `@SeedDemoClients=0` перед выполнением.
+5. Выполните `database/03_Verify.sql`: результаты `MissingTable`, `MissingIndex`, `MissingDictionaryCode`, `EmptyTable`, `MissingDemoData` и `DataIntegrityIssues` должны быть пусты; далее показаны все 21 таблица, количество строк и отдельные фикстуры. Ожидаются 26 дополнительных индексов (16 базовых + 10 модуля), 4 роли, 13 справочных значений, продукт «Детский», 11 компонентов, инициативы, задачи, риски, KPI, значения и `PasswordHashesWithWrongLength = 0`. Скрипт явно переключается на `ChildProductDB`; если в обозревателе выбрана другая база, её удалять не нужно.
 
 Для командной строки SSMS/SQL Server (необязательно, если скрипты уже выполнены через SSMS):
 
 ```powershell
 sqlcmd -S "localhost\SQLEXPRESS" -E -b -i database/01_CreateDatabase.sql
 sqlcmd -S "localhost\SQLEXPRESS" -E -b -i database/02_SeedData.sql
-sqlcmd -S "localhost\SQLEXPRESS" -E -b -i database/03_Verify.sql
 sqlcmd -S "localhost\SQLEXPRESS" -E -b -i database/AddClientsModule.sql
+sqlcmd -S "localhost\SQLEXPRESS" -E -b -i database/03_Verify.sql
 ```
 
 ### Демонстрационные учётные записи
@@ -139,7 +140,7 @@ dotnet build ChildProduct.sln
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj
 ```
 
-Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; 136 автономных проверок покрывают PBKDF2, подпись токена, валидацию, KPI, отчёт, CSV, повторный вход/смену адреса клиента, диагностику SQL 468, сравнение кодов справочников в запросах, русские надписи и корректность INSERT/справочников/индексов в SQL-скриптах. Для проверки реальной БД и четырёх ролей запустите API, затем задачу **verify: API + SQL (демо)** или команду ниже; подробности — `docs/testing.md` и `docs/clients-module.md`. Для полного сценария модуля добавьте `--clients`; он использует только вымышленные записи.
+Тестовый проект — исполняемый тестовый раннер без дополнительных NuGet-пакетов; 147 автономных проверок покрывают PBKDF2, подпись токена, валидацию, KPI, отчёт, CSV, повторный вход/смену адреса клиента, диагностику SQL 468, сравнение кодов справочников в запросах, русские надписи и корректность INSERT/справочников/индексов в SQL-скриптах. Для проверки реальной БД и четырёх ролей запустите API, затем задачу **verify: API + SQL (демо)** или команду ниже; подробности — `docs/testing.md` и `docs/clients-module.md`. Для полного сценария модуля добавьте `--clients`; он использует только вымышленные записи.
 
 ```powershell
 dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj -- --integration --expect-demo-data
@@ -152,7 +153,7 @@ dotnet run --project tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.c
 - Менеджер продукта: паспорт, компоненты, инициативы, задачи, риски, документы; подача/отзыв инициатив; управление клиентами, связями, услугами, настройками и подарками.
 - Аналитик: просмотр, KPI, план/факт, отчёты и CSV; просмотр клиентов/услуг и анализ.
 
-Полная матрица, REST API и бизнес-процессы: `docs/architecture.md`. Пользовательские сценарии: `docs/user-guide.md`.
+Полная матрица, REST API и бизнес-процессы: `docs/architecture.md`. Краткие пользовательские сценарии: `docs/user-guide.md`. **Отдельное руководство пользователя:** [Markdown](docs/user-manual.md) · [Word (.docx)](docs/user-manual.docx).
 
 ## 8. Модуль клиентов
 

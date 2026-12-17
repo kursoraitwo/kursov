@@ -50,6 +50,29 @@ internal static class IntegrationChecks
                 Require(components.Count>=11 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
                 Require(dictionaries.Count>=13 && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Service") && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Digital"),"Обязательные справочники, включая Service и Digital");
                 Require(components.All(c=>DictionaryName(dictionaries,DictionaryCodes.ComponentType,c.Type)==c.TypeName) && initiatives.All(i=>DictionaryName(dictionaries,DictionaryCodes.Priority,i.Priority)==i.PriorityName) && tasks.All(t=>DictionaryName(dictionaries,DictionaryCodes.Priority,t.Priority)==t.PriorityName) && risks.All(r=>DictionaryName(dictionaries,DictionaryCodes.RiskLevel,r.Level)==r.LevelName) && kpis.All(k=>DictionaryName(dictionaries,DictionaryCodes.KpiUnit,k.Unit)==k.UnitName),"Русские названия справочников в пяти бизнес-таблицах");
+                var demoClients=clients.Where(c=>c.LastName is "ДемоРебёнок" or "ДемоРодитель").ToArray();
+                Require(demoClients.Length>=8 && demoClients.Count(c=>c.ClientType==ClientCodes.Child)>=4 && demoClients.Count(c=>c.ClientType==ClientCodes.Parent)>=4 && demoClients.Any(c=>c.FirstName=="Нина" && c.Status==ClientCodes.Inactive),"Вымышленные клиенты: дети, родители и неактивная запись");
+                var alex=demoClients.First(c=>c.FirstName=="Алекс");
+                var relationships=await api.Get<List<ClientRelationshipDto>>($"api/clients/{alex.ClientId}/relationships");
+                Require(relationships.Count>=2 && relationships.Any(r=>r.RelationshipType=="Mother" && r.IsLegalRepresentative) && relationships.Any(r=>r.RelationshipType=="Father" && r.IsLegalRepresentative),"Вымышленные связи ребёнка и законных представителей");
+                if (account.Role is Roles.Head or Roles.ProductManager or Roles.Analyst)
+                {
+                    var clientProducts=(await api.Get<List<ClientProductDto>>("api/clientproducts")).Where(p=>demoClients.Any(c=>c.ClientId==p.ClientId)).ToArray();
+                    Require(clientProducts.Length>=13 && clientProducts.Any(p=>p.ServiceCategory==ClientCodes.Other && p.Status==ClientCodes.Suspended),"Вымышленные подключения всех категорий и статусов");
+                    Require(clientProducts.Count(p=>p.Deposit is not null)>=3 && clientProducts.Any(p=>p.Deposit?.Currency=="BYN") && clientProducts.Any(p=>p.Deposit?.Currency=="RUB"),"Вымышленные вклады и обе валюты");
+                    Require(clientProducts.Count(p=>p.Card is not null)>=3 && ClientCodes.CardTypes.All(type=>clientProducts.Any(p=>p.Card?.CardType==type)),"Вымышленные карточки всех трёх типов");
+                    Require(clientProducts.Count(p=>p.Insurance is not null)>=2 && clientProducts.Any(p=>p.Insurance?.CoverageAmount==5000 && p.ServiceStatus==ClientCodes.Active),"Вымышленное страхование: действующее и завершённое");
+                    var settings=await api.Get<List<ComponentServiceSettingsDto>>("api/components/service-settings");
+                    Require(settings.Count>=7 && new[] { "DepositGrow","DepositFuture","CardRepresentative","CardChildAdditional","CardChildMain","InsuranceChild","GiftProgram" }.All(code=>settings.Any(s=>s.ServiceCode==code)),"Настройки семи услуг");
+                    var catalog=await api.Get<List<GiftCatalogDto>>("api/gifts/catalog");
+                    var gifts=await api.Get<List<GiftIssuanceDto>>("api/gifts/issuances");
+                    var demoGifts=gifts.Where(g=>demoClients.Any(c=>c.ClientId==g.ClientId)).ToArray();
+                    Require(catalog.Count>=4 && demoGifts.Length>=4 && ClientCodes.GiftStatuses.All(status=>demoGifts.Any(g=>g.Status==status)) && demoGifts.Count(g=>g.Status==ClientCodes.Issued && g.GiftDate is not null && g.IssuedByUserId is not null)>=2,"Вымышленные подарки: каталог, назначения и выдачи");
+                    var clientReport=await api.Get<ClientReportDto>("api/reports/clients");
+                    Require(clientReport.ChildrenWithServices.Any(r=>r.ClientId==alex.ClientId) && clientReport.GiftRecipients.Any(r=>r.ClientId==alex.ClientId) && clientReport.CardsByType.Count>=3 && clientReport.DepositsByKind.Count>=2,"Отчёт по вымышленным клиентам и услугам");
+                    var grow=clientProducts.First(p=>p.ClientId==alex.ClientId && p.Deposit?.Currency=="BYN");
+                    Require((await api.Get<List<ClientProductHistoryDto>>($"api/clientproducts/{grow.ClientProductId}/history")).Any(h=>h.Action=="ClientProductCreated"),"История вымышленного подключения");
+                }
             }
             if (components.FirstOrDefault() is { } component) { var detail=await api.Get<ComponentDto>($"api/components/{component.Id}"); Require(detail.TypeName==component.TypeName,"Компонент: название типа в деталях"); }
             if (initiatives.FirstOrDefault() is { } initiative) { var detail=await api.Get<InitiativeDto>($"api/initiatives/{initiative.Id}"); Require(detail.PriorityName==initiative.PriorityName,"Инициатива: название приоритета в деталях"); }

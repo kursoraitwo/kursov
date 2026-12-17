@@ -30,6 +30,8 @@
 - [`/home/user/kursov/docs/database.md`](../docs/database.md)
 - [`/home/user/kursov/docs/testing.md`](../docs/testing.md)
 - [`/home/user/kursov/docs/user-guide.md`](../docs/user-guide.md)
+- [`/home/user/kursov/docs/user-manual.md`](user-manual.md)
+- [`/home/user/kursov/docs/user-manual.docx`](user-manual.docx)
 - [`/home/user/kursov/docs/file-index.md`](../docs/file-index.md)
 
 ## Общие контракты

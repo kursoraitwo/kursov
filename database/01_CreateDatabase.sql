@@ -289,4 +289,4 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.AuditLo
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id=OBJECT_ID(N'dbo.AuditLogs') AND name=N'IX_AuditLogs_User')
     EXEC(N'CREATE INDEX IX_AuditLogs_User ON dbo.AuditLogs(UserId,CreatedAt DESC)');
 GO
-PRINT N'ChildProductDB: схема готова. Выполните 02_SeedData.sql для демонстрационных данных.';
+PRINT N'ChildProductDB: базовая схема готова. Выполните 02_SeedData.sql, AddClientsModule.sql и 03_Verify.sql для всех тестовых данных и проверки.';

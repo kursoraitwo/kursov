@@ -24,7 +24,12 @@ internal static class SqlScriptChecks
         int guarded=Regex.Matches(schema,@"(?im)IF NOT EXISTS \(SELECT 1 FROM sys\.indexes[^\r\n]+\)\s*\r?\n[ \t]*EXEC\(N'CREATE INDEX").Count;
         check("SQL: 16 индексов создаются динамически и только при отсутствии",indexes.Count==16 && indexes.Cast<Match>().Select(match=>match.Groups["name"].Value).Distinct(StringComparer.OrdinalIgnoreCase).Count()==16 && guarded==16);
         check("SQL: нет прямых CREATE INDEX для повторного запуска",!Regex.IsMatch(schema,@"(?im)^[ \t]*CREATE INDEX "));
-        check("SQL: 03_Verify проверяет все 16 индексов",verify.Contains("MissingIndex",StringComparison.Ordinal) && indexes.Cast<Match>().All(match=>verify.Contains("N'"+match.Groups["name"].Value+"'",StringComparison.Ordinal)));
+        check("SQL: 03_Verify проверяет все 16 базовых индексов",verify.Contains("MissingIndex",StringComparison.Ordinal) && indexes.Cast<Match>().All(match=>verify.Contains("N'"+match.Groups["name"].Value+"'",StringComparison.Ordinal)));
+        var moduleIndexes=Regex.Matches(clients,@"(?im)EXEC\(N'CREATE (?:UNIQUE )?INDEX (?<name>(?:IX_|UQ_)\w+) ON dbo\.(?<table>\w+)");
+        var verifiedIndexes=Regex.Matches(verify,@"\(N'(?<table>\w+)',N'(?<name>(?:IX_|UQ_)\w+)'\)");
+        check("SQL: 03_Verify проверяет все 26 индексов",moduleIndexes.Count==10 && verifiedIndexes.Count==26 && moduleIndexes.Cast<Match>().All(match=>verifiedIndexes.Cast<Match>().Any(v=>v.Groups["name"].Value==match.Groups["name"].Value && v.Groups["table"].Value==match.Groups["table"].Value)));
+        check("SQL: 03_Verify показывает пустые таблицы и нарушения целостности",new[] { "EmptyTable","MissingDemoData","DemoFixture","DataIntegrityIssues","ExpectedMinimum","ExpectedTables","ExpectedIndexes","История подключений фикстур" }.All(name=>verify.Contains(name,StringComparison.Ordinal)));
+        check("SQL: 03_Verify задаёт минимумы для всех 21 таблиц",DatabaseSchema.RequiredTables.All(table=>Regex.IsMatch(verify,$@"\(N'{Regex.Escape(table)}',\d+\)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)));
         var dictionary=new[] { ("ComponentType","Card","Банковская карта",1),("ComponentType","Account","Счёт",2),("ComponentType","Service","Сервис",3),("ComponentType","Digital","Цифровой канал",4),("Priority","Low","Низкий",1),("Priority","Medium","Средний",2),("Priority","High","Высокий",3),("RiskLevel","Low","Низкий",1),("RiskLevel","Medium","Средний",2),("RiskLevel","High","Высокий",3),("KpiUnit","Count","Количество",1),("KpiUnit","Percent","Процент",2),("KpiUnit","Currency","Денежная сумма",3) };
         check("SQL: все 13 обязательных справочных значений заданы",dictionary.All(item=>HasDictionary(schema,item.Item1,item.Item2,item.Item3,item.Item4)) && seed.Contains("N'Service'",StringComparison.Ordinal) && seed.Contains("N'Digital'",StringComparison.Ordinal));
         check("SQL: Service и Digital содержат отдельные код и название",HasDictionary(schema,"ComponentType","Service","Сервис",3) && HasDictionary(schema,"ComponentType","Digital","Цифровой канал",4));
@@ -35,7 +40,15 @@ internal static class SqlScriptChecks
         check("SQL: модуль сохраняет семь компонентов",new[] { "Накопительный вклад «Растём вместе»","Накопительный вклад «На будущее»","Платёжная карточка законного представителя","Дополнительная детская платёжная карточка","Основная детская платёжная карточка","Страхование «С заботой о детях»","Программа подарков для юных клиентов" }.All(name=>clients.Contains(name,StringComparison.Ordinal)));
         check("SQL: связи и компоненты имеют FK и защиту",clients.Contains("FK_ClientProducts_Component FOREIGN KEY REFERENCES dbo.Components(Id)") && clients.Contains("CK_ClientRelationships_Self") && clients.Contains("TR_ClientRelationships_Types"));
         check("SQL: будущие даты защищены триггерами",clients.Contains("TR_Clients_BirthDate") && clients.Contains("TR_GiftIssuances_Date") && clients.Contains("SYSUTCDATETIME()"));
-        check("SQL: демонстрационные клиенты выключены по умолчанию",clients.Contains("DECLARE @SeedDemoClients bit=0;"));
+        check("SQL: демонстрационные клиенты и услуги включены по умолчанию",clients.Contains("DECLARE @SeedDemoClients bit=1;",StringComparison.Ordinal));
+        check("SQL: фикстуры заполняют все 21 таблиц",DatabaseSchema.RequiredTables.All(table=>new[] { schema,seed,clients }.Any(sql=>Regex.IsMatch(sql,$@"\bINSERT\s+(?:INTO\s+)?dbo\.{Regex.Escape(table)}\s*\(",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant))));
+        check("SQL: базовый seed не удаляет и не перезаписывает данные",!Regex.IsMatch(seed,@"(?i)\b(DROP\s+(DATABASE|TABLE)|TRUNCATE|DELETE\s+FROM|UPDATE\s+dbo\.Users)\b"));
+        check("SQL: демо-клиенты защищены от дубликатов",clients.Contains("c.LastName=d.LastName AND c.FirstName=d.FirstName AND c.ClientType=d.ClientType",StringComparison.Ordinal) && clients.Contains("r.ChildClientId=d.ChildClientId AND r.ParentClientId=d.ParentClientId",StringComparison.Ordinal));
+        check("SQL: демо-услуги и детали не дублируются",clients.Contains("cp.ClientId=d.ClientId AND cp.ComponentId=d.ComponentId AND cp.StartDate=d.StartDate",StringComparison.Ordinal) && new[] { "DepositDetails","CardDetails","InsuranceDetails","GiftIssuances" }.All(table=>clients.Contains("FROM dbo."+table+" x WHERE x.ClientProductId=p.ClientProductId",StringComparison.Ordinal)));
+        check("SQL: демо-фикстуры содержат 13 подключений и все категории",FixtureCount(clients,"DemoProducts")==13 && new[] { "GrowAlex","FutureAlex","GrowOlga","CardMaria","CardAlex","CardOlga","InsuranceAlex","InsuranceNina","GiftEgor","GiftAlex","GiftNina","GiftOlga","ControlAlex" }.All(key=>clients.Contains("N'"+key+"'",StringComparison.Ordinal)));
+        check("SQL: демо-клиенты, связи и детали имеют ожидаемые объёмы",FixtureCount(clients,"DemoClients")==8 && Regex.Matches(clients,@"\(@(?:Alex|Olga|Egor|Nina),@(?:Maria|Ivan|Anna|Pavel),N'(?:Mother|Father|Guardian|OtherRepresentative)',[01]\)").Count==6 && FixtureCount(clients,"DemoDeposits")==3 && FixtureCount(clients,"DemoCards")==3 && FixtureCount(clients,"DemoInsurance")==2);
+        check("SQL: демо-подарки имеют назначения и выдачи",FixtureCount(clients,"DemoGifts")==4 && new[] { "Копилка","Ростомер","Портативное зарядное устройство","Учебный набор" }.All(name=>clients.Contains("N'"+name+"'",StringComparison.Ordinal)) && new[] { "Available","Assigned","Issued" }.All(status=>clients.Contains("N'"+status+"'",StringComparison.Ordinal)));
+        check("SQL: демо-история и неактивный клиент сохраняются",new[] { "ClientCreated","ClientRelationshipCreated","ClientProductCreated","ClientProductStatusChanged","ClientGiftAssigned","ClientGiftIssued","ClientStatusChanged" }.All(action=>clients.Contains("N'"+action+"'",StringComparison.Ordinal)) && clients.Contains("IF EXISTS (SELECT 1 FROM @InsertedDemoClients WHERE ClientId=@Nina)",StringComparison.Ordinal));
         check("SQL: модуль не содержит повторённого хвоста",Regex.Matches(clients,@"(?m)^COMMIT TRANSACTION;").Count==2 && Regex.Matches(clients,@"(?m)^SELECT t\.name AS ClientModuleTable").Count==1);
         RepositoryJoins(check);
     }
@@ -65,6 +78,12 @@ internal static class SqlScriptChecks
     }
 
     private static bool HasDictionary(string sql,string category,string code,string name,int sort) => Regex.IsMatch(sql,$@"VALUES\s*\(\s*N'{Regex.Escape(category)}'\s*,\s*N'{Regex.Escape(code)}'\s*,\s*N'{Regex.Escape(name)}'\s*,\s*{sort}\s*\)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+
+    private static int FixtureCount(string sql,string table)
+    {
+        var match=Regex.Match(sql,$@"INSERT\s+@{Regex.Escape(table)}\s*\([^\r\n]+\)\s+VALUES(?<rows>.*?);",RegexOptions.Singleline|RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+        return match.Success ? Regex.Matches(match.Groups["rows"].Value,@"\(\s*N'[^']+'").Count : 0;
+    }
 
     private static (int Statements,List<string> Issues) Analyze(string sql)
     {

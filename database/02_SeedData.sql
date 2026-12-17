@@ -1,7 +1,7 @@
 /* Демонстрационные данные. Выполнять после 01_CreateDatabase.sql.
    Скрипт не перезаписывает существующих пользователей/пароли и не удаляет данные.
    Хеши: PBKDF2-HMAC-SHA256, 210000 итераций, 16 байт соли, 32 байта результата.
-   Демонстрационные пароли приведены только в README.md. */
+   Демонстрационные пароли приведены в README.md и docs/user-manual.md. */
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 USE [ChildProductDB];
@@ -76,4 +76,4 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Documents WHERE ProductId=@Product AND Title=N'
 IF NOT EXISTS (SELECT 1 FROM dbo.AuditLogs WHERE Action=N'Seed' AND Entity=N'Database')
     INSERT dbo.AuditLogs(UserId,Action,Entity,EntityId,Details) VALUES(@Admin,N'Seed',N'Database',N'ChildProductDB',N'Созданы демонстрационные данные.');
 COMMIT TRANSACTION;
-PRINT N'Демонстрационные данные готовы. Учётные записи описаны в README.md.';
+PRINT N'Базовые демонстрационные данные готовы. Далее выполните AddClientsModule.sql и 03_Verify.sql; учётные записи описаны в README.md.';
