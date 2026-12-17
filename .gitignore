@@ -11,3 +11,7 @@ artifacts/
 .env
 scripts/__pycache__/
 docs/coursework-diagrams/*.png
+!docs/coursework-diagrams/02-06-usecases-productmanager.png
+!docs/coursework-diagrams/02-07-usecases-head.png
+!docs/coursework-diagrams/02-08-usecases-analyst.png
+!docs/coursework-diagrams/a-01-usecases-admin.png
