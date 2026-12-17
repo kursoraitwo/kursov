@@ -315,7 +315,8 @@ class Builder:
         total=16.2
         # Keep the first column reasonably wide; allow dense comparison tables to fit.
         widths=[total*0.25]+[total*0.75/(len(headers)-1)]*(len(headers)-1) if len(headers)>2 else [total*0.30,total*0.70]
-        if number in ('1.1','А.1'): widths=[total*0.27]+[total*0.73/(len(headers)-1)]*(len(headers)-1)
+        if number=='1.1': widths=[4.0,2.3,2.3,2.3,2.1,3.2]
+        if number=='А.1': widths=[total*0.27]+[total*0.73/(len(headers)-1)]*(len(headers)-1)
         if number in ('2.6','2.7','2.8'): widths=[total*0.28,total*0.18,total*0.22,total*0.32]
         if number in ('3.2','3.3','3.4','3.5','3.6'): widths=[total*0.28,total*0.42,total*0.30]
         for i,w in enumerate(widths): table.columns[i].width=Cm(w)
@@ -329,7 +330,9 @@ class Builder:
             for ci,cell in enumerate(row.cells):
                 cell.width=Cm(widths[ci]); cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
                 tcpr=cell._tc.get_or_add_tcPr(); tcpr.append(el('w:shd',{'w:fill':'E7EFF3' if ri==0 else 'FFFFFF'})); margins=el('w:tcMar')
-                for side in ('top','left','bottom','right'): margins.append(el('w:'+side,{'w:w':'65','w:type':'dxa'}))
+                for side in ('top','left','bottom','right'):
+                    value='45' if number=='1.1' and side in ('top','bottom') else '65'
+                    margins.append(el('w:'+side,{'w:w':value,'w:type':'dxa'}))
                 tcpr.append(margins)
                 for p in cell.paragraphs:
                     p.style='Table Header' if ri==0 else 'Table Text'; p.paragraph_format.first_line_indent=Cm(0); p.paragraph_format.keep_with_next=False
@@ -351,6 +354,9 @@ class Builder:
         elif kind=='appendix': self.heading(f'ПРИЛОЖЕНИЕ {v[0]} — {v[1]}',1,key='app_'+v[0],page_break=True)
         elif kind=='sub': self.heading(f'{v[0]} {v[1]}',2,key='sub_'+v[0])
         elif kind=='p': self.p(v[0])
+        elif kind=='pkeep':
+            p=self.p(v[0]); p.paragraph_format.keep_together=True
+            if len(v)>1: p.paragraph_format.keep_with_next=v[1]
         elif kind=='figure': self.figure(*v)
         elif kind=='table': self.table(*v)
         elif kind=='source': self.source(*v)

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="235" viewBox="0 0 900 235" role="img" aria-labelledby="title">
+<title id="title">Функциональная схема 1С:CRM для Банков</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="900" height="235" fill="white"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="bold" fill="#17283a">1С:CRM для Банков — историческое описание</text>
+<rect x="35" y="60" width="250" height="110" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="160" y="91" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" fill="#17283a">Клиенты и история</text>
+<text x="160" y="132" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" fill="#17283a">Контакты / обращения</text>
+<rect x="325" y="60" width="250" height="110" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="450" y="91" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" fill="#17283a">Процессы и каталог</text>
+<text x="450" y="132" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" fill="#17283a">Банковский каталог / задачи</text>
+<rect x="615" y="60" width="250" height="110" rx="8" fill="#fff4dc" stroke="#58748a" stroke-width="1.7"/>
+<text x="740" y="91" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" fill="#17283a">KPI и доступ</text>
+<text x="740" y="132" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="normal" fill="#17283a">Виджеты / роли</text>
+<line x1="285" y1="112" x2="325" y2="112" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="575" y1="112" x2="615" y2="112" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="450" y="208" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" fill="#17283a">Снято с продажи; схема по опубликованному описанию, не скриншот.</text>
+</svg>
