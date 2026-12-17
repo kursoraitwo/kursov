@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title">
+<title id="title">Полная физическая модель базы данных</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="1400" height="980" fill="white"/>
+<rect x="35" y="55" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="55" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="180.0" y="76" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Roles</text>
+<text x="44" y="102" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id</text>
+<text x="44" y="122" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Code / Name</text>
+<rect x="35" y="195" width="290" height="99" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="195" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="180.0" y="216" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Users</text>
+<text x="44" y="242" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK RoleId → Roles</text>
+<text x="44" y="262" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Login / PasswordHash / Salt</text>
+<text x="44" y="282" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">SecurityStamp / IsActive</text>
+<rect x="35" y="365" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="365" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="180.0" y="386" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">DictionaryItems</text>
+<text x="44" y="412" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id</text>
+<text x="44" y="432" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Category / Code; UQ(Category,Code)</text>
+<rect x="35" y="530" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="530" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="180.0" y="551" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">AuditLogs</text>
+<text x="44" y="577" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK UserId → Users</text>
+<text x="44" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Action / Entity / EntityId</text>
+<rect x="35" y="695" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="695" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="180.0" y="716" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Documents</text>
+<text x="44" y="742" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId / InitiativeId</text>
+<text x="44" y="762" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Title / FileName / Content</text>
+<rect x="365" y="55" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="365" y="55" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="510.0" y="76" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Products</text>
+<text x="374" y="102" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK OwnerId → Users</text>
+<text x="374" y="122" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Name UQ / Status</text>
+<rect x="365" y="210" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="365" y="210" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="510.0" y="231" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Components</text>
+<text x="374" y="257" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId → Products</text>
+<text x="374" y="277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Name / Type / Status</text>
+<rect x="365" y="365" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="365" y="365" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="510.0" y="386" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Initiatives</text>
+<text x="374" y="412" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId / ComponentId</text>
+<text x="374" y="432" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK ProposedBy / ApprovedBy → Users</text>
+<rect x="365" y="530" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="365" y="530" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="510.0" y="551" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Tasks</text>
+<text x="374" y="577" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId / InitiativeId</text>
+<text x="374" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK ComponentId / AssigneeId / CreatedBy</text>
+<rect x="365" y="695" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="365" y="695" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="510.0" y="716" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Risks</text>
+<text x="374" y="742" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId / InitiativeId</text>
+<text x="374" y="762" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK OwnerId / CreatedBy → Users</text>
+<rect x="695" y="55" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="695" y="55" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="840.0" y="76" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">KPI</text>
+<text x="704" y="102" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK ProductId / ComponentId</text>
+<text x="704" y="122" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Name / Unit / Direction</text>
+<rect x="695" y="210" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="695" y="210" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="840.0" y="231" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">KPIValues</text>
+<text x="704" y="257" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK Id; FK KpiId → KPI</text>
+<text x="704" y="277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">UQ(KpiId,PeriodStart); FK UpdatedBy</text>
+<rect x="695" y="365" width="290" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="695" y="365" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="840.0" y="386" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Clients</text>
+<text x="704" y="412" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK ClientId</text>
+<text x="704" y="432" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">BirthDate / ClientType / Status</text>
+<rect x="695" y="530" width="290" height="99" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="695" y="530" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="840.0" y="551" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ClientRelationships</text>
+<text x="704" y="577" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK RelationshipId</text>
+<text x="704" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK ChildClientId / ParentClientId → Clients</text>
+<text x="704" y="617" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">UQ(ChildClientId,ParentClientId)</text>
+<rect x="695" y="695" width="290" height="99" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="695" y="695" width="290" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="840.0" y="716" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ClientProducts</text>
+<text x="704" y="742" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK ClientProductId</text>
+<text x="704" y="762" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK ClientId / ComponentId / CreatedBy</text>
+<text x="704" y="782" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">Status / ServiceStatus</text>
+<rect x="1025" y="55" width="335" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="55" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="76" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">DepositDetails</text>
+<text x="1034" y="102" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK DepositDetailId; UQ/FK ClientProductId</text>
+<text x="1034" y="122" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK RepresentativeClientId / OpenedByUserId</text>
+<rect x="1025" y="210" width="335" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="210" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="231" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">CardDetails</text>
+<text x="1034" y="257" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK CardDetailId; UQ/FK ClientProductId</text>
+<text x="1034" y="277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK Holder / Child / Parent → Clients</text>
+<rect x="1025" y="365" width="335" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="365" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="386" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">InsuranceDetails</text>
+<text x="1034" y="412" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK InsuranceDetailId; UQ/FK ClientProductId</text>
+<text x="1034" y="432" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK RepresentativeClientId → Clients</text>
+<rect x="1025" y="530" width="335" height="99" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="530" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="551" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ComponentServiceSettings</text>
+<text x="1034" y="577" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK/FK ComponentId → Components</text>
+<text x="1034" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">ServiceCategory / ServiceCode</text>
+<text x="1034" y="617" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">SettingsJson (ISJSON)</text>
+<rect x="1025" y="695" width="335" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="695" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="716" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">GiftCatalog</text>
+<text x="1034" y="742" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK GiftId; Name UQ</text>
+<text x="1034" y="762" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">AgeCategory / MinAge / MaxAge</text>
+<rect x="1025" y="805" width="335" height="79" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="1025" y="805" width="335" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="1192.5" y="826" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">GiftIssuances</text>
+<text x="1034" y="852" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">PK GiftIssuanceId; UQ/FK ClientProductId</text>
+<text x="1034" y="872" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="normal" fill="#17283a">FK ClientId / GiftId / IssuedByUserId</text>
+<path d="M325 245 H355 V105 H365" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M180 135 V195" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M325 245 H340 V580 H325" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M325 245 H350 V745 H325" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M510 134 V210" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M510 289 V365" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M510 464 V530" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M510 629 V695" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M655 260 H675 V100 H695" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M840 150 V210" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M840 464 V530" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M985 740 H1005 V105 H1025" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M985 740 H1005 V255 H1025" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M985 740 H1005 V410 H1025" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M655 255 H675 V25 H1190 V530" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M985 740 H1005 V845 H1025" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M1190 790 V805" fill="none" stroke="#425871" stroke-width="1.7"/>
+<text x="700" y="950" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">Линии — существующие FK; PK — первичный ключ; UQ — уникальность; детали: приложение В и SQL-скрипты.</text>
+</svg>

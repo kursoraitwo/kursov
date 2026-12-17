@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+<title id="title">Схема отчёта по клиентам</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="960" height="520" fill="white"/>
+<rect x="30" y="25" width="900" height="465" rx="5" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="30" y="25" width="900" height="65" rx="5" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="55" y="65" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" fill="white">Отчёты по клиентам — схема, не скриншот</text>
+<rect x="55" y="110" width="820" height="72" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="465.0" y="139" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Обновить отчёт / Экспорт CSV</text>
+<text x="465.0" y="165" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Сводка: дети, родители, услуги и статусы</text>
+<rect x="55" y="210" width="820" height="210" rx="8" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<text x="465.0" y="239" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Семь вкладок</text>
+<text x="465.0" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Дети с услугами / Вклады / Карточки по типу</text>
+<text x="465.0" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Карточки: детали / Активное страхование</text>
+<text x="465.0" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Получившие подарки / Использование компонентов</text>
+<text x="65" y="462" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Head, ProductManager и Analyst; администратор не имеет доступа</text>
+</svg>

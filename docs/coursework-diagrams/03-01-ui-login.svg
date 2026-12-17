@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="title">
+<title id="title">Схема окна входа</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="960" height="510" fill="white"/>
+<rect x="30" y="25" width="900" height="455" rx="5" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="30" y="25" width="900" height="65" rx="5" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="55" y="65" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" fill="white">Детский — вход в систему</text>
+<rect x="240" y="125" width="480" height="295" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="480.0" y="154" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="bold" fill="#17283a">Адрес API и учётная запись</text>
+<text x="480.0" y="180" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">http://localhost:5080/</text>
+<text x="480.0" y="200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Логин / пароль</text>
+<text x="480.0" y="220" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Войти / Регистрация</text>
+<text x="480.0" y="240" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Ошибки: 400 / 401 / 503</text>
+<text x="480" y="455" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Авторская схема по LoginForm.cs; не скриншот</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" role="img" aria-labelledby="title">
+<title id="title">Варианты использования менеджера</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="940" height="500" fill="white"/>
+<circle cx="95" cy="195" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M95,205 V234 M76,215 H114 M95,234 L79,255 M95,234 L111,255" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="95" y="277" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Менеджер продукта</text>
+<rect x="230" y="25" width="670" height="450" rx="10" fill="#ffffff" stroke="#8ba2b1" stroke-width="1.7"/>
+<text x="565" y="57" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="bold" fill="#17283a">Подсистема «Детский»</text>
+<ellipse cx="402.5" cy="132.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="402.5" y="127.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Клиенты и связи</text>
+<line x1="145" y1="235" x2="285" y2="132" stroke="#425871" stroke-width="1.7"/>
+<ellipse cx="737.5" cy="132.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="737.5" y="127.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Подключения услуг</text>
+<line x1="145" y1="235" x2="620" y2="132" stroke="#425871" stroke-width="1.7"/>
+<ellipse cx="402.5" cy="247.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="402.5" y="242.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Компоненты / настройки</text>
+<line x1="145" y1="235" x2="285" y2="247" stroke="#425871" stroke-width="1.7"/>
+<ellipse cx="737.5" cy="247.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="737.5" y="242.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Подарки / каталог</text>
+<line x1="145" y1="235" x2="620" y2="247" stroke="#425871" stroke-width="1.7"/>
+<ellipse cx="402.5" cy="362.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="402.5" y="357.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Инициативы, задачи, риски</text>
+<line x1="145" y1="235" x2="285" y2="362" stroke="#425871" stroke-width="1.7"/>
+<ellipse cx="737.5" cy="362.5" rx="117.5" ry="37.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="737.5" y="357.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Документы и отчёты</text>
+<line x1="145" y1="235" x2="620" y2="362" stroke="#425871" stroke-width="1.7"/>
+</svg>

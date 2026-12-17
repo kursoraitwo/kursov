@@ -9,3 +9,5 @@
 TestResults/
 artifacts/
 .env
+scripts/__pycache__/
+docs/coursework-diagrams/*.png

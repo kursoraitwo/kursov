@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="560" viewBox="0 0 1030 560" role="img" aria-labelledby="title">
+<title id="title">Варианты использования остальных ролей</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="1030" height="560" fill="white"/>
+<rect x="230" y="30" width="770" height="500" rx="8" fill="#ffffff" stroke="#8ba2b1" stroke-width="1.7"/>
+<text x="615" y="60" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="bold" fill="#17283a">Ролевая модель: права проверяются на сервере</text>
+<circle cx="80" cy="80" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M80,90 V119 M61,100 H99 M80,119 L64,140 M80,119 L96,140" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="80" y="162" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Admin</text>
+<circle cx="80" cy="255" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M80,265 V294 M61,275 H99 M80,294 L64,315 M80,294 L96,315" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="80" y="337" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Head</text>
+<circle cx="80" cy="410" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M80,420 V449 M61,430 H99 M80,449 L64,470 M80,449 L96,470" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="80" y="492" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Analyst</text>
+<ellipse cx="400.0" cy="132.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="400.0" y="127.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Пользователи / роли</text>
+<ellipse cx="810.0" cy="132.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="810.0" y="127.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Справочники / аудит</text>
+<ellipse cx="400.0" cy="277.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="400.0" y="272.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Решения по инициативам</text>
+<ellipse cx="810.0" cy="277.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="810.0" y="272.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Статусы задач / отчёты</text>
+<ellipse cx="400.0" cy="422.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="400.0" y="417.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">KPI / значения</text>
+<ellipse cx="810.0" cy="422.5" rx="120.0" ry="32.5" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="810.0" y="417.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Просмотр услуг и отчётов</text>
+<line x1="125" y1="120" x2="280" y2="132" stroke="#425871" stroke-width="1.7"/>
+<line x1="125" y1="295" x2="280" y2="277" stroke="#425871" stroke-width="1.7"/>
+<line x1="125" y1="450" x2="280" y2="422" stroke="#425871" stroke-width="1.7"/>
+<line x1="125" y1="120" x2="690" y2="132" stroke="#425871" stroke-width="1.7"/>
+<line x1="125" y1="295" x2="690" y2="277" stroke="#425871" stroke-width="1.7"/>
+<line x1="125" y1="450" x2="690" y2="422" stroke="#425871" stroke-width="1.7"/>
+</svg>

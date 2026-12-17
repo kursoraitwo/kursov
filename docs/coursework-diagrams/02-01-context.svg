@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" role="img" aria-labelledby="title">
+<title id="title">Контекстная модель</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="940" height="470" fill="white"/>
+<rect x="335" y="155" width="275" height="145" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="472.5" y="184" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Система «Детский»</text>
+<text x="472.5" y="210" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Учёт клиентов и услуг</text>
+<text x="472.5" y="230" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Управление продуктом</text>
+<text x="472.5" y="250" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Роли и аудит</text>
+<circle cx="125" cy="90" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M125,100 V129 M106,110 H144 M125,129 L109,150 M125,129 L141,150" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="125" y="172" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Администратор</text>
+<circle cx="125" cy="285" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M125,295 V324 M106,305 H144 M125,324 L109,345 M125,324 L141,345" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="125" y="367" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Руководитель</text>
+<circle cx="805" cy="90" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M805,100 V129 M786,110 H824 M805,129 L789,150 M805,129 L821,150" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="805" y="172" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Менеджер продукта</text>
+<circle cx="805" cy="285" r="10" fill="#eaf3f7" stroke="#425871" stroke-width="2"/><path d="M805,295 V324 M786,305 H824 M805,324 L789,345 M805,324 L821,345" fill="none" stroke="#425871" stroke-width="2"/>
+<text x="805" y="367" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Аналитик</text>
+<line x1="145" y1="130" x2="335" y2="220" stroke="#425871" stroke-width="1.7"/>
+<line x1="145" y1="325" x2="335" y2="235" stroke="#425871" stroke-width="1.7"/>
+<line x1="785" y1="130" x2="610" y2="220" stroke="#425871" stroke-width="1.7"/>
+<line x1="785" y1="325" x2="610" y2="235" stroke="#425871" stroke-width="1.7"/>
+<rect x="330" y="355" width="285" height="72" rx="8" fill="#fff4dc" stroke="#58748a" stroke-width="1.7"/>
+<text x="472.5" y="384" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Дети и родители</text>
+<text x="472.5" y="410" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Клиенты; не пользователи системы</text>
+<line x1="472" y1="355" x2="472" y2="300" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="473" y="32" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Учетные записи сотрудников и данные клиентов разделены</text>
+</svg>
