@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+<title id="title">Структура классов</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="960" height="520" fill="white"/>
+<rect x="50" y="35" width="240" height="115" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="170.0" y="64" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">ApiClient</text>
+<text x="170.0" y="90" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Get / Post / Put / Patch</text>
+<text x="170.0" y="110" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">SetSession / ClearSession</text>
+<text x="170.0" y="130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">HTTP JSON / Bearer</text>
+<rect x="355" y="35" width="250" height="115" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="480.0" y="64" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Контроллеры</text>
+<text x="480.0" y="90" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Clients / ClientProducts</text>
+<text x="480.0" y="110" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Gifts / Reports</text>
+<text x="480.0" y="130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">[Authorize]</text>
+<rect x="675" y="35" width="245" height="115" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="797.5" y="64" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">SqlRepository</text>
+<text x="797.5" y="90" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Open / Query / One / Write</text>
+<text x="797.5" y="110" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Client* / Report*</text>
+<text x="797.5" y="130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Транзакции / аудит</text>
+<rect x="355" y="230" width="250" height="115" rx="8" fill="#fff4dc" stroke="#58748a" stroke-width="1.7"/>
+<text x="480.0" y="259" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Общие DTO</text>
+<text x="480.0" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ClientDto / ClientProductDto</text>
+<text x="480.0" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Deposit / Card / Insurance</text>
+<text x="480.0" y="325" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ClientReportDto</text>
+<rect x="675" y="230" width="245" height="115" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="797.5" y="259" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Службы</text>
+<text x="797.5" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">TokenService / PasswordHasher</text>
+<text x="797.5" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">BearerHandler</text>
+<text x="797.5" y="325" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">DomainException</text>
+<rect x="50" y="230" width="240" height="115" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="170.0" y="259" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Windows Forms</text>
+<text x="170.0" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">MainForm / CrudForm</text>
+<text x="170.0" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ClientsForm / GiftsForm</text>
+<text x="170.0" y="325" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ClientReportsForm</text>
+<line x1="290" y1="92" x2="355" y2="92" stroke="#425871" stroke-width="1.7"/>
+<line x1="605" y1="92" x2="675" y2="92" stroke="#425871" stroke-width="1.7"/>
+<line x1="170" y1="150" x2="170" y2="230" stroke="#425871" stroke-width="1.7"/>
+<line x1="480" y1="150" x2="480" y2="230" stroke="#425871" stroke-width="1.7"/>
+<line x1="797" y1="150" x2="797" y2="230" stroke="#425871" stroke-width="1.7"/>
+<line x1="605" y1="287" x2="675" y2="287" stroke="#425871" stroke-width="1.7"/>
+<rect x="300" y="405" width="360" height="70" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="480.0" y="434" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Общие правила</text>
+<text x="480.0" y="460" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Roles / ClientCodes / ClientValidation / KpiCalculations</text>
+<path d="M170 345 V438 H300" fill="none" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<path d="M480 345 V405" fill="none" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<path d="M797 345 V438 H660" fill="none" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+</svg>

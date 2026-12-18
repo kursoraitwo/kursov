@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title">
+<title id="title">Физическая модель клиентского модуля</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="1100" height="820" fill="white"/>
+<rect x="35" y="40" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="40" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="190.0" y="61" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">Clients</text>
+<text x="44" y="87" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK ClientId int IDENTITY</text>
+<text x="44" y="107" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">LastName / FirstName nvarchar(100)</text>
+<text x="44" y="127" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">BirthDate date; ClientType nvarchar(24)</text>
+<text x="44" y="147" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Phone nvarchar(30) NULL</text>
+<text x="44" y="167" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Status nvarchar(24)</text>
+<rect x="395" y="40" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="395" y="40" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="550.0" y="61" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ClientRelationships</text>
+<text x="404" y="87" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK RelationshipId int IDENTITY</text>
+<text x="404" y="107" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">FK ChildClientId / ParentClientId int</text>
+<text x="404" y="127" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">UQ(ChildClientId,ParentClientId)</text>
+<text x="404" y="147" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">RelationshipType nvarchar(40)</text>
+<text x="404" y="167" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">IsLegalRepresentative bit</text>
+<rect x="750" y="40" width="315" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="750" y="40" width="315" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="907.5" y="61" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ComponentServiceSettings</text>
+<text x="759" y="87" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK/FK ComponentId int</text>
+<text x="759" y="107" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">ServiceCategory nvarchar(32)</text>
+<text x="759" y="127" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">ServiceCode nvarchar(64) NULL</text>
+<text x="759" y="147" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Conditions nvarchar(2000)</text>
+<text x="759" y="167" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">SettingsJson nvarchar(max); ISJSON</text>
+<rect x="35" y="295" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="295" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="190.0" y="316" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">ClientProducts</text>
+<text x="44" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK ClientProductId int IDENTITY</text>
+<text x="44" y="362" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">FK ClientId int / ComponentId int</text>
+<text x="44" y="382" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">StartDate / EndDate date</text>
+<text x="44" y="402" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Status / ServiceStatus nvarchar(24)</text>
+<text x="44" y="422" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">CreatedByUserId int NULL</text>
+<rect x="395" y="295" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="395" y="295" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="550.0" y="316" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">DepositDetails</text>
+<text x="404" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK DepositDetailId int IDENTITY</text>
+<text x="404" y="362" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">UQ/FK ClientProductId int</text>
+<text x="404" y="382" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Currency nvarchar(3); InitialAmount decimal(18,2)</text>
+<text x="404" y="402" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">InterestRate decimal(9,4); TermMonths int</text>
+<text x="404" y="422" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">RepresentativeClientId int NULL</text>
+<rect x="750" y="295" width="315" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="750" y="295" width="315" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="907.5" y="316" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">CardDetails</text>
+<text x="759" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK CardDetailId int IDENTITY</text>
+<text x="759" y="362" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">UQ/FK ClientProductId int</text>
+<text x="759" y="382" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">CardholderClientId / RelatedChildClientId int</text>
+<text x="759" y="402" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">RelatedParentClientId int NULL</text>
+<text x="759" y="422" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">ExpirationDate date; TermMonths int NULL</text>
+<rect x="35" y="550" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="35" y="550" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="190.0" y="571" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">InsuranceDetails</text>
+<text x="44" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK InsuranceDetailId int IDENTITY</text>
+<text x="44" y="617" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">UQ/FK ClientProductId int</text>
+<text x="44" y="637" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">RepresentativeClientId int</text>
+<text x="44" y="657" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">CoverageAmount / InsurancePremium decimal(18,2)</text>
+<text x="44" y="677" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">StartDate / EndDate date</text>
+<rect x="395" y="550" width="310" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="395" y="550" width="310" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="550.0" y="571" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">GiftCatalog</text>
+<text x="404" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK GiftId int IDENTITY</text>
+<text x="404" y="617" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Name nvarchar(200) UQ</text>
+<text x="404" y="637" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">AgeCategory nvarchar(100)</text>
+<text x="404" y="657" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">MinAge / MaxAge int</text>
+<text x="404" y="677" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">IsActive bit</text>
+<rect x="750" y="550" width="315" height="139" rx="4" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="750" y="550" width="315" height="31" rx="4" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="907.5" y="571" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="white">GiftIssuances</text>
+<text x="759" y="597" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">PK GiftIssuanceId int IDENTITY</text>
+<text x="759" y="617" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">UQ/FK ClientProductId int</text>
+<text x="759" y="637" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">FK ClientId / GiftId int</text>
+<text x="759" y="657" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">GiftDate date NULL; IssuedByUserId int NULL</text>
+<text x="759" y="677" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Status nvarchar(24)</text>
+<path d="M345 105 H395" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M190 180 V295" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M345 355 H395" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M345 380 H365 V265 H730 V355 H750" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M190 435 V550" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M345 400 H365 V510 H730 V610 H750" fill="none" stroke="#425871" stroke-width="1.7"/>
+<path d="M705 610 H750" fill="none" stroke="#425871" stroke-width="1.7"/>
+<text x="550" y="780" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Линии — связи FK; UQ — уникальность; внешние FK: Components и Users (см. Б.1).</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+<title id="title">Схема главного окна</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="960" height="520" fill="white"/>
+<rect x="30" y="25" width="900" height="460" rx="5" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="30" y="25" width="900" height="70" rx="5" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="65" y="68" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="bold" fill="white">Детский</text>
+<text x="865" y="66" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="normal" fill="white">Сотрудник · роль</text>
+<rect x="30" y="95" width="210" height="390" rx="0" fill="#edf4f6" stroke="#58748a" stroke-width="1.7"/>
+<text x="140" y="130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Продукт</text>
+<text x="140" y="159" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Компоненты</text>
+<text x="140" y="188" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Клиенты</text>
+<text x="140" y="217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Инициативы</text>
+<text x="140" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Задачи</text>
+<text x="140" y="275" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Риски</text>
+<text x="140" y="304" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">KPI</text>
+<text x="140" y="333" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Отчёты*</text>
+<text x="140" y="362" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Пользователи*</text>
+<text x="140" y="391" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Сменить пароль / Выйти</text>
+<rect x="280" y="125" width="610" height="80" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="585.0" y="154" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="bold" fill="#17283a">Область текущего раздела</text>
+<text x="585.0" y="180" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Форма открывается в центральной панели</text>
+<rect x="280" y="235" width="610" height="155" rx="8" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<text x="585.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Таблица / форма / отчёт</text>
+<text x="585.0" y="290" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">DataGridView, фильтры и кнопки действий</text>
+<text x="585.0" y="310" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Права определяются ролью</text>
+<rect x="30" y="450" width="900" height="35" rx="0" fill="#edf4f6" stroke="#58748a" stroke-width="1.7"/>
+<text x="55" y="474" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Строка состояния: название открытой формы</text>
+<text x="760" y="420" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">* доступ зависит от роли</text>
+</svg>

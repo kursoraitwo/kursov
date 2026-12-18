@@ -1,0 +1,101 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ChildProduct: сервер (API)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: server",
+      "program": "${workspaceFolder}/src/ChildProduct.Server/bin/Debug/net8.0/ChildProduct.Server.dll",
+      "cwd": "${workspaceFolder}/src/ChildProduct.Server",
+      "args": [],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://0.0.0.0:5080",
+        "DOTNET_ROLL_FORWARD": "Major"
+      },
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 2
+      }
+    },
+    {
+      "name": "ChildProduct: клиент (WinForms)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: client",
+      "program": "${workspaceFolder}/src/ChildProduct.Client/bin/Debug/net8.0-windows/ChildProduct.Client.dll",
+      "cwd": "${workspaceFolder}/src/ChildProduct.Client",
+      "args": [],
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 3
+      },
+      "env": {
+        "DOTNET_ROLL_FORWARD": "Major"
+      }
+    },
+    {
+      "name": "ChildProduct: API для общего запуска",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/ChildProduct.Server/bin/Debug/net8.0/ChildProduct.Server.dll",
+      "cwd": "${workspaceFolder}/src/ChildProduct.Server",
+      "args": [],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://0.0.0.0:5080",
+        "DOTNET_ROLL_FORWARD": "Major"
+      },
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "presentation": {
+        "hidden": true
+      }
+    },
+    {
+      "name": "ChildProduct: клиент для общего запуска",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "wait: api",
+      "program": "${workspaceFolder}/src/ChildProduct.Client/bin/Debug/net8.0-windows/ChildProduct.Client.dll",
+      "cwd": "${workspaceFolder}/src/ChildProduct.Client",
+      "args": [],
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "presentation": {
+        "hidden": true
+      },
+      "env": {
+        "DOTNET_ROLL_FORWARD": "Major"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "ChildProduct: всё (API + клиент)",
+      "configurations": [
+        "ChildProduct: API для общего запуска",
+        "ChildProduct: клиент для общего запуска"
+      ],
+      "preLaunchTask": "build: solution",
+      "stopAll": true,
+      "presentation": {
+        "group": "ChildProduct",
+        "order": 1
+      }
+    }
+  ]
+}

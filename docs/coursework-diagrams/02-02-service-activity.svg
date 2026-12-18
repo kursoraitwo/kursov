@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="590" viewBox="0 0 890 590" role="img" aria-labelledby="title">
+<title id="title">Деятельность подключения услуги</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="890" height="590" fill="white"/>
+<rect x="305" y="18" width="280" height="58" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="445.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Выбор клиента и компонента</text>
+<line x1="445" y1="76" x2="445" y2="108" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="305" y="110" width="280" height="58" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="445.0" y="139" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Заполнение параметров услуги</text>
+<line x1="445" y1="168" x2="445" y2="202" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="445.0,205 575,243.0 445.0,281 315,243.0" fill="#fff4dc" stroke="#a97722" stroke-width="1.8"/>
+<text x="445.0" y="249.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">Клиент и компонент активны?</text>
+<line x1="445" y1="281" x2="445" y2="316" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="465" y="303" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Да</text>
+<polygon points="445.0,320 575,358.0 445.0,396 315,358.0" fill="#fff4dc" stroke="#a97722" stroke-width="1.8"/>
+<text x="445.0" y="364.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">Проверка данных и связей</text>
+<line x1="445" y1="396" x2="445" y2="433" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="465" y="418" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Да</text>
+<rect x="295" y="435" width="300" height="58" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="445.0" y="464" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Транзакция: подключение, детали, аудит</text>
+<line x1="445" y1="493" x2="445" y2="535" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="305" y="535" width="280" height="48" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="445.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Результат сотруднику</text>
+<path d="M575 243 H740 V285" fill="none" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M575 358 H740 V285" fill="none" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="675" y="185" width="190" height="95" rx="8" fill="#fff4dc" stroke="#58748a" stroke-width="1.7"/>
+<text x="770.0" y="214" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283a">Отказ / сообщение</text>
+<text x="770.0" y="240" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">409 или 400</text>
+<text x="620" y="227" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Нет</text>
+<text x="620" y="343" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Нет</text>
+</svg>

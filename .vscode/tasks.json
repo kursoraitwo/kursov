@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: solution",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "ChildProduct.sln", "--nologo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "silent", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "build: server",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "src/ChildProduct.Server/ChildProduct.Server.csproj", "--nologo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": "build",
+      "presentation": { "reveal": "silent", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "build: client",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "src/ChildProduct.Client/ChildProduct.Client.csproj", "--nologo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": "build",
+      "presentation": { "reveal": "silent", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "wait: api",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-File", "${workspaceFolder}/scripts/wait-for-api.ps1", "-Url", "http://127.0.0.1:5080/api/health", "-TimeoutSeconds", "30"],
+      "windows": {
+        "command": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/wait-for-api.ps1", "-Url", "http://127.0.0.1:5080/api/health", "-TimeoutSeconds", "30"]
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "dedicated", "clear": false }
+    },
+    {
+      "label": "test: ChildProduct",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "verify: API + SQL (демо)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "tests/ChildProduct.Server.Tests/ChildProduct.Server.Tests.csproj", "--", "--integration", "--expect-demo-data"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}

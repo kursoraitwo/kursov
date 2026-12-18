@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ChildProduct.Server/ChildProduct.Server.csproj" />
+    <Compile Include="../../src/ChildProduct.Client/ApiClient.cs" Link="ApiClient.cs" />
+    <None Include="../../database/*.sql" Link="Database/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/ChildProduct.Server/Data/*Repository.cs" Link="RepositorySources/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/ChildProduct.Client/Forms/LoginForm.cs;../../src/ChildProduct.Client/Forms/CrudForm.cs;../../src/ChildProduct.Client/Forms/DictionariesForm.cs;../../src/ChildProduct.Client/Forms/RolesForm.cs;../../src/ChildProduct.Client/Forms/AuditLogsForm.cs" Link="ClientSources/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

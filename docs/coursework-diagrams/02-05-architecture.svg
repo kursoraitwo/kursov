@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" role="img" aria-labelledby="title">
+<title id="title">Архитектура и размещение</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="940" height="500" fill="white"/>
+<rect x="38" y="105" width="250" height="160" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="163.0" y="134" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">Windows Forms</text>
+<text x="163.0" y="160" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">MainForm / LoginForm</text>
+<text x="163.0" y="180" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ClientsForm / ClientProductsForm</text>
+<text x="163.0" y="200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ApiClient (HTTP/JSON)</text>
+<rect x="355" y="105" width="235" height="160" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="472.5" y="134" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">ASP.NET Core API</text>
+<text x="472.5" y="160" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Контроллеры</text>
+<text x="472.5" y="180" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">BearerHandler / роли</text>
+<text x="472.5" y="200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">SqlRepository / аудит</text>
+<path d="M680,117 C680,101 905,101 905,117 V253 C905,269 680,269 680,253 Z" fill="#edf4f6" stroke="#58748a" stroke-width="1.8"/><path d="M680,117 C680,133 905,133 905,117" fill="none" stroke="#58748a" stroke-width="1.5"/>
+<text x="792.5" y="148" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">SQL Server</text>
+<text x="792.5" y="172" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">ChildProductDB</text>
+<text x="792.5" y="193" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">21 таблица / dbo</text>
+<line x1="288" y1="180" x2="355" y2="180" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="322" y="165" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">HTTP</text>
+<line x1="590" y1="180" x2="680" y2="180" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="635" y="165" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">T-SQL</text>
+<rect x="355" y="340" width="235" height="95" rx="8" fill="#fff4dc" stroke="#58748a" stroke-width="1.7"/>
+<text x="472.5" y="369" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="bold" fill="#17283a">ChildProduct.Shared</text>
+<text x="472.5" y="395" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">DTO / валидация / KPI</text>
+<path d="M163 265 V385 H355" fill="none" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<path d="M472 265 V340" fill="none" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="100" y="405" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Рабочее место сотрудника</text>
+<text x="472" y="467" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="normal" fill="#17283a">Общая библиотека подключена к обоим проектам</text>
+</svg>

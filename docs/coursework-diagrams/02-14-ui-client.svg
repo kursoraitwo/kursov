@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="505" viewBox="0 0 960 505" role="img" aria-labelledby="title">
+<title id="title">Схема клиентской карточки</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="960" height="505" fill="white"/>
+<rect x="30" y="25" width="900" height="455" rx="5" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<rect x="30" y="25" width="900" height="58" rx="5" fill="#24475f" stroke="#24475f" stroke-width="1.7"/>
+<text x="55" y="61" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="bold" fill="white">Карточка клиента — схема интерфейса, не скриншот</text>
+<rect x="55" y="108" width="160" height="58" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="135.0" y="137" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="#17283a">Карточка</text>
+<rect x="235" y="108" width="160" height="58" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="315.0" y="137" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="#17283a">Представители</text>
+<rect x="465" y="108" width="160" height="58" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="545.0" y="137" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="#17283a">Комплексный продукт</text>
+<rect x="755" y="108" width="145" height="58" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="827.5" y="137" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="bold" fill="#17283a">Подарки*</text>
+<rect x="55" y="190" width="400" height="235" rx="8" fill="#ffffff" stroke="#58748a" stroke-width="1.7"/>
+<text x="255.0" y="219" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Основные данные</text>
+<text x="255.0" y="245" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Фамилия / имя</text>
+<text x="255.0" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Дата рождения / тип</text>
+<text x="255.0" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Телефон / статус</text>
+<text x="255.0" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Создан / изменён</text>
+<rect x="475" y="190" width="425" height="235" rx="8" fill="#eef4f8" stroke="#58748a" stroke-width="1.7"/>
+<text x="687.5" y="219" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#17283a">Связи и услуги</text>
+<text x="687.5" y="245" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Связанный ребёнок / родитель</text>
+<text x="687.5" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Флаг законного представителя</text>
+<text x="687.5" y="285" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">История и статусы</text>
+<text x="687.5" y="305" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">Кнопки действий по роли</text>
+<text x="65" y="460" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" font-weight="normal" fill="#17283a">* Вкладка подарков показана для клиента типа «Ребёнок»</text>
+</svg>

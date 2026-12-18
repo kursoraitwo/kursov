@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" role="img" aria-labelledby="title">
+<title id="title">Последовательность подключения</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#425871"/></marker></defs>
+<rect width="980" height="620" fill="white"/>
+<rect x="17" y="18" width="146" height="62" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="90.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">Windows Forms</text>
+<line x1="90" y1="80" x2="90" y2="590" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<rect x="237" y="18" width="146" height="62" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="310.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">ApiClient</text>
+<line x1="310" y1="80" x2="310" y2="590" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<rect x="467" y="18" width="146" height="62" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="540.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">Контроллер</text>
+<line x1="540" y1="80" x2="540" y2="590" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<rect x="687" y="18" width="146" height="62" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="760.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">SqlRepository</text>
+<line x1="760" y1="80" x2="760" y2="590" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<rect x="847" y="18" width="146" height="62" rx="8" fill="#e5f0f3" stroke="#58748a" stroke-width="1.7"/>
+<text x="920.0" y="47" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="bold" fill="#17283a">SQL Server</text>
+<line x1="920" y1="80" x2="920" y2="590" stroke="#425871" stroke-width="1.7" stroke-dasharray="7 5"/>
+<line x1="97" y1="130" x2="302" y2="130" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="200.0" y="122" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">POST /api/clientproducts</text>
+<line x1="317" y1="190" x2="532" y2="190" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="425.0" y="182" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">HTTP + Bearer</text>
+<line x1="547" y1="250" x2="752" y2="250" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="650.0" y="242" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">CreateClientProduct</text>
+<line x1="767" y1="310" x2="912" y2="310" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="840.0" y="302" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">BEGIN / проверки</text>
+<line x1="913" y1="370" x2="768" y2="370" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="840.0" y="362" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">Данные / результат</text>
+<line x1="767" y1="430" x2="912" y2="430" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="840.0" y="422" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">INSERT + аудит / COMMIT</text>
+<line x1="913" y1="490" x2="768" y2="490" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="840.0" y="482" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">Подтверждение</text>
+<line x1="533" y1="530" x2="318" y2="530" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="425.0" y="522" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">201 / 400 / 409 / 503</text>
+<line x1="303" y1="575" x2="98" y2="575" stroke="#425871" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="200.0" y="567" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="normal" fill="#17283a">Результат / ошибка</text>
+</svg>
