@@ -1,0 +1,89 @@
+%% Упрощённая логическая модель ChildProduct: только ключевые поля и связи.
+%% Полная схема: database/01_CreateDatabase.sql и database/AddClientsModule.sql.
+erDiagram
+    Roles ||--o{ Users : "назначается"
+    Products ||--o{ Components : "содержит"
+    Products ||--o{ Tasks : "имеет"
+    Users o|--o{ Tasks : "исполняет"
+    Clients ||--o{ ClientRelationships : "ребёнок"
+    Clients ||--o{ ClientRelationships : "представитель"
+    Clients ||--o{ ClientProducts : "подключает"
+    Components ||--o{ ClientProducts : "подключается"
+    ClientProducts ||--o| DepositDetails : "параметры вклада"
+    ClientProducts ||--o| CardDetails : "параметры карты"
+    ClientProducts ||--o| InsuranceDetails : "условия страхования"
+    Roles {
+        int Id PK
+        string Code UK
+        string Name
+    }
+    Users {
+        int Id PK
+        string Login UK
+        string FullName
+        int RoleId FK
+        boolean IsActive
+    }
+    Products {
+        int Id PK
+        string Name UK
+        string Status
+    }
+    Components {
+        int Id PK
+        int ProductId FK
+        string Name
+        string Type
+        string Status
+    }
+    Tasks {
+        int Id PK
+        int ProductId FK
+        int AssigneeId FK "необязательно"
+        string Title
+        string Status
+        date DueDate "необязательно"
+    }
+    Clients {
+        int ClientId PK
+        string LastName
+        string FirstName
+        date BirthDate
+        string ClientType
+        string Status
+    }
+    ClientRelationships {
+        int RelationshipId PK
+        int ChildClientId FK
+        int ParentClientId FK
+        string RelationshipType
+        boolean IsLegalRepresentative
+    }
+    ClientProducts {
+        int ClientProductId PK
+        int ClientId FK
+        int ComponentId FK
+        date StartDate
+        date EndDate "необязательно"
+        string Status
+    }
+    DepositDetails {
+        int DepositDetailId PK
+        int ClientProductId FK,UK
+        string Currency
+        decimal InitialAmount
+        decimal InterestRate
+    }
+    CardDetails {
+        int CardDetailId PK
+        int ClientProductId FK,UK
+        string CardType
+        date ExpirationDate
+    }
+    InsuranceDetails {
+        int InsuranceDetailId PK
+        int ClientProductId FK,UK
+        string InsuranceProgram
+        decimal CoverageAmount
+        decimal InsurancePremium
+    }

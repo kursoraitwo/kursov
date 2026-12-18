@@ -1,0 +1,89 @@
+%% Фрагмент физической схемы SQL Server. NN = NOT NULL; NULL = необязательно.
+%% Показаны только основные столбцы: схема целиком не создаётся и не изменяется.
+erDiagram
+    Roles ||--o{ Users : RoleId
+    Products ||--o{ Components : ProductId
+    Products ||--o{ Tasks : ProductId
+    Users o|--o{ Tasks : AssigneeId
+    Clients ||--o{ ClientRelationships : ChildClientId
+    Clients ||--o{ ClientRelationships : ParentClientId
+    Clients ||--o{ ClientProducts : ClientId
+    Components ||--o{ ClientProducts : ComponentId
+    ClientProducts ||--o| DepositDetails : ClientProductId
+    ClientProducts ||--o| CardDetails : ClientProductId
+    ClientProducts ||--o| InsuranceDetails : ClientProductId
+    Roles {
+        int Id PK "NN"
+        nvarchar_32 Code UK "NN"
+        nvarchar_100 Name "NN"
+    }
+    Users {
+        int Id PK "IDENTITY, NN"
+        nvarchar_64 Login UK "NN"
+        nvarchar_200 FullName "NN"
+        int RoleId FK "NN"
+        bit IsActive "NN"
+    }
+    Products {
+        int Id PK "IDENTITY, NN"
+        nvarchar_200 Name UK "NN"
+        nvarchar_24 Status "NN"
+    }
+    Components {
+        int Id PK "IDENTITY, NN"
+        int ProductId FK "NN"
+        nvarchar_200 Name "NN"
+        nvarchar_64 Type "NN"
+        nvarchar_24 Status "NN"
+    }
+    Tasks {
+        int Id PK "IDENTITY, NN"
+        int ProductId FK "NN"
+        int AssigneeId FK "NULL"
+        nvarchar_250 Title "NN"
+        nvarchar_24 Status "NN"
+        date DueDate "NULL"
+    }
+    Clients {
+        int ClientId PK "IDENTITY, NN"
+        nvarchar_100 LastName "NN"
+        nvarchar_100 FirstName "NN"
+        date BirthDate "NN"
+        nvarchar_24 ClientType "NN"
+        nvarchar_24 Status "NN"
+    }
+    ClientRelationships {
+        int RelationshipId PK "IDENTITY, NN"
+        int ChildClientId FK "NN"
+        int ParentClientId FK "NN"
+        nvarchar_40 RelationshipType "NN"
+        bit IsLegalRepresentative "NN"
+    }
+    ClientProducts {
+        int ClientProductId PK "IDENTITY, NN"
+        int ClientId FK "NN"
+        int ComponentId FK "NN"
+        date StartDate "NN"
+        date EndDate "NULL"
+        nvarchar_24 Status "NN"
+    }
+    DepositDetails {
+        int DepositDetailId PK "IDENTITY, NN"
+        int ClientProductId FK,UK "NN"
+        nvarchar_3 Currency "NN"
+        decimal_18_2 InitialAmount "NN"
+        decimal_9_4 InterestRate "NN"
+    }
+    CardDetails {
+        int CardDetailId PK "IDENTITY, NN"
+        int ClientProductId FK,UK "NN"
+        nvarchar_32 CardType "NN"
+        date ExpirationDate "NN"
+    }
+    InsuranceDetails {
+        int InsuranceDetailId PK "IDENTITY, NN"
+        int ClientProductId FK,UK "NN"
+        nvarchar_200 InsuranceProgram "NN"
+        decimal_18_2 CoverageAmount "NN"
+        decimal_18_2 InsurancePremium "NN"
+    }

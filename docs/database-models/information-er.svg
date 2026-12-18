@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1050" viewBox="0 0 2000 1050">
+<rect width="2000" height="1050" fill="white"/>
+<style>text{font-family:Arial,'DejaVu Sans',sans-serif;fill:#161616}.entity{fill:#fff;stroke:#222;stroke-width:2.5}.diamond,.attribute{fill:#fff;stroke:#444;stroke-width:2}.line{fill:none;stroke:#444;stroke-width:2.2}.label{font-size:18px}.entity-label{font-size:20px;font-weight:bold}.attr-label{font-size:18px}.card{font-size:21px;font-weight:bold}.note{font-size:18px;fill:#454545}</style>
+<polyline points="300,350 350,350" class="line"/>
+<polyline points="530,350 580,350" class="line"/>
+<polyline points="820,350 870,350" class="line"/>
+<polyline points="1050,350 1100,350" class="line"/>
+<polyline points="1340,350 1390,350" class="line"/>
+<polyline points="1570,350 1620,350" class="line"/>
+<polyline points="1680,384 1680,472" class="line"/>
+<polyline points="1680,558 1680,630 1560,630 1560,700" class="line"/>
+<polyline points="1760,384 1760,410 1900,410 1900,472" class="line"/>
+<polyline points="1900,558 1900,730 1800,730" class="line"/>
+<polyline points="180,316 120,206" class="line"/>
+<polyline points="180,316 320,206" class="line"/>
+<polyline points="700,316 600,206" class="line"/>
+<polyline points="700,316 830,206" class="line"/>
+<polyline points="1220,316 1140,206" class="line"/>
+<polyline points="1220,316 1360,206" class="line"/>
+<polyline points="1740,316 1660,206" class="line"/>
+<polyline points="1740,316 1870,206" class="line"/>
+<polyline points="1680,768 1500,858" class="line"/>
+<polyline points="1730,768 1845,858" class="line"/>
+<rect x="60" y="316" width="240" height="68" rx="2" class="entity"/>
+<text x="180" y="350" text-anchor="middle" dominant-baseline="middle" class="entity-label">Продукт</text>
+<rect x="580" y="316" width="240" height="68" rx="2" class="entity"/>
+<text x="700" y="350" text-anchor="middle" dominant-baseline="middle" class="entity-label">Компонент услуги</text>
+<rect x="1100" y="316" width="240" height="68" rx="2" class="entity"/>
+<text x="1220" y="350" text-anchor="middle" dominant-baseline="middle" class="entity-label">Подключение</text>
+<rect x="1620" y="316" width="240" height="68" rx="2" class="entity"/>
+<text x="1740" y="350" text-anchor="middle" dominant-baseline="middle" class="entity-label">Клиент</text>
+<rect x="1560" y="700" width="240" height="68" rx="2" class="entity"/>
+<text x="1680" y="734" text-anchor="middle" dominant-baseline="middle" class="label">Связь представителей</text>
+<polygon points="440,307 530,350 440,393 350,350" class="diamond"/>
+<text x="440" y="350" text-anchor="middle" dominant-baseline="middle" class="label">содержит</text>
+<polygon points="960,307 1050,350 960,393 870,350" class="diamond"/>
+<text x="960" y="350" text-anchor="middle" dominant-baseline="middle" class="label">используется</text>
+<polygon points="1480,307 1570,350 1480,393 1390,350" class="diamond"/>
+<text x="1480" y="350" text-anchor="middle" dominant-baseline="middle" class="label">оформлено</text>
+<polygon points="1680,472 1770,515 1680,558 1590,515" class="diamond"/>
+<text x="1680" y="515" text-anchor="middle" dominant-baseline="middle" class="label">ребёнок</text>
+<polygon points="1900,472 1990,515 1900,558 1810,515" class="diamond"/>
+<text x="1900" y="515" text-anchor="middle" dominant-baseline="middle" class="label">представитель</text>
+<ellipse cx="120" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="120" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">ID продукта (PK)</text>
+<ellipse cx="320" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="320" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">название</text>
+<ellipse cx="600" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="600" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">ID компонента (PK)</text>
+<ellipse cx="830" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="830" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">название, тип</text>
+<ellipse cx="1140" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="1140" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">ID подключения (PK)</text>
+<ellipse cx="1360" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="1360" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">дата начала, статус</text>
+<ellipse cx="1660" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="1660" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">ID клиента (PK)</text>
+<ellipse cx="1870" cy="180" rx="95" ry="28" class="attribute"/>
+<text x="1870" y="180" text-anchor="middle" dominant-baseline="middle" class="attr-label">ФИО, тип</text>
+<ellipse cx="1500" cy="885" rx="95" ry="28" class="attribute"/>
+<text x="1500" y="885" text-anchor="middle" dominant-baseline="middle" class="attr-label">ID связи (PK)</text>
+<ellipse cx="1845" cy="885" rx="145" ry="28" class="attribute"/>
+<text x="1845" y="885" text-anchor="middle" dominant-baseline="middle" class="attr-label">тип, законный представитель</text>
+<text x="325" y="305" text-anchor="middle" dominant-baseline="middle" class="card">1</text>
+<text x="555" y="305" text-anchor="middle" dominant-baseline="middle" class="card">0..N</text>
+<text x="845" y="305" text-anchor="middle" dominant-baseline="middle" class="card">1</text>
+<text x="1075" y="305" text-anchor="middle" dominant-baseline="middle" class="card">0..N</text>
+<text x="1365" y="305" text-anchor="middle" dominant-baseline="middle" class="card">0..N</text>
+<text x="1595" y="305" text-anchor="middle" dominant-baseline="middle" class="card">1</text>
+<text x="1652" y="428" text-anchor="middle" dominant-baseline="middle" class="card">1</text>
+<text x="1648" y="613" text-anchor="middle" dominant-baseline="middle" class="card">0..N</text>
+<text x="1788" y="405" text-anchor="middle" dominant-baseline="middle" class="card">1</text>
+<text x="1865" y="670" text-anchor="middle" dominant-baseline="middle" class="card">0..N</text>
+<text x="1000" y="58" text-anchor="middle" dominant-baseline="middle" class="entity-label">Информационная модель базы данных «Детский»</text>
+<text x="1000" y="995" text-anchor="middle" dominant-baseline="middle" class="note">PK — первичный ключ; 0..N — ноль или много; роли ребёнка и представителя относятся к одной сущности «Клиент».</text>
+</svg>
