@@ -65,7 +65,7 @@ INSERT @tasks VALUES
 (N'Рассмотреть результаты отчёта',N'head',N'InProgress',N'Medium'),
 (N'Проверить учётные записи сотрудников',N'admin',N'New',N'High');
 INSERT dbo.Tasks(ProductId,Title,Description,AssigneeId,CreatedBy,Status,Priority,DueDate)
-SELECT @product,t.Title,N'Демонстрационная задача для учебной базы.',u.Id,@actor,t.Status,t.Priority,DATEADD(day,30,CONVERT(date,GETDATE())) FROM @tasks t JOIN dbo.Users u ON u.Login=t.Login
+SELECT @product,t.Title,N'Демонстрационная задача для учебной базы.',u.Id,@actor,t.Status,t.Priority,DATEADD(day,30,CONVERT(date,GETDATE())) FROM @tasks t JOIN dbo.Users u ON u.Login COLLATE DATABASE_DEFAULT=t.Login COLLATE DATABASE_DEFAULT
 WHERE NOT EXISTS(SELECT 1 FROM dbo.Tasks x WHERE x.ProductId=@product AND x.Title=t.Title AND x.CreatedBy=@actor);
 COMMIT TRANSACTION;
 PRINT N'Дополнительные вымышленные данные добавлены. Компоненты и существующие записи не изменены.';

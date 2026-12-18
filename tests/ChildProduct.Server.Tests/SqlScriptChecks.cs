@@ -13,6 +13,8 @@ internal static class SqlScriptChecks
         string seed=File.ReadAllText(Path.Combine(folder,"02_SeedData.sql"));
         string verify=File.ReadAllText(Path.Combine(folder,"03_Verify.sql"));
         string clients=File.ReadAllText(Path.Combine(folder,"AddClientsModule.sql"));
+        string extra=File.ReadAllText(Path.Combine(folder,"04_AdditionalDemoData.sql"));
+        check("SQL: дополнительные задачи учитывают правила сравнения логинов",extra.Contains("u.Login COLLATE DATABASE_DEFAULT=t.Login COLLATE DATABASE_DEFAULT",StringComparison.Ordinal));
         foreach (var (name,sql) in new[] { ("01_CreateDatabase.sql",schema),("02_SeedData.sql",seed),("03_Verify.sql",verify),("AddClientsModule.sql",clients) })
         {
             var (statements,issues)=Analyze(sql);

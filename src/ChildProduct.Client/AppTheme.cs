@@ -21,7 +21,7 @@ internal static class AppTheme
     {
         if (Seen.TryGetValue(control,out _)) return;
         Seen.Add(control,new object());
-        control.ControlAdded+=(_,e)=>Track(e.Control);
+        control.ControlAdded+=(_,e)=> { if (e.Control is { } child) Track(child); };
         ApplyOne(control);
         foreach (Control child in control.Controls) Track(child);
     }
