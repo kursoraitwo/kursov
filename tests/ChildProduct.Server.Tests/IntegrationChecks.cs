@@ -14,6 +14,7 @@ internal static class IntegrationChecks
         Require(health.GetProperty("status").GetString()=="ok","API health");
         await Status(api,401,"api/products");
 
+        List<TaskDto> allTasks=[];
         foreach (var account in Accounts)
         {
             api.SetBaseUrl(baseUrl);
@@ -36,6 +37,12 @@ internal static class IntegrationChecks
             var components=await api.Get<List<ComponentDto>>("api/components");
             var initiatives=await api.Get<List<InitiativeDto>>("api/initiatives");
             var tasks=await api.Get<List<TaskDto>>("api/tasks");
+            if (account.Role==Roles.Admin) allTasks=tasks;
+            else
+            {
+                Require(tasks.All(t=>t.AssigneeId==session.User.Id),"Пользователь видит только назначенные ему задачи");
+                if (allTasks.FirstOrDefault(t=>t.AssigneeId!=session.User.Id) is { } other) await Status(api,404,$"api/tasks/{other.Id}");
+            }
             var risks=await api.Get<List<RiskDto>>("api/risks");
             var kpis=await api.Get<List<KpiDto>>("api/kpi");
             var documents=await api.Get<List<DocumentDto>>("api/documents");
@@ -47,7 +54,7 @@ internal static class IntegrationChecks
             if (expectDemoData)
             {
                 Require(products.Any(p=>p.Name=="Детский"),"Демо-продукт Детский");
-                Require(components.Count>=11 && initiatives.Count>=4 && tasks.Count>=4 && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
+                Require(components.Count>=11 && initiatives.Count>=4 && (account.Role!=Roles.Admin || tasks.Count>=4) && risks.Count>=2 && kpis.Count>=3 && documents.Count>=1,"Демонстрационные данные таблиц");
                 Require(dictionaries.Count>=13 && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Service") && dictionaries.Any(d=>d.Category==DictionaryCodes.ComponentType && d.Code=="Digital"),"Обязательные справочники, включая Service и Digital");
                 Require(components.All(c=>DictionaryName(dictionaries,DictionaryCodes.ComponentType,c.Type)==c.TypeName) && initiatives.All(i=>DictionaryName(dictionaries,DictionaryCodes.Priority,i.Priority)==i.PriorityName) && tasks.All(t=>DictionaryName(dictionaries,DictionaryCodes.Priority,t.Priority)==t.PriorityName) && risks.All(r=>DictionaryName(dictionaries,DictionaryCodes.RiskLevel,r.Level)==r.LevelName) && kpis.All(k=>DictionaryName(dictionaries,DictionaryCodes.KpiUnit,k.Unit)==k.UnitName),"Русские названия справочников в пяти бизнес-таблицах");
                 var demoClients=clients.Where(c=>c.LastName is "ДемоРебёнок" or "ДемоРодитель").ToArray();

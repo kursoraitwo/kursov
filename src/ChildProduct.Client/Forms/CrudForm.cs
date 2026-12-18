@@ -58,13 +58,13 @@ public abstract class CrudForm<T> : Form where T:class
     protected virtual string EditorTitle(T? item) => item is null ? "Добавление" : "Изменение";
 
     protected void Column(string property,string title,int width=100) => Grid.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName=property,HeaderText=title,Name=property,FillWeight=width,MinimumWidth=60 });
-    protected void ConfigureActions() { _add.Visible=CanCreate; _edit.Visible=CanEdit; _delete.Visible=CanDelete; UpdateActions(); }
+    protected void ConfigureActions() { _add.Visible=true; _edit.Visible=true; _delete.Visible=true; UpdateActions(); }
 
     protected Button Action(string text,Func<T,Task> action,Func<T?,bool>? enabled=null,bool visible=true)
     {
-        var button=new Button { Text=text,AutoSize=true,Margin=new Padding(2),Visible=visible };
+        var button=new Button { Text=text,AutoSize=true,Margin=new Padding(2),Visible=true };
         button.Click+=async (_,_)=>{ if (Selected is { } item) await Ui.Run(()=>action(item)); };
-        _actions.Add(new ActionButton(button,enabled)); Toolbar.Controls.Add(button); UpdateActions(); return button;
+        _actions.Add(new ActionButton(button,enabled,visible)); Toolbar.Controls.Add(button); UpdateActions(); return button;
     }
 
     private Button Button(string text,Func<T?,Task> action)
@@ -116,8 +116,8 @@ public abstract class CrudForm<T> : Form where T:class
     private void UpdateActions()
     {
         if (IsDisposed || Disposing) return;
-        T? item=Selected; _add.Enabled=CanCreate; _edit.Enabled=item is not null && CanEditItem(item); _delete.Enabled=item is not null && CanDeleteItem(item);
-        foreach (ActionButton action in _actions) action.Button.Enabled=item is not null && (action.Enabled?.Invoke(item) ?? true);
+        T? item=Selected; _add.Enabled=CanCreate; _edit.Enabled=CanEdit && item is not null && CanEditItem(item); _delete.Enabled=CanDelete && item is not null && CanDeleteItem(item);
+        foreach (ActionButton action in _actions) action.Button.Enabled=action.Allowed && item is not null && (action.Enabled?.Invoke(item) ?? true);
     }
 
     private async Task Edit(T? item)
@@ -136,7 +136,7 @@ public abstract class CrudForm<T> : Form where T:class
 
     protected async Task RefreshData() => await LoadDataAsync();
 
-    private sealed class ActionButton(Button button,Func<T?,bool>? enabled) { public Button Button { get; }=button; public Func<T?,bool>? Enabled { get; }=enabled; }
+    private sealed class ActionButton(Button button,Func<T?,bool>? enabled,bool allowed) { public Button Button { get; }=button; public Func<T?,bool>? Enabled { get; }=enabled; public bool Allowed { get; }=allowed; }
     private sealed class FilterSpec(ComboBox combo,Func<T,object?> value,Func<T,string> display,Option[]? options)
     {
         public ComboBox Combo { get; }=combo; public Func<T,object?> Value { get; }=value;

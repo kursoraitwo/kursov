@@ -22,5 +22,5 @@ public sealed class ComponentsForm : CrudForm<ComponentDto>
     }
     protected override async Task SaveAsync(ComponentDto? item,Dictionary<string,object?> values) { if (item is null) await Api.Post<ComponentDto>("api/components",values); else await Api.Put<ComponentDto>($"api/components/{item.Id}",values); }
     protected override Task DeleteAsync(ComponentDto item) => Api.Delete($"api/components/{item.Id}");
-    protected override string DeleteMessage(ComponentDto item) => $"Удалить компонент «{item.Name}»? Связи в инициативах, задачах и KPI будут очищены. Если есть подключённые клиенты, используйте «Отключить» — история сохранится.";
+    protected override string DeleteMessage(ComponentDto item) => $"Удалить компонент «{item.Name}»? Связи с задачами будут очищены. Если есть подключённые клиенты, используйте «Отключить» — история сохранится.";
 }

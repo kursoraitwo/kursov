@@ -13,13 +13,13 @@ public sealed class ClientsForm : CrudForm<ClientDto>
         Action("Представители / связи",item=>{ using var card=new ClientCardForm(Api,item,1); card.ShowDialog(this); return Task.CompletedTask; });
         Action("Деактивировать",async item=>{ if (!Ui.Confirm($"Деактивировать клиента «{item.FullName}»? История и подключения сохранятся.")) return; await Api.Patch<ClientDto>($"api/clients/{item.ClientId}/status",new ClientStatusRequest { Status=ClientCodes.Inactive }); await RefreshData(); },item=>item?.Status==ClientCodes.Active,Ui.HasRole(api,Roles.ProductManager));
         Action("Активировать",async item=>{ await Api.Patch<ClientDto>($"api/clients/{item.ClientId}/status",new ClientStatusRequest { Status=ClientCodes.Active }); await RefreshData(); },item=>item?.Status==ClientCodes.Inactive,Ui.HasRole(api,Roles.ProductManager));
-        if (Ui.HasRole(api,Roles.ProductManager,Roles.Head,Roles.Analyst))
         {
-            var services=new Button { Text="Все услуги",AutoSize=true,Margin=new Padding(2) }; services.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api); form.ShowDialog(this); }; Toolbar.Controls.Add(services);
-            var deposits=new Button { Text="Вклады",AutoSize=true,Margin=new Padding(2) }; deposits.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Deposit); form.ShowDialog(this); }; Toolbar.Controls.Add(deposits);
-            var cards=new Button { Text="Карточки",AutoSize=true,Margin=new Padding(2) }; cards.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Card); form.ShowDialog(this); }; Toolbar.Controls.Add(cards);
-            var insurance=new Button { Text="Страхование",AutoSize=true,Margin=new Padding(2) }; insurance.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Insurance); form.ShowDialog(this); }; Toolbar.Controls.Add(insurance);
-            var gifts=new Button { Text="Подарки",AutoSize=true,Margin=new Padding(2) }; gifts.Click+=(_,_)=>{ using var form=new GiftsForm(Api); form.ShowDialog(this); }; Toolbar.Controls.Add(gifts);
+            bool canViewServices=Ui.HasRole(api,Roles.ProductManager,Roles.Head,Roles.Analyst);
+            var services=new Button { Text="Все услуги",AutoSize=true,Margin=new Padding(2) }; services.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api); form.ShowDialog(this); }; services.Enabled=canViewServices; Toolbar.Controls.Add(services);
+            var deposits=new Button { Text="Вклады",AutoSize=true,Margin=new Padding(2) }; deposits.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Deposit); form.ShowDialog(this); }; deposits.Enabled=canViewServices; Toolbar.Controls.Add(deposits);
+            var cards=new Button { Text="Карточки",AutoSize=true,Margin=new Padding(2) }; cards.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Card); form.ShowDialog(this); }; cards.Enabled=canViewServices; Toolbar.Controls.Add(cards);
+            var insurance=new Button { Text="Страхование",AutoSize=true,Margin=new Padding(2) }; insurance.Click+=(_,_)=>{ using var form=new ClientProductsForm(Api,category:ClientCodes.Insurance); form.ShowDialog(this); }; insurance.Enabled=canViewServices; Toolbar.Controls.Add(insurance);
+            var gifts=new Button { Text="Подарки",AutoSize=true,Margin=new Padding(2) }; gifts.Click+=(_,_)=>{ using var form=new GiftsForm(Api); form.ShowDialog(this); }; gifts.Enabled=canViewServices; Toolbar.Controls.Add(gifts);
         }
     }
     protected override async Task<IReadOnlyList<ClientDto>> FetchAsync() => await Api.Get<List<ClientDto>>("api/clients");

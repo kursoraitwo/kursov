@@ -18,9 +18,10 @@ public sealed class MainForm : Form
         header.Controls.Add(title); header.Controls.Add(user);
         var navigation=new Panel { Dock=DockStyle.Left,Width=210,BackColor=Color.FromArgb(237,243,248),Padding=new Padding(8) };
         var nav=new FlowLayoutPanel { Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true };
-        Nav("Продукт",()=>new ProductsForm(api)); Nav("Компоненты",()=>new ComponentsForm(api)); Nav("Клиенты",()=>new ClientsForm(api)); Nav("Инициативы",()=>new InitiativesForm(api)); Nav("Задачи",()=>new TasksForm(api)); Nav("Риски",()=>new RisksForm(api)); Nav("KPI",()=>new KPIForm(api));
-        if (Ui.HasRole(api,Roles.Head,Roles.Analyst,Roles.ProductManager)) { Nav("Отчёты",()=>new ReportsForm(api)); Nav("Отчёты по клиентам",()=>new ClientReportsForm(api)); }
-        if (Ui.HasRole(api,Roles.Admin)) { Nav("Пользователи",()=>new UsersForm(api)); Nav("Роли",()=>new RolesForm(api)); Nav("Справочники",()=>new DictionariesForm(api)); Nav("Журнал действий",()=>new AuditLogsForm(api)); }
+        Nav("Продукт",()=>new ProductsForm(api)); Nav("Компоненты",()=>new ComponentsForm(api)); Nav("Клиенты",()=>new ClientsForm(api)); Nav("Задачи",()=>new TasksForm(api));
+        Nav("Отчёты по клиентам",()=>new ClientReportsForm(api),Ui.HasRole(api,Roles.Head,Roles.Analyst,Roles.ProductManager));
+        Nav("Пользователи",()=>new UsersForm(api),Ui.HasRole(api,Roles.Admin)); Nav("Роли",()=>new RolesForm(api),Ui.HasRole(api,Roles.Admin)); Nav("Справочники",()=>new DictionariesForm(api),Ui.HasRole(api,Roles.Admin)); Nav("Журнал действий",()=>new AuditLogsForm(api),Ui.HasRole(api,Roles.Admin));
+        var theme=new Button { Text=AppTheme.Dark ? "Светлая тема" : "Тёмная тема",Width=185,Height=38,Margin=new Padding(3) }; theme.Click+=(_,_)=>{ AppTheme.Toggle(); theme.Text=AppTheme.Dark ? "Светлая тема" : "Тёмная тема"; }; nav.Controls.Add(theme);
         var password=new Button { Text="Сменить пароль",Width=185,Height=38,Margin=new Padding(3) }; password.Click+=async (_,_)=>await Ui.Run(ChangePassword); nav.Controls.Add(password);
         var logout=new Button { Text="Выйти",Width=185,Height=38,Margin=new Padding(3) }; logout.Click+=async (_,_)=>await Ui.Run(Logout); nav.Controls.Add(logout);
         navigation.Controls.Add(nav);
@@ -29,7 +30,7 @@ public sealed class MainForm : Form
         Controls.Add(_content); Controls.Add(navigation); Controls.Add(header); Controls.Add(_status);
         Shown+=(_,_)=>Open(Ui.HasRole(api,Roles.Admin) ? new UsersForm(api) : new ProductsForm(api));
 
-        void Nav(string text,Func<Form> factory) { var button=new Button { Text=text,Width=185,Height=38,Margin=new Padding(3),TextAlign=ContentAlignment.MiddleLeft }; button.Click+=(_,_)=>Open(factory()); nav.Controls.Add(button); }
+        void Nav(string text,Func<Form> factory,bool allowed=true) { var button=new Button { Text=text,Width=185,Height=38,Margin=new Padding(3),TextAlign=ContentAlignment.MiddleLeft,Enabled=allowed }; button.Click+=(_,_)=>Open(factory()); nav.Controls.Add(button); }
     }
 
     private void Open(Form form)

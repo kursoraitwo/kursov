@@ -39,7 +39,7 @@ internal sealed class GiftIssuancesForm : CrudForm<GiftIssuanceDto>
         Filter("Статус",g=>g.Status,g=>g.StatusName,ClientCodes.GiftStatuses.Select(x=>new Option(x,ClientCodes.StatusLabel(x,ClientCodes.Gift))));
         Action("История",async item=>{ var data=await Api.Get<List<ClientProductHistoryDto>>($"api/clientproducts/{item.ClientProductId}/history"); using var form=new ClientHistoryForm(item.GiftName,data); form.ShowDialog(this); });
         Action("Изменить статус",async item=>{ using var dialog=new EditorDialog("Статус подарка",[EditorField.Combo("status","Статус",ClientCodes.GiftStatuses.Select(x=>new Option(x,ClientCodes.StatusLabel(x,ClientCodes.Gift))),item.Status,true),EditorField.Date("giftDate","Дата выдачи",item.GiftDate)]); if (dialog.ShowDialog(this)!=DialogResult.OK) return; await Api.Patch<GiftIssuanceDto>($"api/gifts/issuances/{item.GiftIssuanceId}/status",dialog.Values); await RefreshData(); },item=>item?.Status!=ClientCodes.Issued,Ui.HasRole(api,Roles.ProductManager));
-        if (Ui.HasRole(api,Roles.ProductManager) && (clientType is null || clientType==ClientCodes.Child)) Toolbar.Controls.Add(ClientUi.Button("Назначить / выдать",Assign));
+        var assign=ClientUi.Button("Назначить / выдать",Assign); assign.Enabled=Ui.HasRole(api,Roles.ProductManager) && (clientType is null || clientType==ClientCodes.Child); Toolbar.Controls.Add(assign);
     }
     protected override async Task<IReadOnlyList<GiftIssuanceDto>> FetchAsync() => await Api.Get<List<GiftIssuanceDto>>(Ui.Query("api/gifts/issuances",("clientId",_clientId)));
     protected override long Id(GiftIssuanceDto item) => item.GiftIssuanceId;

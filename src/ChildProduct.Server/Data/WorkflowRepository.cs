@@ -104,8 +104,8 @@ public sealed partial class SqlRepository
         },ct);
     }
 
-    public Task<IReadOnlyList<TaskDto>> Tasks(int? productId, string? status, string? search, CancellationToken ct) => Query(TaskSelect + " WHERE (@Product IS NULL OR t.ProductId=@Product) AND (@Status IS NULL OR t.Status=@Status) AND (@Search IS NULL OR CHARINDEX(@Search,t.Title)>0 OR CHARINDEX(@Search,t.Description)>0) ORDER BY CASE WHEN t.DueDate IS NULL THEN 1 ELSE 0 END,t.DueDate,t.Id DESC",MapTask,ct,("@Product",productId),("@Status",status),("@Search",search));
-    public Task<TaskDto?> Task(int id, CancellationToken ct) => One(TaskSelect + " WHERE t.Id=@Id",MapTask,ct,("@Id",id));
+    public Task<IReadOnlyList<TaskDto>> Tasks(int? productId, string? status, string? search, CancellationToken ct, int? assignee = null) => Query(TaskSelect + " WHERE (@Assignee IS NULL OR t.AssigneeId=@Assignee) AND (@Product IS NULL OR t.ProductId=@Product) AND (@Status IS NULL OR t.Status=@Status) AND (@Search IS NULL OR CHARINDEX(@Search,t.Title)>0 OR CHARINDEX(@Search,t.Description)>0) ORDER BY CASE WHEN t.DueDate IS NULL THEN 1 ELSE 0 END,t.DueDate,t.Id DESC",MapTask,ct,("@Product",productId),("@Status",status),("@Search",search),("@Assignee",assignee));
+    public Task<TaskDto?> Task(int id, CancellationToken ct, int? assignee = null) => One(TaskSelect + " WHERE t.Id=@Id AND (@Assignee IS NULL OR t.AssigneeId=@Assignee)",MapTask,ct,("@Id",id),("@Assignee",assignee));
 
     public async Task<int> CreateTask(TaskSave m, int actor, CancellationToken ct)
     {
@@ -119,12 +119,12 @@ public sealed partial class SqlRepository
         },ct);
     }
 
-    public async Task UpdateTask(int id, TaskSave m, int actor, CancellationToken ct)
+    public async Task UpdateTask(int id, TaskSave m, int actor, CancellationToken ct, bool admin = false)
     {
         DomainException.Validate(ModelValidation.Task(m));
         await Write(async (c,tx) =>
         {
-            TaskDto? old = await One(c,tx,TaskSelect + " WHERE t.Id=@Id",MapTask,ct,("@Id",id));
+            TaskDto? old = await One(c,tx,TaskSelect.Replace("FROM dbo.Tasks t ","FROM dbo.Tasks t WITH (UPDLOCK,HOLDLOCK) ") + " WHERE t.Id=@Id AND (@Admin=1 OR t.AssigneeId=@Actor)",MapTask,ct,("@Id",id),("@Admin",admin),("@Actor",actor));
             if (old is null) throw DomainException.NotFound("Задача");
             await EnsureProduct(c,tx,m.ProductId,ct); await EnsureComponent(c,tx,m.ComponentId,m.ProductId,ct); await EnsureInitiative(c,tx,m.InitiativeId,m.ProductId,ct); await EnsureDictionary(c,tx,DictionaryCodes.Priority,m.Priority,ct,old.Priority); await EnsureUser(c,tx,m.AssigneeId,ct,old.AssigneeId);
             await Execute(c,tx,"UPDATE dbo.Tasks SET ProductId=@Product,InitiativeId=@Initiative,ComponentId=@Component,Title=@Title,Description=@Description,AssigneeId=@Assignee,Status=@Status,Priority=@Priority,DueDate=@Due,UpdatedAt=SYSUTCDATETIME() WHERE Id=@Id",ct,("@Id",id),("@Product",m.ProductId),("@Initiative",m.InitiativeId),("@Component",m.ComponentId),("@Title",m.Title.Trim()),("@Description",m.Description ?? ""),("@Assignee",m.AssigneeId),("@Status",m.Status),("@Priority",m.Priority),("@Due",m.DueDate));
@@ -133,12 +133,12 @@ public sealed partial class SqlRepository
         },ct);
     }
 
-    public async Task UpdateTaskStatus(int id, TaskStatusRequest m, int actor, CancellationToken ct)
+    public async Task UpdateTaskStatus(int id, TaskStatusRequest m, int actor, CancellationToken ct, bool admin = false)
     {
         DomainException.Validate(ModelValidation.TaskStatus(m));
         await Write(async (c,tx) =>
         {
-            var old = await One(c,tx,"SELECT Status FROM dbo.Tasks WITH (UPDLOCK,HOLDLOCK) WHERE Id=@Id",r => S(r,"Status"),ct,("@Id",id));
+            var old = await One(c,tx,"SELECT Status FROM dbo.Tasks WITH (UPDLOCK,HOLDLOCK) WHERE Id=@Id AND (@Admin=1 OR AssigneeId=@Actor)",r => S(r,"Status"),ct,("@Id",id),("@Admin",admin),("@Actor",actor));
             if (old is null) throw DomainException.NotFound("Задача");
             await Execute(c,tx,"UPDATE dbo.Tasks SET Status=@Status,UpdatedAt=SYSUTCDATETIME() WHERE Id=@Id",ct,("@Id",id),("@Status",m.Status));
             await Audit(c,tx,actor,"TaskStatusChanged","Tasks",id.ToString(),new { PreviousStatus=old,m.Status },ct);
@@ -146,11 +146,11 @@ public sealed partial class SqlRepository
         },ct);
     }
 
-    public async Task DeleteTask(int id, int actor, CancellationToken ct)
+    public async Task DeleteTask(int id, int actor, CancellationToken ct, bool admin = false)
     {
         await Write(async (c,tx) =>
         {
-            if (await Execute(c,tx,"DELETE dbo.Tasks WHERE Id=@Id",ct,("@Id",id)) == 0) throw DomainException.NotFound("Задача");
+            if (await Execute(c,tx,"DELETE dbo.Tasks WHERE Id=@Id AND (@Admin=1 OR AssigneeId=@Actor)",ct,("@Id",id),("@Admin",admin),("@Actor",actor)) == 0) throw DomainException.NotFound("Задача");
             await Audit(c,tx,actor,"TaskDeleted","Tasks",id.ToString(),null,ct);
             return true;
         },ct);

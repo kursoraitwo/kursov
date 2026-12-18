@@ -19,11 +19,8 @@ public sealed class ClientCardForm : Form
         _relationships.CellFormatting+=(_,e)=>{ if (e.Value is bool b) { e.Value=b ? "Да" : "Нет"; e.FormattingApplied=true; } };
         var toolbar=new FlowLayoutPanel { Dock=DockStyle.Top,AutoSize=true,Padding=new Padding(8) };
         toolbar.Controls.Add(ClientUi.Button("Обновить",LoadData));
-        if (Ui.HasRole(api,Roles.ProductManager))
-        {
-            toolbar.Controls.Add(ClientUi.Button("Добавить связь",()=>Add(client)));
-            toolbar.Controls.Add(ClientUi.Button("Удалить связь",Delete));
-        }
+        var addLink=ClientUi.Button("Добавить связь",()=>Add(client)); addLink.Enabled=Ui.HasRole(api,Roles.ProductManager); toolbar.Controls.Add(addLink);
+        var deleteLink=ClientUi.Button("Удалить связь",Delete); deleteLink.Enabled=Ui.HasRole(api,Roles.ProductManager); toolbar.Controls.Add(deleteLink);
         _links.Controls.Add(_relationships); _links.Controls.Add(toolbar); tabs.TabPages.Add(main); tabs.TabPages.Add(_links);
         if (Ui.HasRole(api,Roles.ProductManager,Roles.Head,Roles.Analyst))
         {
